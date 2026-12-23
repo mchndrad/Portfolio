@@ -177,7 +177,7 @@ export class JudulTimbul{     // semua judul 3D di satu halaman
         q.huruf.forEach((h,k)=>{           // untuk tiap huruf
           h.t=st==='ada'?1:0;              // 1 berarti muncul, 0 berarti hilang
           // ↓ waktu tunggu supaya muncul satu per satu
-          h.tunda=tenang?0:st==='ada'?.05+k*Math.min(.036,.5/n):k*Math.min(.012,.16/n);
+          h.tunda=tenang?0:st==='ada'?k*Math.min(.02,.26/n):k*Math.min(.012,.16/n);
           h.lewat=st==='lewat'                             // menghilang ke arah mana
         });                                                // akhir dari: untuk tiap huruf
         if(st==='ada'&&!tenang)q.rontok=true               // judul bawah tanah menjatuhkan serpihan batu
@@ -188,7 +188,7 @@ export class JudulTimbul{     // semua judul 3D di satu halaman
             const n=Math.max(1,Math.ceil(dt/.017)),e=dt/n; // bagi gerakan jadi langkah kecil supaya halus
             for(let a=0;a<n;a++){                          // untuk tiap langkah
               // ↓ bergerak seperti pegas, angka besar berarti lebih cepat
-              if(h.t)h.v+=((1-h.p)*165-h.v*14.5)*e;else h.v+=((0-h.p)*210-h.v*29)*e;
+              if(h.t)h.v+=((1-h.p)*270-h.v*19)*e;else h.v+=((0-h.p)*210-h.v*29)*e;
               h.p+=h.v*e                                     // perbarui letaknya
             }                                                // akhir dari: untuk tiap langkah
           }                                                  // akhir dari: tunggu gilirannya

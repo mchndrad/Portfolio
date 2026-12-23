@@ -189,7 +189,7 @@ html .ruang.pembuka[data-ada=belum] h1 .timbul .hrf,html .ruang.pembuka[data-ada
 
 html .ruang.pembuka[data-ada=ada] h1 .timbul .hrf { /* satu huruf nama waktu masuk layar lagi */
   /* ↓ muncul satu per satu dari kiri, tanpa pantulan */
-  transition: opacity .5s calc(60ms + var(--i)*26ms),transform .8s cubic-bezier(.16,1,.3,1) calc(60ms + var(--i)*26ms);
+  transition: opacity .3s calc(var(--i)*14ms),transform .55s cubic-bezier(.16,1,.3,1) calc(var(--i)*14ms);
 } /* selesai */
 
 .angka dt { /* angkanya di angka hasil */
@@ -266,6 +266,14 @@ main { /* isi halaman */
   position: relative;   /* jadi patokan letak isinya */
   z-index: 1;           /* urutan tumpukan, makin besar makin di depan */
   pointer-events: none; /* tidak bisa diklik */
+} /* selesai */
+
+dialog { /* semua jendela yang muncul di depan halaman */
+  pointer-events: auto; /* bisa diklik. Tanpa ini jendelanya ikut aturan main di atas, jadi tombolnya mati */
+} /* selesai */
+
+html.jendela { /* halaman saat ada jendela terbuka di depannya */
+  overflow: hidden; /* halaman di belakang tidak ikut tergulir */
 } /* selesai */
 
 /* papan menu dari liquid glass. Di atas langit tulisannya gelap, di bawah tanah tulisannya terang */
@@ -469,6 +477,16 @@ main { /* isi halaman */
     backdrop-filter: none;         /* tanpa efek kaca */
   } /* selesai */
 } /* akhir dari: aturan khusus untuk orang yang mematikan efek tembus pandang */
+
+html.ringan .kaca.kaca { /* kaca menu di perangkat yang kewalahan */
+  -webkit-backdrop-filter: none;       /* tanpa efek kaca (Safari) */
+  backdrop-filter: none;               /* tanpa efek kaca */
+  background-color: rgba(40,74,82,.9); /* diganti warna biasa: biru kehijauan gelap */
+} /* selesai */
+
+html.ringan.langit .kaca.kaca { /* kaca menu di perangkat yang kewalahan saat di langit Beranda */
+  background-color: rgba(226,236,230,.94); /* diganti warna biasa: hijau pucat */
+} /* selesai */
 
 /* satu ruang */
 
@@ -1272,7 +1290,7 @@ dd { /* isi fakta */
   pointer-events: none;         /* tidak bisa diklik */
   overflow: hidden;             /* yang keluar batas dipotong */
   visibility: hidden;           /* disembunyikan */
-  transition: visibility 0s 1s; /* gerakan halus saat berubah */
+  transition: visibility 0s .8s; /* gerakan halus saat berubah */
 } /* selesai */
 
 .pintu.tutup { /* pintu lift saat pintu tertutup */
@@ -1287,7 +1305,7 @@ dd { /* isi fakta */
   bottom: 0;                                               /* menempel di bawah */
   width: 50.2%;                                            /* lebar */
   background: repeating-linear-gradient(90deg,#3f666d 0 34px,#385d64 34px 40px),#3f666d; /* latar dari campuran beberapa warna */
-  transition: transform .95s cubic-bezier(.65,0,.12,1);    /* gerakan halus saat berubah */
+  transition: transform .75s cubic-bezier(.65,0,.12,1);    /* gerakan halus saat berubah */
   will-change: transform;                                  /* siapkan supaya gerakannya lancar */
 } /* selesai */
 
@@ -1323,7 +1341,7 @@ dd { /* isi fakta */
 
 .tutup .daun { /* daun pintu saat pintu tertutup */
   transform: none;                                         /* kembali ke letak biasa */
-  transition: transform .62s cubic-bezier(.55,0,.15,1) .16s; /* gerakan halus saat berubah */
+  transition: transform .44s cubic-bezier(.55,0,.15,1) .06s; /* gerakan halus saat berubah */
 } /* selesai */
 
 .jendela { /* jendela pintu */
@@ -1384,7 +1402,7 @@ dd { /* isi fakta */
 .tutup .lampu { /* papan nama di pintu lift saat pintu tertutup */
   opacity: 1;                                              /* terlihat penuh */
   transform: none;                                         /* kembali ke letak biasa */
-  transition: opacity .3s .5s,transform .7s cubic-bezier(.2,1.3,.35,1) .5s; /* gerakan halus saat berubah */
+  transition: opacity .2s .24s,transform .5s cubic-bezier(.2,1.3,.35,1) .24s; /* gerakan halus saat berubah */
 } /* selesai */
 
 .lampu span { /* tulisan kecil di papan nama di pintu lift */
@@ -2642,7 +2660,7 @@ html:not(.tegak) .blok.padat2 .indeks .cap {
 } /* selesai */
 
 [data-ada=ada] .hrf { /* satu huruf judul saat tampil di layar */
-  transition: transform .85s cubic-bezier(.2,1.3,.35,1) calc(70ms + var(--i)*26ms); /* gerakan halus saat berubah */
+  transition: transform .62s cubic-bezier(.2,1.3,.35,1) calc(var(--i)*14ms); /* gerakan halus saat berubah */
   transition-timing-function: linear(0,.009,.035 2.1%,.141,.281 6.7%,.723 12.9%,.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,.991,.977 51%,.974 53.8%,.975 57.1%,.997 69.8%,1.003 76.9%,1.004 83.8%,1); /* irama gerakan, sedikit memantul */
 } /* selesai */
 
@@ -2653,12 +2671,17 @@ html:not(.tanpa3d) .ruang.pembuka:not([data-ada]) .miring .hrf,
 } /* selesai */
 
 .pembuka[data-ada=ada] .hrf { /* satu huruf judul di landing page saat tampil di layar */
-  transition-duration: 1.15s;                   /* lama gerakan */
-  transition-delay: calc(90ms + var(--i)*38ms); /* jeda sebelum bergerak */
+  transition-duration: .7s;               /* lama gerakan */
+  transition-delay: calc(var(--i)*14ms); /* jeda sebelum bergerak */
   transition-timing-function: linear(0,.009,.035 2.1%,.141,.281 6.7%,.723 12.9%,.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,.991,.977 51%,.974 53.8%,.975 57.1%,.997 69.8%,1.003 76.9%,1.004 83.8%,1); /* irama masuk, sedikit memantul */
 } /* selesai */
 
-.pembuka[data-ada=ada] .jabatan .hrf { /* huruf jabatan di landing page saat tampil di layar */
+.pembuka[data-antar][data-ada=ada] .hrf { /* satu huruf judul waktu web baru dibuka */
+  transition-duration: 1.15s;                   /* lama gerakan, lebih santai */
+  transition-delay: calc(90ms + var(--i)*38ms); /* jeda sebelum bergerak */
+} /* selesai */
+
+.pembuka[data-antar][data-ada=ada] .jabatan .hrf { /* huruf jabatan waktu web baru dibuka */
   transition-delay: calc(900ms + var(--i)*20ms); /* menunggu nama selesai diantar kereta */
 } /* selesai */
 
@@ -2677,15 +2700,15 @@ html:not(.tanpa3d) .ruang.pembuka:not([data-ada]) .miring .hrf,
 [data-ada=ada] .brs { /* satu baris isi saat tampil di layar */
   opacity: 1;                                              /* terlihat penuh */
   translate: 0 0;                                          /* geser letak */
-  transition: opacity .5s calc(230ms + var(--u)*55ms),translate .95s cubic-bezier(.16,1,.3,1) calc(230ms + var(--u)*55ms); /* gerakan halus saat berubah */
+  transition: opacity .3s calc(40ms + var(--u)*24ms),translate .6s cubic-bezier(.16,1,.3,1) calc(40ms + var(--u)*24ms); /* gerakan halus saat berubah */
 } /* selesai */
 
-.pembuka[data-ada=ada] .brs { /* satu baris isi di landing page saat tampil di layar */
+.pembuka[data-antar][data-ada=ada] .brs { /* satu baris isi di landing page waktu web baru dibuka */
   transition-delay: calc(1100ms + var(--u)*90ms); /* jeda sebelum bergerak */
 } /* selesai */
 
 [data-ada=ada] .panel .brs { /* satu baris isi di isi satu tab saat tampil di layar */
-  transition-delay: calc(190ms + var(--u)*50ms); /* jeda sebelum bergerak */
+  transition-delay: calc(50ms + var(--u)*22ms); /* jeda sebelum bergerak */
 } /* selesai */
 
 [data-ada=ada] .panel:not(.aktif) .brs { /* satu baris isi di isi satu tab saat tampil di layar yang tidak terbuka */
@@ -2708,7 +2731,7 @@ html:not(.tanpa3d) .ruang.pembuka:not([data-ada]) .miring .hrf,
 
 [data-ada=ada] .panel.aktif .tugas .brs::before { /* hiasan depan satu baris isi saat tampil di layar yang sedang terbuka */
   transform: rotate(45deg);                                /* putar */
-  transition: transform .7s cubic-bezier(.3,1.6,.5,1) calc(300ms + var(--u)*50ms); /* gerakan halus saat berubah */
+  transition: transform .5s cubic-bezier(.3,1.6,.5,1) calc(100ms + var(--u)*22ms); /* gerakan halus saat berubah */
 } /* selesai */
 
 @media (hover:hover) { /* aturan khusus untuk perangkat yang memakai kursor */

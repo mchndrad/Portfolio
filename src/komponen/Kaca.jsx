@@ -7,6 +7,7 @@ import { useLayoutEffect, useRef, useState } from 'react' // alat bawaan React
 // Safari dan Firefox belum bisa membiaskan, jadi di sana kacanya memakai buram biasa dari gaya.css.
 // ↓ benar kalau browsernya sanggup menampilkan efek ini
 const BISA = !!navigator.userAgentData?.brands?.some((b) => b.brand === 'Chromium')
+  && !matchMedia('(hover: none) and (pointer: coarse)').matches // di HP tidak dipakai karena berat, cukup kaca buram biasa
 // ↓ 46 = kekuatan bias di tepi kaca, dalam piksel. Makin besar makin melengkung
 const BIAS = 46 // sekuat apa tepinya membiaskan, dalam piksel
 

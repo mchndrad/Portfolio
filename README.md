@@ -76,7 +76,7 @@ Berkas `.json` tidak bisa diberi komentar sama sekali, jadi penjelasannya di sin
 | --- | --- |
 | `package.json` | nama proyek, perintah `npm run ...`, dan daftar alat yang dipakai: `react` untuk tampilan, `three` untuk 3D, `lenis` untuk gulir halus, `vite` untuk membuat web |
 | `package-lock.json` | catatan versi alat. Dibuat otomatis, jangan diubah |
-| `vercel.json` | pengaturan alamat untuk Vercel, supaya `/proyek`, `/pengalaman`, dan `/kontak` bisa dibuka langsung |
+| `vercel.json` | pengaturan untuk Vercel: `rewrites` supaya `/proyek`, `/pengalaman`, dan `/kontak` bisa dibuka langsung, `headers` supaya gambar, font, dan kode disimpan browser sehingga kunjungan berikutnya lebih cepat |
 | `src/aset/logo.json` dan `indonesia.json` | data gambar logo dan peta Indonesia. Dibuat otomatis, jangan diubah |
 | `src/tiga/glif/*.json` | data bentuk huruf 3D. Dibuat otomatis, jangan diubah |
 

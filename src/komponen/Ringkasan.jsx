@@ -15,7 +15,11 @@ export default function Ringkasan({ tutup }) { // jendela ringkasan: tutup = fun
   useEffect(() => { // dijalankan saat jendela muncul
     const e = d.current; // ambil jendelanya
     e.showModal(); // buka jendelanya
-    return () => e.close() // tutup saat tidak dipakai lagi
+    document.documentElement.classList.add('jendela'); // tahan halaman dan gambar 3D di belakangnya
+    return () => { // saat jendela tidak dipakai lagi
+      document.documentElement.classList.remove('jendela'); // lepaskan lagi
+      e.close() // tutup jendelanya
+    } // akhir dari: saat jendela tidak dipakai lagi
   }, []) // cukup sekali
   return ( // yang ditampilkan
     <dialog // jendela bawaan browser

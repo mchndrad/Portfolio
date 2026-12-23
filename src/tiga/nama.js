@@ -4,6 +4,7 @@
 import {THREE} from './inti.js'         // alat dasar 3D
 
 const LAMA=950                          // lama satu huruf terbang, dalam milidetik
+let pernah=false                        // benar kalau namanya sudah pernah diantar, jadi tidak perlu menunggu kereta lagi
 export class NamaDiantar{               // pengantar huruf nama
   constructor(D,S){                     // dijalankan saat halaman dimuat
     this.D=D;                           // dunia 3D
@@ -46,7 +47,10 @@ export class NamaDiantar{               // pengantar huruf nama
       this.ada=st;                      // catat
       this.l.forEach(h=>this.lepas(h)); // huruf yang masih menunggu ditampilkan saja
       this.l=[];                        // kosongkan antrean
-      if(st==='ada'&&!tenang&&S.datang<1)this.siap(this.ruang) // web baru dibuka: tunggu kereta
+      const bisa=!tenang&&!pernah&&S.datang<1; // benar kalau web baru dibuka dan namanya belum pernah diantar
+      // ↓ beri tahu gaya.css sebelum tulisannya muncul: jabatan dan isi menunggu nama selesai
+      this.ruang?.toggleAttribute('data-antar',bisa&&st!=='lewat');
+      if(st==='ada'&&bisa){pernah=true;this.siap(this.ruang)} // tunggu kereta, cukup sekali
     }                                   // akhir dari: hanya kalau keadaannya berubah
     if(!this.l.length||!S.kepala)return; // tidak ada yang menunggu
     this.k.copy(S.kepala).project(this.D.cam); // letak kepala kereta seperti yang terlihat di layar

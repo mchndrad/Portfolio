@@ -47,6 +47,7 @@ export default function App() {                    // bagian paling luar dari se
   const kanvas = useRef(null)                        // penunjuk ke bidang gambar 3D
   const mesin = useRef(null)                         // penunjuk ke mesin 3D
   const antre = useRef(0)                            // nomor antrean supaya perpindahan lama yang telat diabaikan
+  const ukuran = useRef('')                          // tanda ukuran terakhir kali teks diatur
   const lalu = useRef({ hal: null, bahasa: null })   // halaman dan bahasa terakhir yang selesai dimuat
   const sibuk = useRef(false)                        // benar selama pergantian bahasa masih berjalan
   const memasang = useRef(false)                     // benar selama font sedang dipasang
@@ -101,6 +102,14 @@ export default function App() {                    // bagian paling luar dari se
       mesin.current = null                                 // kosongkan penunjuknya
     }                                                      // akhir dari: yang dibereskan saat web ditutup
   }, [])                                                   // dijalankan sekali saja
+
+  const sidik = useCallback(() => [                // tanda ukuran layar dan semua kotak teks, untuk tahu ada yang berubah atau tidak
+    innerWidth, mesin.current?.k.clientHeight,     // lebar layar dan tinggi gambar 3D
+    // ↓ ukuran judul, tombol tab, dan kotak tanpa tab. Kotak yang punya tab dilewati karena tingginya ikut tab yang sedang terbuka
+    ...[...document.querySelectorAll('.layar,.blok,.blok h1,.blok h2,.blok [data-tab]')]
+      .filter((e) => !(e.classList.contains('blok') && e.querySelector('[data-panel]'))) // lewati kotak yang punya tab
+      .map((e) => `${e.offsetWidth}/${e.offsetHeight}`) // lebar dan tingginya
+  ].join(), [])                                    // dibuat sekali saja
 
   const aturPadat = useCallback(() => {            // mengatur ukuran teks supaya selalu muat di layar
     const m = mesin.current                        // mesin 3D
@@ -174,7 +183,8 @@ export default function App() {                    // bagian paling luar dari se
     document.documentElement.classList.remove('ukur')       // selesai mengukur
     void document.documentElement.offsetHeight              // minta browser menerapkannya sekarang juga
     document.documentElement.classList.remove('diam')       // nyalakan lagi gerakannya
-  }, [])                                                    // dibuat sekali saja
+    ukuran.current = sidik()                                // catat ukuran hasilnya
+  }, [sidik])                                               // dibuat sekali saja
 
   // siapkan dunia tiap ganti halaman atau bahasa
   useLayoutEffect(() => {                              // dijalankan tiap kali halaman atau bahasa berubah
@@ -208,38 +218,51 @@ export default function App() {                    // bagian paling luar dari se
       if (!uji) {                                         // lewati waktu tunggu saat pengecekan
         if (!sama) {                                      // kalau pindah halaman
           await m.hangat();                               // gambar dulu di belakang layar supaya tidak tersendat
-          await tunggu(m.tenang.matches ? 0 : 180)        // tunggu 180 milidetik sebelum pintu dibuka
+          await tunggu(m.tenang.matches ? 0 : 60)         // tunggu 60 milidetik sebelum pintu dibuka
         }                                                 // akhir dari: kalau pindah halaman
         if (no !== antre.current) return                  // berhenti kalau pengunjung sudah pindah lagi
       }                                                   // akhir dari: lewati waktu tunggu saat pengecekan
       m.ukurSeksi()                                       // ukur lagi letak tiap ruang
-      aturPadat()                                         // atur lagi ukuran teks
+      if (sidik() !== ukuran.current) aturPadat()         // atur lagi ukuran teks, hanya kalau ada yang berubah
       m.jeda = false                                      // jalankan lagi gambar 3D
       setPintu((p) => ({ ...p, tutup: false }))           // buka pintu lift
       document.documentElement.classList.add('mulai')     // tandai web sudah mulai
       if (!uji) {                                         // bagian ini dilewati saat pengecekan
-        await tunggu(sama || m.tenang.matches ? 30 : 300) // tunggu pintu mulai terbuka
+        await tunggu(sama || m.tenang.matches ? 30 : 160) // tunggu pintu mulai terbuka
         if (no !== antre.current) return                  // berhenti kalau pengunjung sudah pindah lagi
         m.terbuka = true                                  // munculkan judul dan teks
         // ↓ ukur sekali lagi setelah semua gerakan selesai. Di landing page lebih lama karena menunggu nama diantar kereta
-        setTimeout(() => { if (no === antre.current) { m.ukurSeksi(); aturPadat(); m.antre() } }, rute.hal === 'beranda' && !i ? 2700 : 1100)
+        const lagi = () => {                       // tugas mengukur sekali lagi
+          if (no !== antre.current) return         // berhenti kalau pengunjung sudah pindah lagi
+          if (m.sibuk()) { setTimeout(lagi, 250); return } // sedang digulir, tunggu dulu supaya tidak tersendat
+          m.ukurSeksi()                            // ukur letak tiap ruang
+          if (sidik() !== ukuran.current) aturPadat() // atur ukuran teks, hanya kalau memang ada yang berubah
+        }                                          // akhir dari: tugas mengukur sekali lagi
+        setTimeout(lagi, rute.hal === 'beranda' && !i ? 2700 : 1100) // jalankan setelah gerakannya selesai
+        setTimeout(() => { if (no === antre.current) m.antre() }, 900) // siapkan ruang yang belum sempat disiapkan
         // ↓ matikan gerakan pintu setelah terbuka penuh
         setTimeout(() => { if (no === antre.current) setPintu((p) => ({ ...p, jalan: false })) }, 700)
       }                                            // akhir dari: bagian ini dilewati saat pengecekan
       window.__siap = `${rute.hal}-${bahasa}`      // tanda untuk pengecekan bahwa halaman sudah siap
     })()                                           // langsung dijalankan
-  }, [rute, bahasa, pintu.siap, nomor, aturPadat]) // dijalankan lagi hanya kalau salah satu ini berubah
+  }, [rute, bahasa, pintu.siap, nomor, aturPadat, sidik]) // dijalankan lagi hanya kalau salah satu ini berubah
 
   useEffect(() => {      // mengukur ulang saat ukuran layar berubah
     const f = () => {    // tugas pengukurannya
       clearTimeout(f.t); // batalkan yang masih menunggu
       // ↓ tunggu 160 milidetik supaya tidak mengukur terus menerus
-      f.t = setTimeout(() => { mesin.current?.ukurSeksi(); aturPadat() }, 160)
+      f.t = setTimeout(() => {                       // jadwalkan
+        const m = mesin.current                      // mesin 3D
+        if (m && sidik() === ukuran.current) return  // tidak ada yang berubah, misalnya cuma bilah alamat HP yang hilang
+        if (m?.sibuk()) { f(); return }              // sedang digulir, tunggu dulu supaya tidak tersendat
+        m?.ukurSeksi()                               // ukur letak tiap ruang
+        aturPadat()                                  // atur ukuran teks
+      }, 160)                                        // akhir dari: jadwalkan
     }                                             // akhir dari: tugas pengukurannya
     addEventListener('resize', f)                 // jalankan saat jendela diubah ukurannya
     document.fonts?.ready.then(f)                 // jalankan juga setelah semua font selesai dimuat
     return () => removeEventListener('resize', f) // lepaskan saat tidak dipakai lagi
-  }, [aturPadat])                                 // dipasang ulang hanya kalau pengatur teksnya berubah
+  }, [aturPadat, sidik])                          // dipasang ulang hanya kalau pengatur teksnya berubah
 
   const pergi = useCallback(async (hal, ruang = '', catat = true) => { // pindah ke halaman atau ruang lain
     const m = mesin.current               // mesin 3D
@@ -256,7 +279,7 @@ export default function App() {                    // bagian paling luar dari se
       m.pergi = true                                   // mulai gerakan pergi
       // ↓ tutup pintu lift
       setPintu({ tutup: true, ke: hal, awal: false, siap: true, muat: 1, jalan: true, arah: m.arah > 0 ? 'turun' : 'naik' })
-      await tunggu(m.tenang.matches ? 120 : 860) // tunggu pintunya tertutup, 860 milidetik
+      await tunggu(m.tenang.matches ? 120 : 540) // tunggu pintunya tertutup, 540 milidetik
     }                                            // akhir dari: kalau pindah halaman dan 3D menyala
     if (catat) tulis(hal, ruang)                 // tulis alamat barunya
     setRuangKe(nomor(hal, ruang))                // catat ruang yang dituju

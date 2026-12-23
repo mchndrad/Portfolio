@@ -11,8 +11,12 @@ export default function Cuplikan({ nama, gambar, tutup }) { // jendela gambar: n
   const g = useRef(null)                                    // penunjuk ke deretan gambarnya
   useEffect(() => {                                         // dijalankan saat jendela muncul
     const e = d.current;                                    // ambil jendelanya
-    e.showModal();                                          // buka jendelanya
-    return () => e.close()                                  // tutup saat tidak dipakai lagi
+    e.showModal(); // buka jendelanya
+    document.documentElement.classList.add('jendela'); // tahan halaman dan gambar 3D di belakangnya
+    return () => { // saat jendela tidak dipakai lagi
+      document.documentElement.classList.remove('jendela'); // lepaskan lagi
+      e.close() // tutup jendelanya
+    } // akhir dari: saat jendela tidak dipakai lagi
   }, [])                                                    // cukup sekali
   const geser = (a) => {                                    // pindah gambar: -1 ke kiri, 1 ke kanan
     const e = g.current;                                    // ambil deretan gambar

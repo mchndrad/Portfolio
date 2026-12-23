@@ -18,6 +18,8 @@ export class Mesin{                               // mesin yang menjalankan semu
     r.shadowMap.enabled=true;                // nyalakan bayangan
     r.shadowMap.type=THREE.PCFShadowMap      // jenis bayangan yang pinggirnya halus
     this.r=r;                                // simpan alat gambarnya
+    this.hp=matchMedia('(hover: none) and (pointer: coarse)').matches; // benar kalau dibuka di HP atau tablet
+    if(this.hp&&!uji)r.shadowMap.autoUpdate=false; // di HP bayangan digambar ulang setiap dua bingkai saja
     // ↓ S = catatan keadaan: ukuran layar, posisi gulir P, waktu t, kursor ptr
     this.S={r,w:1,h:1,aspek:1,L:1,tegak:false,P:0,Pt:0,fase:[],v:0,t:0,masuk:0,datang:0,ptr:{x:0,y:0,tx:0,ty:0,aktif:0}}
     this.tenang=matchMedia('(prefers-reduced-motion: reduce)'); // penanda kalau pengunjung meminta gerakan dikurangi
@@ -38,33 +40,50 @@ export class Mesin{                               // mesin yang menjalankan semu
     this.sentuh=false // jari sedang menyentuh layar atau tidak
     this.otomatis=false; // benar kalau halaman sedang digerakkan web, bukan oleh pengunjung
     this.roda=0;         // kapan terakhir kali roda mouse atau trackpad digulir
+    this.y0=0;           // posisi gulir waktu jari mulai menempel
+    this.lepasJari=false; // benar sesaat setelah jari dilepas
+    this.henti=[];       // daftar tempat berhenti
+    this.vg=0;           // pergeseran rata rata tiap bingkai, dipakai untuk tahu arah usapan jari
     this.ekor=0;         // sudah berapa lama trackpad tinggal meluncur pelan, dalam milidetik
     this.sudah=new WeakSet() // gambar tempel yang sudah dikirim ke kartu grafis
     // gulir pakai mouse dibuat meluncur, layar sentuh tetap memakai gulir bawaannya
     // ↓ gulir halus: lerp makin kecil makin lembut, wheelMultiplier = jauh tiap putaran roda
     this.lenis=uji||this.tenang.matches?null:new Lenis({autoRaf:false,lerp:.2,wheelMultiplier:.95,smoothWheel:true,syncTouch:false,virtualScroll:d=>this.saatRoda(d.event),prevent:n=>!!n.closest?.('[data-lenis-prevent]')})
-    this._ts=()=>{this.sentuh=true;this.otomatis=false;this.diam=0}; // jari mulai menyentuh, gerakan otomatis dihentikan
-    this._te=e=>{this.sentuh=e.touches.length>0;this.diam=0}; // jari diangkat
+    this._ts=()=>{                                          // jari mulai menyentuh
+      if(!this.sentuh){this.y0=scrollY;this.vg=0}           // catat letak awalnya
+      this.sentuh=true;                                     // tandai jari sedang menempel
+      this.otomatis=this.lepasJari=false;                   // gerakan otomatis dihentikan
+      this.diam=0                                           // mulai hitung diam dari nol
+    };                                                      // akhir dari: jari mulai menyentuh
+    this._te=e=>{                                           // jari diangkat
+      this.sentuh=e.touches.length>0;                       // masih ada jari lain atau tidak
+      this.lepasJari=!this.sentuh&&Math.abs(scrollY-this.y0)>=6; // tandai baru saja selesai mengusap. Ketukan biasa tidak dihitung
+      this.diam=0                                           // mulai hitung diam dari nol
+    };                                                      // akhir dari: jari diangkat
     addEventListener('touchstart',this._ts,{passive:true}); // dengarkan sentuhan
     addEventListener('touchend',this._te,{passive:true});   // dengarkan jari diangkat
     addEventListener('touchcancel',this._te,{passive:true}) // dengarkan sentuhan yang batal
     this._r=()=>{                                           // tugas saat ukuran jendela berubah
       clearTimeout(this.rz);                                // batalkan yang masih menunggu
-      this.rz=setTimeout(()=>this.ukur(),90)                // ukur ulang setelah 90 milidetik
+      this.rz=setTimeout(()=>{                              // tunggu 90 milidetik
+        // ↓ di HP, bilah alamat browser muncul dan hilang waktu digulir. Ukuran gambarnya tetap, jadi tidak perlu diukur ulang
+        if(this.cap()===this.capLama)return;
+        if(this.sibuk()){this._r();return}                  // sedang digulir, tunggu dulu supaya tidak tersendat
+        this.ukur()                                         // ukur ulang
+      },90)                                                 // akhir dari: tunggu 90 milidetik
     };                                                      // akhir dari: tugas saat ukuran jendela berubah
     addEventListener('resize',this._r)                      // dengarkan perubahan ukuran jendela
     const P=this.S.ptr,                                     // catatan kursor
       xy=e=>{                                               // mencatat letak kursor
-        const b=kanvas.getBoundingClientRect();             // letak bidang gambar
-        P.tx=(e.clientX-b.left)/b.width*2-1;                // kanan kiri, dari -1 sampai 1
-        P.ty=-((e.clientY-b.top)/b.height*2-1);             // atas bawah, dari -1 sampai 1
+        P.tx=e.clientX/this.S.w*2-1;                        // kanan kiri, dari -1 sampai 1
+        P.ty=1-e.clientY/this.S.h*2;                        // atas bawah, dari -1 sampai 1
         P.aktif=3.5                                         // kursor dianggap aktif selama 3,5 detik
       };                                                    // akhir dari: mencatat letak kursor
     this._m=xy;                                             // tugas saat kursor bergerak
     this._d=e=>{xy(e);this.dx=e.clientX;this.dy=e.clientY}  // tugas saat ditekan: catat titik awalnya
     this._u=e=>{                                            // tugas saat dilepas
       // ↓ abaikan kalau digeser atau yang diklik adalah tombol
-      if(Math.hypot(e.clientX-this.dx,e.clientY-this.dy)>9||e.target.closest?.('a,button,input,[role=dialog]'))return;
+      if(Math.hypot(e.clientX-this.dx,e.clientY-this.dy)>9||e.target.closest?.('a,button,input,dialog,[role=dialog]'))return;
       const v=this.D?.kena(P.tx,P.ty);                      // cek apakah kena benda berlink
       if(v)this.saatKena?.(v);                              // buka linknya
       this.D?.ketuk(P.tx,P.ty)                              // beri tahu dunia bahwa ada klik
@@ -79,7 +98,7 @@ export class Mesin{                               // mesin yang menjalankan semu
       window.__m=this;                          // buka mesinnya untuk pengecekan
       window.__langkah=(dt,n=1)=>{for(let i=0;i<n;i++)this.langkah(dt,i<n-1)} // maju sekian langkah
     } else {                                    // saat web dipakai biasa
-        let l=performance.now(),buruk=0,hit=0;  // waktu terakhir dan penghitung gambar yang tersendat
+        let l=performance.now(),buruk=0,hit=0,lama=0; // waktu terakhir, penghitung gambar yang lambat, dan jumlah waktunya
         const f=n=>{                            // dijalankan tiap bingkai gambar
           this.raf=requestAnimationFrame(f);    // minta bingkai berikutnya
           this.lenis?.raf(n);                   // jalankan gulir halus
@@ -87,19 +106,65 @@ export class Mesin{                               // mesin yang menjalankan semu
           const asli=n-l;                       // lama sebenarnya
           l=n;                                  // catat waktunya
           if(this.jeda||document.hidden)return; // berhenti kalau ditahan atau tab sedang tidak dilihat
+          // ↓ berhenti juga selama ada jendela terbuka di depan, supaya jendelanya ringan digulir
+          if(document.documentElement.classList.contains('jendela'))return;
+          // turunkan mutu gambar kalau perangkatnya kewalahan, supaya gerakannya tetap lancar
+          hit++;                                // hitung bingkai
+          lama+=asli;                           // jumlahkan waktunya
+          if(asli>22)buruk++;                   // hitung bingkai yang lambat, di bawah 45 gambar per detik
+          if(hit>=45||(lama>1100&&hit>=12)){    // nilai setiap 45 bingkai, atau setiap 1,1 detik kalau sangat lambat
+            if(buruk>hit*.4)this.ringankan(lama/hit); // kalau sering lambat, ringankan
+            hit=buruk=lama=0                    // mulai hitungan baru
+          }                                     // akhir dari: nilai setiap 45 bingkai
+          // ↓ di HP dan perangkat lemah, bayangan cukup digambar ulang setiap dua bingkai
+          if(!this.r.shadowMap.autoUpdate)this.r.shadowMap.needsUpdate=hit%2===0;
           this.langkah(dt)                      // gerakkan semuanya
-          // turunkan ketajaman kalau perangkatnya berat
-          hit++;              // hitung bingkai
-          if(asli>30)buruk++; // hitung bingkai yang tersendat
-          if(hit>=70){        // nilai setiap 70 bingkai
-            // ↓ kalau sering tersendat, turunkan ketajaman gambar
-            if(buruk>38&&this.pr>.8){this.maks=Math.max(.8,this.pr-.3);this.ukur()}
-            hit=buruk=0                   // mulai hitungan baru
-          }                               // akhir dari: nilai setiap 70 bingkai
         };                                // akhir dari: dijalankan tiap bingkai gambar
         this.raf=requestAnimationFrame(f) // mulai
     }                                     // akhir dari: saat web dipakai biasa
   }                                       // akhir dari: dijalankan sekali saat web dibuka
+  ringankan(rata){                        // menurunkan mutu gambar sedikit demi sedikit, rata = lama satu gambar dalam milidetik
+    if(this.dibatasi)return;              // memang dibatasi perangkatnya, menurunkan mutu tidak ada gunanya
+    this.awal??={rata,pr:this.pr};        // catat keadaan sebelum diturunkan
+    // ↓ mutu sudah diturunkan tapi tidak jadi lebih cepat: berarti dibatasi 30 gambar per detik, misalnya mode hemat baterai
+    if(this.pr<=1&&this.awal.pr>1&&!this.hemat&&rata<36&&rata>this.awal.rata*.93){
+      this.dibatasi=true;                 // catat supaya tidak dicoba lagi
+      this.pr=this.maks=this.awal.pr;     // kembalikan ketajaman semula
+      this.r.setPixelRatio(this.pr);      // pasang ketajamannya
+      return                              // selesai
+    }                                     // akhir dari: memang dibatasi perangkatnya
+    if(this.pr>1){                        // langkah pertama: ketajaman gambar 3D
+      this.pr=this.maks=Math.max(1,this.pr-(rata>38?.5:.25)); // turunkan seperempat, atau setengah kalau sangat lambat
+      this.r.setPixelRatio(this.pr)       // pasang ketajamannya
+    }else if(!this.hemat){                // langkah kedua: bayangan dan efek kaca
+      this.hemat=true;                    // tandai mode hemat
+      this.r.shadowMap.autoUpdate=false;  // bayangan tidak digambar ulang tiap bingkai
+      document.documentElement.classList.add('ringan') // matikan efek kaca di menu
+    }else if(this.pr>.75){                // langkah terakhir: ketajaman paling rendah
+      this.pr=this.maks=.75;              // tiga perempat
+      this.r.setPixelRatio(this.pr)       // pasang ketajamannya
+    }                                     // akhir dari: langkah terakhir
+  }                                       // akhir dari: menurunkan mutu gambar sedikit demi sedikit
+  cap(){ return [innerWidth,this.k.clientHeight,devicePixelRatio].join() } // tanda ukuran layar, untuk tahu benar benar berubah atau tidak
+  nilai(){                                // di HP: menilai kekuatan kartu grafis selagi pintu tertutup, lalu memilih ketajaman yang pas
+    if(!this.hp||this.dinilai||uji)return; // cukup sekali, dan hanya di HP
+    this.dinilai=true;                    // catat
+    const g=this.r.getContext(),titik=new Uint8Array(4),l=[]; // alat gambar, wadah satu titik, dan catatan waktu
+    for(let i=0;i<5;i++){                 // gambar lima kali
+      const t=performance.now();          // waktu mulai
+      this.r.shadowMap.needsUpdate=true;  // sekalian bayangannya
+      this.r.render(this.D.sc,this.D.cam); // gambar
+      g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,titik); // baca satu titik supaya menunggu sampai gambarnya benar benar jadi
+      l.push(performance.now()-t)         // catat lamanya
+    }                                     // akhir dari: gambar lima kali
+    const ms=l.sort((a,b)=>a-b)[1];       // ambil waktu tercepat kedua
+    this.ms=ms;                           // simpan untuk pengecekan
+    if(ms<5.5)this.maks=2;                // HP kuat: ketajaman 2
+    else if(ms>22){this.maks=1;this.hemat=true;document.documentElement.classList.add('ringan')} // HP sangat lemah: ketajaman 1 tanpa efek kaca
+    else if(ms>11)this.maks=1.25;         // HP lemah: ketajaman 1,25
+    this.pr=Math.min(devicePixelRatio||1,this.maks||1.5); // selain itu 1,5
+    this.r.setPixelRatio(this.pr)         // pasang ketajamannya
+  }                                       // akhir dari: menilai kekuatan kartu grafis
   ukur(){                                 // mengukur layar dan menyesuaikan gambar
     const S=this.S,w=innerWidth,h=this.k.clientHeight||innerHeight,lt=S.tegak; // lebar, tinggi, dan bentuk layar sebelumnya
     S.w=w;                                // catat lebar
@@ -108,8 +173,9 @@ export class Mesin{                               // mesin yang menjalankan semu
     S.L=TINGGI*S.aspek;                   // lebar pandangan di dunia 3D
     S.tegak=S.aspek<.95;                  // dianggap tegak kalau lebarnya kurang dari 0,95 tinggi
     S.pil=S.tegak?(this.kini==='proyek'||this.kini==='pengalaman'?this.pilTinggi():26):0 // tempat untuk tombol lift di HP
-    // ↓ ketajaman gambar: paling tinggi 2 di HP dan 1,75 di laptop
-    this.pr=uji?(+new URLSearchParams(location.search).get('dpr')||1):Math.min(devicePixelRatio||1,this.maks||(S.tegak?2:1.75));
+    this.capLama=this.cap();              // catat tanda ukurannya
+    // ↓ ketajaman gambar: mulai dari 1,5. Di HP yang kuat dinaikkan jadi 2 oleh nilai()
+    this.pr=uji?(+new URLSearchParams(location.search).get('dpr')||1):Math.min(devicePixelRatio||1,this.maks||1.5);
     this.r.setPixelRatio(this.pr); // pasang ketajamannya
     this.r.setSize(w,h,false)      // pasang ukurannya
     document.documentElement.classList.toggle('tegak',S.tegak) // beri tahu aturan tampilan kalau layarnya tegak
@@ -149,6 +215,7 @@ export class Mesin{                               // mesin yang menjalankan semu
   bangunUlang(mulaiDi=Math.round(this.S.P)){              // membangun ulang dunia 3D
     const S=this.S,l=this.D;                              // keadaan dan dunia yang lama
     this.D=null;                                          // kosongkan dulu
+    this.lepasJari=false;                                 // lupakan usapan dari halaman sebelumnya
     l?.bersih();                                          // buang dunia yang lama dari memori
     const d=DUNIA[this.kini];                             // isi 3D halaman ini
     this.D=buatDunia(S,this.A,{...d,bahasa:this.bahasa}); // buat dunia baru
@@ -166,20 +233,32 @@ export class Mesin{                               // mesin yang menjalankan semu
     this.J.susun(this.seksi);                          // susun hurufnya
     document.documentElement.classList.add('timbul3d') // tandai judul 3D sudah menyala
   }                                                    // akhir dari: menyusun judul 3D mengikuti letak teks
-  // ruang di sebelahnya dibangun dan digambar sekali selagi pintu masih tertutup, supaya tidak tersendat waktu dibuka
-  async hangat(){                                           // menyiapkan ruang di atas dan bawahnya sebelum pintu dibuka
-    const p=Math.round(this.S.P),D=this.D,napas=()=>new Promise(r=>setTimeout(r,12)); // ruang sekarang dan jeda 12 milidetik
-    for(const i of[p+1,p-1]){ await napas(); if(this.D!==D)return; D.bangun(i) } // bangun ruang sesudah dan sebelumnya
-    await napas();                                          // jeda sebentar
-    if(this.D!==D)return;                                   // berhenti kalau dunianya sudah berganti
-    this.panaskan();                                        // siapkan warna ruang yang belum terlihat
-    // ↓ tunggu sampai siap, paling lama 0,6 detik, selagi pintunya masih tertutup
-    for(let i=0;i<50&&this.r.info.programs.some(p=>!p.isReady());i++)await napas();
-    if(this.D!==D)return;                                   // berhenti kalau dunianya sudah berganti
-    this.intip(p+1);                                        // gambar ruang sesudahnya sekali
-    this.intip(p-1);                                        // gambar ruang sebelumnya sekali
-    this.langkah(0)                                         // gambar ruang sekarang di belakang layar
-  }                                                         // akhir dari: menyiapkan ruang di atas dan bawahnya sebelum pintu dibuka
+  // ruang lain dibangun dan digambar sekali selagi pintu masih tertutup, supaya tidak tersendat waktu langsung digulir
+  async hangat(){                                           // menyiapkan ruang lain sebelum pintu dibuka
+    const p=Math.round(this.S.P),D=this.D,napas=()=>new Promise(r=>setTimeout(r,4)); // ruang sekarang dan jeda 4 milidetik
+    // ↓ batas waktunya: 0,7 detik waktu web dibuka (1 detik di HP), 0,32 detik waktu pindah halaman
+    const batas=performance.now()+(this.pernah?320:this.hp?1000:700);
+    this.pernah=true;                                       // web sudah pernah dibuka
+    const u=[...Array(D.N).keys()].filter(i=>i!==p).sort((a,b)=>Math.abs(a-p)-Math.abs(b-p)),jadi=[]; // urutkan dari yang paling dekat
+    for(const i of u){                                      // bangun satu per satu
+      if(jadi.length>1&&performance.now()>batas)break;      // waktunya habis, sisanya disiapkan nanti waktu senggang
+      await napas();                                        // beri jeda supaya pintunya tetap bergerak halus
+      if(this.D!==D)return;                                 // berhenti kalau dunianya sudah berganti
+      D.bangun(i);                                          // bangun ruangnya
+      jadi.push(i)                                          // catat
+    }                                                       // akhir dari: bangun satu per satu
+    this.panaskan();                                        // siapkan semua warnanya
+    // ↓ tunggu sampai siap, paling lama sekitar 0,4 detik
+    for(let i=0;i<80&&this.r.info.programs.some(q=>!q.isReady());i++)await napas();
+    for(const i of jadi){                                   // untuk tiap ruang yang baru dibangun
+      await napas();                                        // jeda sebentar
+      if(this.D!==D)return;                                 // berhenti kalau dunianya sudah berganti
+      this.intip(i,false)                                   // gambar sekali di belakang pintu
+    }                                                       // akhir dari: untuk tiap ruang yang baru dibangun
+    this.r.shadowMap.needsUpdate=true;                      // gambar bayangannya juga
+    this.langkah(0);                                        // gambar ruang sekarang di belakang pintu
+    this.nilai()                                            // pilih ketajaman yang pas untuk HP ini
+  }                                                         // akhir dari: menyiapkan ruang lain sebelum pintu dibuka
   // tanpa ini, tiap ruang yang baru pertama kali dilihat bikin gambarnya berhenti sebentar
   panaskan(){                                               // mengirim warna dan gambar semua ruang ke kartu grafis lebih awal
     const {sc,cam}=this.D;                                  // panggung dan kameranya
@@ -190,13 +269,15 @@ export class Mesin{                               // mesin yang menjalankan semu
     }));                                                    // akhir dari: untuk tiap bahan di semua benda
     this.r.compile(sc,cam)                                  // siapkan semua warna dan cahayanya
   }                                                         // akhir dari: mengirim warna dan gambar semua ruang lebih awal
-  intip(i){                                                 // menggambar ruang i sekali tanpa terlihat, supaya bendanya sudah siap di kartu grafis
+  intip(i,timpa=true){                                      // menggambar ruang i sekali tanpa terlihat, supaya bendanya sudah siap di kartu grafis
     const D=this.D,k=D.intip(i);                            // dunia dan kamera yang diarahkan ke ruang itu
     if(!k)return;                                           // lewati kalau ruangnya belum ada
+    this.r.shadowMap.needsUpdate=true;                      // gambar bayangannya juga
     this.r.render(D.sc,k);                                  // gambar ruang itu
     D.selesaiIntip(i);                                      // sembunyikan lagi kalau memang jauh
-    this.r.render(D.sc,D.cam)                               // langsung timpa dengan gambar yang benar
+    if(timpa)this.r.render(D.sc,D.cam)                      // langsung timpa dengan gambar yang benar
   }                                                         // akhir dari: menggambar ruang i sekali tanpa terlihat
+  sibuk(){ return !!this.lenis?.isScrolling||this.sentuh } // benar kalau halaman sedang digulir
   antre(baru){                                              // menyiapkan ruang lain satu per satu saat senggang. baru = ruang yang tinggal digambar sekali
     clearTimeout(this.q);                                   // batalkan yang masih menunggu
     const D=this.D;                                         // dunia yang sedang tampil
@@ -204,10 +285,14 @@ export class Mesin{                               // mesin yang menjalankan semu
       if(!D||this.D!==D)return;                             // berhenti kalau dunianya sudah berganti
       const p=Math.round(this.S.P);                         // ruang yang sedang dilihat
       // ↓ sedang digulir dan ruang di sebelahnya sudah siap: tunggu dulu supaya gulirannya lancar
-      if(this.lenis?.isScrolling&&D.ada(p+1)&&D.ada(p-1)){this.antre(baru);return}
+      if(this.sibuk()&&D.ada(p+1)&&D.ada(p-1)){this.antre(baru);return}
       if(baru!=null)this.intip(baru);                       // gambar sekali ruang yang tadi disiapkan
       const u=[...Array(D.N).keys()].sort((a,b)=>Math.abs(a-p)-Math.abs(b-p)); // urutkan dari yang paling dekat
-      for(const i of u)if(D.bangun(i)){this.panaskan();this.antre(i);return} // bangun dan siapkan satu, lalu jadwalkan berikutnya
+      for(const i of u)if(D.bangun(i)){                     // bangun satu ruang
+        // ↓ warnanya disiapkan sesaat kemudian, supaya kerjanya terbagi dua dan tidak terasa
+        this.q=setTimeout(()=>{if(this.D===D){this.panaskan();this.antre(i)}},60);
+        return                                              // sisanya giliran berikutnya
+      }                                                     // akhir dari: bangun satu ruang
     },260)                                                  // jeda 260 milidetik
   }                                                         // akhir dari: membangun ruang lain satu per satu saat senggang
   pilTinggi(){ return innerHeight<730?62:84 }               // tinggi tempat tombol lift di HP
@@ -217,6 +302,8 @@ export class Mesin{                               // mesin yang menjalankan semu
     // ↓ ambil semua ruang beserta ukurannya
     this.seksi=[...document.querySelectorAll('[data-ruang]')].map(el=>({el,l:el.querySelector('.layar'),b:+el.dataset.babakTotal||1,atas:el.offsetTop,t:el.offsetHeight,ada:el.dataset.ada,ak:el._ak}));
     this.lh=this.seksi[0]?.l?.offsetHeight||innerHeight // tinggi satu layar
+    // ↓ daftar tempat berhenti: awal tiap ruang dan tiap tabnya, dipakai usapan jari di HP
+    this.henti=this.seksi.flatMap(q=>[...Array(q.b)].map((_,b)=>this.letak(q,b)))
   }                                                     // akhir dari: mencatat letak dan tinggi tiap ruang di halaman
   posisi(){                                             // menghitung sedang di ruang mana dan tab berapa
     const s=this.seksi,y=scrollY,h=this.lh;             // daftar ruang, posisi gulir, dan tinggi layar
@@ -236,19 +323,24 @@ export class Mesin{                               // mesin yang menjalankan semu
     return i>=b-1?b-1:i+ss(0,.7,f)                      // langsung mulai bergerak, lalu diam sebentar di tab berikutnya
   // ↓ akhir dari: menghitung tab dari posisi gulir
   }
+  letak(q,b){ return q.atas+(b?Math.max(0,q.t-this.lh)*(b-.1)/(q.b-SISA):0) } // posisi gulir untuk ruang q dan tab b
   gulirKe(i,b=0,halus=true){                              // menggulir ke ruang i dan tab b
     const q=this.seksi[i];                                // ruang tujuannya
     if(!q)return;                                         // lewati kalau tidak ada
-    const tahan=Math.max(0,q.t-this.lh);                  // panjang gulir untuk semua tab
-    const y=q.atas+(b?tahan*(b-.1)/(q.b-SISA):0);         // posisi gulir yang dituju
-    this.gulirY(y,halus)                                  // gulir ke sana
+    this.gulirY(this.letak(q,b),halus)                    // gulir ke sana
   }                                                       // akhir dari: menggulir ke ruang i dan tab b
   gulirY(y,halus=true){                                   // menggulir ke posisi y
     if(!this.lenis){                                      // kalau gulir halus tidak dipakai
       scrollTo({top:y,behavior:halus&&!this.tenang.matches&&!uji?'smooth':'instant'}); // pakai gulir bawaan browser
       return                                              // selesai
     }                                                     // akhir dari: kalau gulir halus tidak dipakai
-    if(!halus){this.otomatis=false;this.lenis.scrollTo(y,{immediate:true,force:true});return} // langsung lompat tanpa gerakan
+    this.lepasJari=false;                                 // bukan lagi urusan usapan jari
+    if(!halus){                                           // kalau diminta langsung lompat
+      this.otomatis=false;                                // tidak ada gerakan otomatis
+      this.lenis.scrollTo(y,{immediate:true,force:true}); // lompat tanpa gerakan
+      this.yl=scrollY;                                    // catat posisi barunya supaya lompatannya tidak dikira guliran
+      return                                              // selesai
+    }                                                     // akhir dari: kalau diminta langsung lompat
     this.otomatis=true;                                   // tandai sedang digerakkan web
     const selesai=()=>{this.otomatis=false};              // tugas saat sampai
     const j=Math.abs(y-scrollY)/this.lh;                  // jaraknya dalam jumlah layar
@@ -272,30 +364,52 @@ export class Mesin{                               // mesin yang menjalankan semu
   sampaikan(dt){                                             // kalau berhenti di antara dua ruang, bantu sampai ke ruang terdekat
     const y=scrollY,g=y-this.yl,L=this.lenis;                // posisi sekarang, pergeserannya, dan gulir halus
     this.yl=y;                                               // catat posisinya
-    if(!L||this.sentuh)return;                               // tidak ada gulir halus, atau jari masih menyentuh
+    if(!L)return;                                            // tidak ada gulir halus
     if(this.otomatis&&L.isScrolling)return;                  // masih digerakkan web, tunggu sampai selesai
     this.otomatis=false;                                     // sudah selesai
-    const geser=Math.abs(g)>.6;                              // benar kalau halaman masih bergeser
-    if(geser)this.ag=Math.sign(g);                           // catat arahnya: 1 turun, -1 naik
+    this.vg+=(g-this.vg)*.3;                                 // pergeseran rata rata, supaya jari yang bergetar sedikit tidak mengubah arah
+    const geser=Math.abs(g)>.6,gr=this.sentuh?this.vg:g;     // benar kalau halaman masih bergeser, dan pergeseran yang dipakai menentukan arah
+    if(Math.abs(gr)>.6)this.ag=Math.sign(gr);                // catat arahnya: 1 turun, -1 naik. Dicatat juga selama jari masih menempel
+    if(this.sentuh)return;                                   // jari masih menyentuh, biarkan mengikuti jari
+    if(this.lepasJari){this.lepasJari=false;if(this.usapan(y,this.vg/Math.max(dt,.008)))return} // jari baru dilepas: langsung menuju tempat berhenti berikutnya
     this.diam=geser?0:this.diam+dt;                          // hitung lama diamnya
     const halus=L.isScrolling==='smooth';                    // benar kalau digulir pakai roda atau trackpad
-    // ↓ roda atau trackpad: mulai membantu begitu gulirannya selesai. Layar sentuh: tunggu berhenti dulu
-    if(halus?performance.now()-this.roda<110&&this.ekor<80:this.diam<.1)return;
+    // ↓ roda atau trackpad: mulai membantu begitu gulirannya selesai. Layar sentuh: begitu luncurannya tinggal pelan
+    if(halus?performance.now()-this.roda<110&&this.ekor<80:this.diam<.04&&Math.abs(g)>dt*320)return;
     const s=this.seksi,u=halus?L.targetScroll:y;             // daftar ruang, dan posisi berhentinya nanti
     for(let i=0;i<s.length-1;i++){                           // periksa tiap celah antar ruang
       const q=s[i],a=q.atas+q.t-this.lh,b=q.atas+q.t;        // awal dan akhir celahnya
       if(u>a+1&&u<b-1){                                      // kalau berhentinya di dalam celah
         const f=(u-a)/(b-a);                                 // sudah sejauh mana
         // ↓ tujuannya sesuai arah gerak, tapi geseran yang kecil sekali dibiarkan
-        const ke=this.ag>0?(f>.14?b:null):(f<.86?a:null);
+        const ke=this.ag>0?(f>.14?b:this.hp?a:null):(f<.86?a:this.hp?b:null); // di HP geseran kecil dikembalikan ke tempatnya
         if(ke===null)return;                                 // tidak perlu dibantu
         this.otomatis=true;                                  // tandai sedang digerakkan web
-        // ↓ langsung melaju lalu berhenti pelan, lamanya 0,5 sampai 0,95 detik tergantung jarak
-        L.scrollTo(ke,{duration:clamp(.45+Math.abs(ke-y)/this.lh*.5,.5,.95),easing:x=>1-Math.pow(1-x,3),onComplete:()=>{this.otomatis=false}});
+        // ↓ langsung melaju lalu berhenti pelan, lamanya 0,42 sampai 0,8 detik tergantung jarak
+        L.scrollTo(ke,{duration:clamp(.4+Math.abs(ke-y)/this.lh*.4,.42,.8),easing:x=>1-Math.pow(1-x,3),onComplete:()=>{this.otomatis=false}});
         return                                               // selesai
       }                                                      // akhir dari: kalau berhentinya di dalam celah
     }                                                        // akhir dari: periksa tiap celah antar ruang
   }                                                          // akhir dari: kalau berhenti di antara dua ruang, bantu sampai ke
+  // tanpa ini, luncuran di HP sering kebablasan melewati satu tab, atau berhenti lama di antara dua ruang
+  usapan(y,v){                                               // satu usapan jari pindah satu langkah. y = posisi sekarang, v = kecepatan jari dalam piksel per detik
+    const h=this.henti,n=h.length,arah=this.ag,jauh=y-this.y0; // daftar tempat berhenti, jumlahnya, arah, dan jauh usapannya
+    if(!this.hp||n<2||!arah||Math.abs(jauh)<6)return false;  // bukan usapan
+    if(y>h[n-1]+2&&(arah>0||y+v*.22>h[n-1]))return false;    // di bagian paling bawah halaman, biarkan menggulir biasa
+    let k=0;                                                 // nomor tempat berhenti waktu jari mulai menempel
+    for(let i=1;i<n;i++)if(Math.abs(h[i]-this.y0)<Math.abs(h[k]-this.y0))k=i; // cari yang paling dekat
+    // ↓ tempat berhenti berikutnya dan jaraknya. Dari bagian paling bawah halaman, naiknya ke tab terakhir dulu
+    const a=arah<0&&this.y0>h[n-1]+20?n-1:clamp(k+arah,0,n-1),selangkah=Math.abs(h[a]-h[k])||1;
+    if(jauh*arah>selangkah*.1||v*arah>250)k=a;               // usapannya cukup jauh atau cukup cepat: maju satu langkah
+    const duga=y+v*.22;                                      // kira kira sampai mana kalau dibiarkan meluncur
+    while(k+arah>=0&&k+arah<n&&(duga-(h[k]+h[k+arah])/2)*arah>0)k+=arah; // usapan yang sangat kuat boleh lebih dari satu langkah
+    const s=Math.abs(h[k]-y);                                // sisa jaraknya
+    if(s<1)return true;                                      // sudah sampai
+    this.otomatis=true;                                      // tandai sedang digerakkan web
+    // ↓ lamanya disesuaikan supaya kecepatannya nyambung dengan jari, antara 0,3 sampai 0,6 detik
+    this.lenis.scrollTo(h[k],{duration:clamp(3*s/Math.max(Math.abs(v),500),.3,.6),easing:x=>1-Math.pow(1-x,3),onComplete:()=>{this.otomatis=false}});
+    return true                                              // sudah diurus
+  }                                                          // akhir dari: satu usapan jari pindah satu langkah
   langkah(dt,tanpaGambar){                                   // menggerakkan semuanya satu langkah
     const S=this.S,D=this.D;                                 // keadaan dan dunia sekarang
     if(!D)return;                                            // berhenti kalau dunianya belum ada
@@ -305,7 +419,7 @@ export class Mesin{                               // mesin yang menjalankan semu
     if(this.terbuka)S.datang=tn?4:S.datang+dt;               // berapa detik sejak web dibuka, dipakai kereta di Beranda
     const [P,f]=this.posisi();                               // ruang dan tab yang dituju
     S.Pt=P;                                                  // catat ruang yang dituju
-    const l=S.P,kc=1-Math.exp(-dt*(tn?30:15));              // seberapa cepat gambar mengejar gulir, 15 makin besar makin cepat
+    const l=S.P,kc=1-Math.exp(-dt*(tn?30:this.hp?36:15));   // seberapa cepat gambar mengejar gulir. Di HP 36 supaya menempel di jari, di laptop 15
     S.P+=(P-S.P)*kc;                                         // bergerak mendekati tujuan
     if(Math.abs(P-S.P)<.0005)S.P=P;                          // kalau sudah sangat dekat, anggap sampai
     const la=this.kini==='beranda'&&S.P<.63;                 // benar kalau sedang melihat langit di Beranda
@@ -317,11 +431,11 @@ export class Mesin{                               // mesin yang menjalankan semu
     D.bangun(Math.round(P));                                 // bangun ruang yang dituju kalau belum ada
     S.arah=this.arah;                                        // arah gerak
     if(!this.jeda||uji)S.masuk=tn?1:Math.min(1,S.masuk+dt/1.7); // kemajuan gerakan masuk, lamanya 1,7 detik. Langsung selesai kalau gerakan dikurangi
-    S.keluar=this.pergi?Math.min(1,S.keluar+dt/.62):0        // kemajuan gerakan keluar, lamanya 0,62 detik
+    S.keluar=this.pergi?Math.min(1,S.keluar+dt/.42):0        // kemajuan gerakan keluar, lamanya 0,42 detik
     const ki=Math.floor(P+.0001);                            // nomor ruang sekarang
     for(let i=0;i<S.fase.length;i++){                        // untuk tiap ruang
       const b=(this.seksi[i]?.b||1)-1, tj=i<ki?b:i>ki?0:f;   // tab yang dituju di ruang ini
-      S.fase[i]+=(tj-S.fase[i])*(1-Math.exp(-dt*(tn?30:9)))  // bergerak halus ke tab itu
+      S.fase[i]+=(tj-S.fase[i])*(1-Math.exp(-dt*(tn?30:this.hp?13:9))) // bergerak halus ke tab itu
     }                                                        // akhir dari: untuk tiap ruang
     const p=S.ptr;                                           // catatan kursor
     p.aktif-=dt;                                             // kurangi waktu aktifnya
@@ -335,7 +449,7 @@ export class Mesin{                               // mesin yang menjalankan semu
     for(let i=0;i<this.seksi.length;i++){         // untuk tiap ruang
       const q=this.seksi[i],d=S.P-i,a=Math.abs(d) // ruang ini dan jaraknya dari pandangan
       // ↓ teks tampil kalau ruangnya dekat dan gulirnya tidak terlalu cepat
-      const ada=this.terbuka&&a<(q.ada==='ada'?.3:.47)&&(laju<3.4||a<.12),
+      const ada=this.terbuka&&a<(q.ada==='ada'?.3:.6)&&(laju<3.4||a<.12),
         // ↓ keadaan teks: ada, belum datang, atau sudah lewat
         st=ada?'ada':!this.terbuka?(this.pergi?(this.arah>0?'lewat':'belum'):(this.arah>0||!q.ada?'belum':'lewat')):d>0?'lewat':'belum'
       if(st!==q.ada){                                  // hanya kalau berubah
