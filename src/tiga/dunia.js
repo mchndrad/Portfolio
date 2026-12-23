@@ -284,7 +284,7 @@ export function buatDunia(S,A,{ruang,tanah,permukaan,bahasa,dasarM=0}){
   const fokus=P=>{                                      // tinggi yang harus dilihat kamera di ruang nomor P
     const a=clamp(P,0,N-1),i=Math.floor(a),f=a-i;       // ruang sekarang dan seberapa jauh menuju berikutnya
     const L0=j=>-j*G*sk-(permukaan&&j===0?fl0:fl);      // tinggi pandang satu ruang
-    return i>=N-1?L0(N-1):lerp(L0(i),L0(i+1),lerp(f,ss(0,1,f),.7)) // bergerak halus dari ruang ini ke berikutnya
+    return i>=N-1?L0(N-1):lerp(L0(i),L0(i+1),lerp(f,ss(0,1,f),.4)) // bergerak halus dari ruang ini ke berikutnya
   }                                                     // akhir dari: tinggi yang harus dilihat kamera di ruang nomor P
   // tinggi kamera sekarang, termasuk gerakan waktu datang dan pergi
   const mata=()=>{                     // tinggi kamera saat ini
@@ -337,6 +337,14 @@ export function buatDunia(S,A,{ruang,tanah,permukaan,bahasa,dasarM=0}){
     geserTeks:i=>(mata()-fokus(i))/TINGGI*S.h,        // seberapa jauh teks harus digeser supaya ikut dunia 3D
     batas:p=>S.h*(.5-(p?fl0+5.1*sk:fl+(RH+.12)*sk)/TINGGI)-10, // batas bawah teks di HP supaya tidak menutupi ruang
     ruangSelesai:()=>D.every(Boolean),                // benar kalau semua ruang sudah dibangun
+    ada:i=>i<0||i>=N||!!D[i],                         // benar kalau ruang ke i sudah dibangun, atau memang tidak ada
+    intip(i){                                         // mengarahkan kamera bantu ke ruang ke i
+      if(!D[i])return null;                           // ruangnya belum dibangun
+      this.keDunia(i,0,0);                            // arahkan kamera bantunya
+      D[i].g.visible=true;                            // tampilkan isinya
+      return camR                                     // kembalikan kameranya
+    },                                                // akhir dari: mengarahkan kamera bantu ke ruang ke i
+    selesaiIntip(i){ D[i].g.visible=Math.abs(S.P-i)<.98 }, // tampilkan hanya kalau memang dekat
     ketuk(nx,ny){                                     // dipanggil saat layar diklik
       loncat=1;                                       // benda di ruang melompat kecil
       const i=Math.round(S.P),d=D[i];                 // ruang yang sedang dilihat

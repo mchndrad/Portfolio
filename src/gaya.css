@@ -473,11 +473,15 @@ main { /* isi halaman */
 /* satu ruang */
 
 .ruang { /* satu ruang */
-  height: calc(100svh + var(--b)*62svh); /* tinggi */
+  height: calc(100svh + (var(--b) - .65)*50svh); /* tinggi: satu layar, ditambah jarak gulir untuk tiap tab. Angka .65 sama dengan SISA di mesin.js */
 } /* selesai */
 
-.ruang[data-babak-total="1"] { /* satu ruang yang isinya satu babak */
-  height: 134svh; /* tinggi */
+.tegak .ruang { /* satu ruang untuk HP atau layar tegak */
+  height: calc(100svh + (var(--b) - .65)*72svh); /* tinggi: jarak tiap tab lebih panjang, supaya usapan jari tidak melewati tab */
+} /* selesai */
+
+.ruang.ruang[data-babak-total="1"] { /* satu ruang yang isinya satu babak */
+  height: 100svh; /* tinggi: pas satu layar, supaya begitu digulir langsung bergerak */
 } /* selesai */
 
 [data-hal=kontak] .ruang { /* satu ruang di halaman Kontak */
@@ -2986,7 +2990,7 @@ html.lenis,html.lenis body { /* seluruh web, badan halaman saat gulir halus jala
   display: none; /* disembunyikan */
 } /* selesai */
 
-.tanpa3d .ruang { /* satu ruang kalau 3D tidak jalan */
+html.tanpa3d .ruang.ruang { /* satu ruang kalau 3D tidak jalan */
   height: auto; /* tinggi menyesuaikan */
 } /* selesai */
 
