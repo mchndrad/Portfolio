@@ -1,0 +1,23 @@
+{
+  "name": "portofolio-chandra",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build",
+    "build:artefak": "vite build --mode artefak",
+    "preview": "vite preview --host"
+  },
+  "dependencies": {
+    "lenis": "^1.3.32",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.4.0",
+    "simple-icons": "^16.41.0",
+    "vite": "^8.4.5"
+  }
+}

@@ -1,0 +1,9 @@
+# alat bantu dari npm, dipasang ulang otomatis oleh Vercel
+node_modules
+
+# hasil jadi web, dibuat ulang otomatis oleh Vercel
+dist
+dist-artefak
+
+# berkas bawaan Mac
+.DS_Store

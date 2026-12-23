@@ -1,0 +1,3760 @@
+/* BERKAS INI: semua tampilan web: warna, ukuran huruf, jarak, dan gerakan tulisan */
+/* Cara baca: penjelasan ada di kanan baris. Tanda ↓ berarti penjelasan untuk baris di bawahnya */
+/* Warna utama dan jarak dari tepi layar ada di :root, tepat di bawah ini */
+/* Satuan: px = piksel, em = kali besar huruf, vw = persen lebar layar, svh = persen tinggi layar */
+/* Bagian yang bisa dicari dengan Cmd+F: papan menu, satu ruang, tombol lift, kaki, pintu lift, cuplikan, ringkasan cepat, bagian cerita, */
+/* laptop yang pendek, layar tegak, tulisan masuk dan keluar, tanpa WebGL, HP dengan posisi rebah, tablet tegak */
+
+:root { /* pengaturan utama: warna, jarak, dan huruf */
+  --krem: #f5efdf;                          /* warna krem, untuk tulisan terang */
+  --tinta: #23434b;                         /* warna tinta, untuk tulisan gelap */
+  --nama: #2f6266;                          /* warna nama Muhamad Chandra di landing page */
+  --bata: #c0755f;                          /* warna bata */
+  --bata2: #a85f4b;                         /* warna bata yang lebih gelap */
+  --mustar: #d9b87c;                        /* warna kuning mustar */
+  --samar: rgba(245,239,223,.78);           /* warna tulisan yang lebih samar */
+  --garis: rgba(245,239,223,.24);           /* warna garis tipis */
+  --tepi: clamp(18px,4.6vw,72px);           /* jarak dari tepi layar */
+  --masuk: clamp(16px,3vw,60px);            /* tambahan jarak supaya teks tidak mepet kiri */
+  --teks: calc(var(--tepi) + var(--masuk)); /* letak mulai teks dari kiri */
+  --f: system-ui,sans-serif;                /* huruf bacaan, diisi dari huruf.js */
+  --ft: system-ui,sans-serif;               /* huruf timbul, diisi dari huruf.js */
+  --fm: Georgia,serif;                      /* huruf miring, diisi dari huruf.js */
+} /* selesai */
+
+* { /* semua benda */
+  box-sizing: border-box; /* lebar sudah termasuk jarak dalam */
+  margin: 0;              /* tanpa jarak luar */
+  min-width: 0;           /* tanpa lebar paling kecil */
+} /* selesai */
+
+html { /* seluruh web */
+  background: #365a62;                                     /* warna latar: biru kehijauan gelap */
+  color: var(--krem);                                      /* warna tulisan: krem */
+  font: 430 clamp(15.5px,calc(6.2px + .715vw),20px)/1.55 var(--f); /* jenis huruf dan ukurannya */
+  -webkit-text-size-adjust: 100%;                          /* HP tidak mengubah besar huruf sendiri */
+  scrollbar-color: #8fa9a6 #2f4f58;                        /* warna batang gulir */
+} /* selesai */
+
+html[data-hal=pengalaman] { /* seluruh web di halaman Pengalaman */
+  background: #4b3f45; /* warna latar: abu abu gelap */
+} /* selesai */
+
+html[data-hal=kontak] { /* seluruh web di halaman Kontak */
+  background: #243c48; /* warna latar: biru kehijauan gelap */
+} /* selesai */
+
+body { /* badan halaman */
+  overflow-x: clip; /* yang keluar batas dipotong */
+} /* selesai */
+
+h1,h2,h3 { /* judul besar, judul ruang, judul kecil */
+  line-height: 1.02;  /* jarak antar baris */
+  font-weight: 400;   /* tebal huruf: biasa */
+  text-wrap: balance; /* pembagian baris yang rapi */
+} /* selesai */
+
+/* tiga huruf: timbul untuk kata utama, miring untuk kata pendamping, sisanya huruf bacaan */
+
+.campur .baris { /* satu baris judul di judul campuran */
+  display: block; /* satu baris penuh */
+} /* selesai */
+
+/* ↓ huruf timbul, nama di menu, angkanya di angka hasil, nama tujuan di papan nama di pintu lift, tulisan tebal di tautan ke halaman berikutnya, dan lainnya */
+.timbul,.merek,.angka dt,.lampu b,.lanjut b,.arah b,.cuplikan .atas b,.jalur b,.penunjuk ol i,.tab.urut i,.indeks i,.riwayat i {
+  font-family: var(--ft);     /* jenis huruf: huruf timbul */
+  font-weight: 400!important; /* tebal huruf: biasa */
+} /* selesai */
+
+/* ↓ huruf miring, nama tempat, nama fakta di daftar fakta, tulisan "Peran" di peran saya, judul kecil di kelompok alat, dan lainnya */
+.miring,.tempat,dl:not(.angka) dt,.peran span,.kelompok h3,.catatan b,.gulir,.lampu span,.lanjut span,.lanjut b,.kecil {
+  font-family: var(--fm); /* jenis huruf: huruf miring */
+  font-weight: 400;       /* tebal huruf: biasa */
+} /* selesai */
+
+.miring { /* huruf miring */
+  font-size: 1.17em;       /* besar huruf */
+  letter-spacing: -.012em; /* jarak antar huruf */
+  line-height: .84;        /* jarak antar baris */
+  padding-right: .05em;    /* jarak dalam kanan */
+} /* selesai */
+
+.kata+.kata .miring { /* huruf miring pada kata kedua dan seterusnya */
+  padding-left: .03em; /* jarak dalam kiri */
+} /* selesai */
+
+.miring+.timbul { /* huruf timbul yang ada setelah huruf miring */
+  margin-left: .05em; /* jarak ke kiri */
+} /* selesai */
+
+/* ↓ nama fakta di daftar fakta, tulisan "Peran" di peran saya, tulisan kecil, ajakan menggulir */
+dl:not(.angka) dt,.blok .peran span,.blok .kecil,.gulir {
+  font-size: 1.12em; /* besar huruf */
+  line-height: 1.3;  /* jarak antar baris */
+} /* selesai */
+
+.campur { /* judul campuran */
+  padding-bottom: .1em; /* jarak dalam bawah */
+} /* selesai */
+
+.campur:has(.baris:last-child .miring) { /* judul campuran yang baris terakhirnya huruf miring */
+  padding-bottom: .19em; /* jarak dalam bawah */
+} /* selesai */
+
+.indeks .cap { /* logo kecil di daftar di daftar proyek atau pengalaman */
+  margin-left: auto;           /* dorong ke sisi lain */
+  align-self: center;          /* letak atas bawah: tengah */
+  height: 36px;                /* tinggi */
+  width: auto;                 /* lebar menyesuaikan */
+  max-width: 112px;            /* lebar paling besar */
+  object-fit: contain;         /* gambar tampil utuh, tidak terpotong */
+  padding: 6px 10px;           /* jarak dalam */
+  border-radius: 8px;          /* bulat sudut */
+  background: var(--krem);     /* warna latar: krem */
+  box-shadow: 0 2px 0 #cdbf9f; /* bayangan */
+} /* selesai */
+
+.timbul { /* huruf timbul */
+  color: var(--timbul,#efdcb4);                            /* warna tulisan: dari huruf.js */
+  text-shadow: 0 -.012em 0 #fff6df,0 .02em 0 #c79a5b,0 .045em 0 #a77b44,0 .075em .05em rgba(10,24,30,.5); /* ketebalan dan bayangan huruf */
+} /* selesai */
+
+.timbul3d .campur .timbul { /* huruf timbul di judul campuran saat judul 3D aktif */
+  color: transparent; /* warna tulisan: tembus pandang */
+  text-shadow: none;  /* tanpa bayangan huruf */
+} /* selesai */
+
+.campur .timbul .hrf { /* satu huruf judul di huruf timbul */
+  letter-spacing: .026em; /* jarak antar huruf */
+} /* selesai */
+
+/* NAMA BESAR di landing page */
+/* Fontnya khusus, dibuat dari Cormorant Garamond, isinya hanya huruf untuk "Muhamad Chandra" */
+/* Tiang huruf h di baris bawah tersambung ke huruf h di baris atas, jadi dua baris itu satu goresan */
+/* Angka .7 dan .467 di bawah ini yang membuatnya pas tersambung, jadi jangan diubah */
+
+@font-face { /* mendaftarkan font khusus nama */
+  font-family: 'Nama Chandra';                                 /* nama fontnya */
+  src: url('./aset/huruf/nama-chandra.woff2') format('woff2'); /* letak berkasnya */
+  font-display: block;                                         /* jangan tampil dengan font lain dulu */
+} /* selesai */
+
+html .pembuka h1.campur .baris:not(:first-child) { /* baris Muhamad dan baris Chandra */
+  display: block;                        /* satu baris penuh */
+  font-family: 'Nama Chandra',var(--fm); /* font khusus nama, cadangannya font miring web ini */
+  font-size: 1.56em;                     /* besar nama di laptop. Ubah di sini kalau mau lebih besar atau kecil */
+  line-height: .7;                       /* jarak antar baris, jangan diubah supaya huruf h tetap tersambung */
+} /* selesai */
+
+html.tegak .pembuka h1.campur .baris:not(:first-child) { /* baris Muhamad dan baris Chandra di HP atau layar tegak */
+  font-size: 1.68em; /* besar nama di HP, hampir selebar layar */
+} /* selesai */
+
+html .pembuka h1.campur { /* sapaan dan nama */
+  margin-bottom: -.16em; /* rapatkan ke jabatan, karena huruf nama tidak punya ekor ke bawah */
+} /* selesai */
+
+html .pembuka h1.campur .baris:last-child { /* baris Chandra */
+  padding-left: .467em;          /* geser ke kanan supaya huruf h tepat tersambung, jangan diubah */
+  font-feature-settings: 'ss01'; /* pakai bentuk h yang tersambung dan d yang lebih pendek */
+} /* selesai */
+
+html .pembuka h1.campur .timbul { /* tulisan namanya */
+  font-family: inherit; /* ikut font barisnya */
+  font-weight: 400;     /* tebal biasa */
+  font-synthesis: none; /* jangan ditebalkan buatan */
+  line-height: inherit; /* ikut jarak barisnya */
+  color: var(--nama);   /* warna nama, diatur di :root paling atas */
+  text-shadow: none;    /* tanpa bayangan */
+} /* selesai */
+
+html .pembuka h1.campur .timbul .hrf { /* satu huruf nama */
+  letter-spacing: 0; /* jarak antar huruf sudah diatur di fontnya */
+} /* selesai */
+
+html .pembuka h1.campur .baris:not(:first-child) .kata { /* kata Muhamad dan kata Chandra */
+  clip-path: none; /* jangan dipotong, supaya huruf bisa terbang dari kereta */
+} /* selesai */
+
+html .ruang.pembuka h1 .timbul .hrf { /* satu huruf nama waktu meninggalkan layar */
+  transition: opacity .3s,transform .4s; /* menghilang pelan */
+  translate: none;                       /* tidak bergeser waktu disentuh kursor, supaya huruf h tidak putus */
+} /* selesai */
+
+/* ↓ satu huruf nama sebelum masuk layar dan setelah lewat */
+html .ruang.pembuka[data-ada=belum] h1 .timbul .hrf,html .ruang.pembuka[data-ada=lewat] h1 .timbul .hrf {
+  opacity: 0;                 /* tidak terlihat */
+  transform: translateY(.2em); /* sedikit di bawah tempatnya */
+} /* selesai */
+
+html .ruang.pembuka[data-ada=ada] h1 .timbul .hrf { /* satu huruf nama waktu masuk layar lagi */
+  /* ↓ muncul satu per satu dari kiri, tanpa pantulan */
+  transition: opacity .5s calc(60ms + var(--i)*26ms),transform .8s cubic-bezier(.16,1,.3,1) calc(60ms + var(--i)*26ms);
+} /* selesai */
+
+.angka dt { /* angkanya di angka hasil */
+  color: var(--mustar);                                    /* warna tulisan: mustar */
+  text-shadow: 0 -.014em 0 #f0dcae,0 .025em 0 #a9854a,0 .05em 0 #86673a; /* ketebalan dan bayangan huruf */
+} /* selesai */
+
+.merek,.arah b { /* nama di menu, nama tautan di daftar tautan bergaris */
+  letter-spacing: 0; /* tanpa jarak antar huruf */
+} /* selesai */
+
+li,dd,.arah span { /* baris daftar, isi fakta, keterangan tautan di daftar tautan bergaris */
+  text-wrap: pretty; /* pembagian baris yang rapi */
+} /* selesai */
+
+ul,ol { /* daftar */
+  list-style: none; /* tanpa titik di depan daftar */
+  padding: 0;       /* tanpa jarak dalam */
+} /* selesai */
+
+i { /* angka atau tanda kecil */
+  font-style: normal; /* huruf tegak */
+} /* selesai */
+
+a { /* tautan */
+  color: inherit; /* warna tulisan: ikut induknya */
+} /* selesai */
+
+button { /* tombol */
+  font: inherit;    /* jenis huruf ikut induknya */
+  color: inherit;   /* warna tulisan: ikut induknya */
+  background: none; /* tanpa warna latar */
+  border: 0;        /* tanpa garis tepi */
+  cursor: pointer;  /* bentuk kursor */
+} /* selesai */
+
+:focus-visible { /* seluruh web saat dipilih dengan tombol Tab */
+  outline: 3px solid var(--mustar); /* garis luar */
+  outline-offset: 3px;              /* jarak garis luar */
+  border-radius: 6px;               /* bulat sudut */
+} /* selesai */
+
+main:focus { /* isi halaman saat dipilih */
+  outline: none; /* tanpa garis luar */
+} /* selesai */
+
+.lewati { /* tautan lewati menu */
+  position: fixed;         /* menempel di layar */
+  left: 16px;              /* jarak dari kiri */
+  top: -80px;              /* jarak dari atas */
+  z-index: 60;             /* urutan tumpukan, makin besar makin di depan */
+  background: var(--krem); /* warna latar: krem */
+  color: var(--tinta);     /* warna tulisan: tinta */
+  padding: 10px 16px;      /* jarak dalam */
+  border-radius: 10px;     /* bulat sudut */
+} /* selesai */
+
+.lewati:focus { /* tautan lewati menu saat dipilih */
+  top: 16px; /* jarak dari atas */
+} /* selesai */
+
+.kanvas { /* gambar 3D */
+  position: fixed;     /* menempel di layar */
+  inset: 0;            /* memenuhi tempatnya */
+  width: 100%;         /* lebar */
+  height: 100vh;       /* tinggi */
+  height: 100lvh;      /* tinggi */
+  z-index: 0;          /* urutan tumpukan, makin besar makin di depan */
+  display: block;      /* satu baris penuh */
+  touch-action: pan-y; /* sentuhan naik turun tetap menggulir */
+} /* selesai */
+
+main { /* isi halaman */
+  position: relative;   /* jadi patokan letak isinya */
+  z-index: 1;           /* urutan tumpukan, makin besar makin di depan */
+  pointer-events: none; /* tidak bisa diklik */
+} /* selesai */
+
+/* papan menu dari liquid glass. Di atas langit tulisannya gelap, di bawah tanah tulisannya terang */
+
+.papan { /* menu atas */
+  --kc: var(--krem);              /* warna tulisan menu yang dibuka */
+  --kc2: rgba(245,239,223,.86);   /* warna tulisan menu lainnya */
+  --kaca: rgba(17,38,45,.4);      /* warna dasar kaca */
+  --tetes: rgba(255,255,255,.2);  /* warna tetes penanda */
+  --parit: rgba(8,22,27,.26);     /* warna alas tombol bahasa */
+  --rim: rgba(255,255,255,.62);   /* warna kilau tepi kaca */
+  position: fixed;                /* menempel di layar */
+  z-index: 20;                    /* urutan tumpukan, makin besar makin di depan */
+  top: 14px;                      /* jarak dari atas */
+  left: var(--tepi);              /* jarak dari kiri */
+  right: var(--tepi);             /* jarak dari kanan */
+  display: flex;                  /* susun berjajar */
+  justify-content: space-between; /* sebar ke dua ujung */
+} /* selesai */
+
+.langit .papan { /* menu atas saat latarnya langit */
+  --kc: #17353d;                  /* warna tulisan menu yang dibuka */
+  --kc2: #23434b;                 /* warna tulisan menu lainnya */
+  --kaca: rgba(255,255,255,.3);   /* warna dasar kaca */
+  --tetes: rgba(255,255,255,.62); /* warna tetes penanda */
+  --parit: rgba(35,67,75,.12);    /* warna alas tombol bahasa */
+  --rim: rgba(255,255,255,.95);   /* warna kilau tepi kaca */
+} /* selesai */
+
+.papan nav { /* badan menu di menu atas */
+  flex: 1;                   /* mengisi sisa tempat */
+  display: flex;             /* susun berjajar */
+  align-items: center;       /* letak atas bawah: tengah */
+  gap: 6px;                  /* jarak antar isi */
+  color: var(--kc);          /* warna tulisan: tulisan menu */
+  border-radius: 99px;       /* bulat sudut */
+  padding: 6px 7px 6px 24px; /* jarak dalam */
+  position: relative;        /* jadi patokan letak isinya */
+  isolation: auto;           /* tumpukannya tidak dipisah */
+  transition: color .45s;    /* gerakan halus saat berubah */
+} /* selesai */
+
+.kaca,.kaca::before,.kaca::after { /* kaca menu, hiasan depan kaca menu, hiasan belakang kaca menu */
+  position: absolute;     /* letaknya diatur bebas */
+  inset: 0;               /* memenuhi tempatnya */
+  border-radius: inherit; /* bulat sudut */
+  pointer-events: none;   /* tidak bisa diklik */
+} /* selesai */
+
+.kaca { /* kaca menu */
+  background: linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.02) 46%,rgba(255,255,255,.1)),var(--kaca); /* latar dari campuran beberapa warna */
+  -webkit-backdrop-filter: blur(14px) saturate(1.6);       /* efek kaca pada yang ada di belakangnya (Safari) */
+  backdrop-filter: blur(14px) saturate(1.6);               /* efek kaca pada yang ada di belakangnya */
+  box-shadow: inset 0 0 14px rgba(255,255,255,.14),inset 0 -7px 12px -8px rgba(255,255,255,.42),0 12px 32px rgba(12,28,34,.24),0 2px 6px rgba(12,28,34,.14); /* bayangan */
+  transition: background-color .45s;                       /* gerakan halus saat berubah */
+} /* selesai */
+
+.kaca.bias { /* kaca menu versi dengan biasan */
+  -webkit-backdrop-filter: url(#bias-kaca); /* efek kaca pada yang ada di belakangnya (Safari) */
+  backdrop-filter: url(#bias-kaca);         /* efek kaca pada yang ada di belakangnya */
+} /* selesai */
+
+.kaca-saring { /* saringan biasan kaca */
+  position: absolute; /* letaknya diatur bebas */
+} /* selesai */
+
+.kaca::before { /* hiasan depan kaca menu */
+  content: '';                                             /* hiasan tanpa tulisan */
+  padding: 1.4px;                                          /* jarak dalam */
+  background: linear-gradient(112deg,var(--rim),rgba(255,255,255,.12) 24%,rgba(255,255,255,.06) 62%,var(--rim)); /* latar dari campuran beberapa warna */
+  -webkit-mask: linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0); /* hanya tepinya yang terlihat (Safari) */
+  mask: linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0); /* hanya tepinya yang terlihat */
+} /* selesai */
+
+.kaca::after { /* hiasan belakang kaca menu */
+  content: '';                                             /* hiasan tanpa tulisan */
+  opacity: 0;                                              /* tidak terlihat */
+  background: radial-gradient(150px 70px at var(--sx,50%) var(--sy,0),rgba(255,255,255,.36),transparent 72%); /* latar dari campuran beberapa warna */
+  transition: opacity .4s;                                 /* gerakan halus saat berubah */
+} /* selesai */
+
+@media (hover:hover) { /* aturan khusus untuk perangkat yang memakai kursor */
+  .papan nav:hover .kaca::after { /* hiasan belakang kaca menu saat disentuh kursor */
+    opacity: 1; /* terlihat penuh */
+  } /* selesai */
+} /* akhir dari: aturan khusus untuk perangkat yang memakai kursor */
+
+.papan a { /* tautan di menu atas */
+  text-decoration: none; /* tanpa garis bawah */
+  font-weight: 600;      /* tebal huruf: agak tebal */
+  font-size: 15.5px;     /* besar huruf */
+  display: flex;         /* susun berjajar */
+  align-items: center;   /* letak atas bawah: tengah */
+  min-height: 42px;      /* tinggi paling kecil */
+  border-radius: 99px;   /* bulat sudut */
+} /* selesai */
+
+.papan .merek { /* nama di menu di menu atas */
+  font-weight: 800;       /* tebal huruf: tebal */
+  font-size: 18px;        /* besar huruf */
+  margin-right: auto;     /* dorong ke sisi lain */
+  letter-spacing: -.02em; /* jarak antar huruf */
+  position: relative;     /* jadi patokan letak isinya */
+} /* selesai */
+
+.merek svg { /* ikon di nama di menu */
+  display: none; /* disembunyikan */
+  width: 22px;   /* lebar */
+} /* selesai */
+
+.papan ul { /* daftar di menu atas */
+  display: flex; /* susun berjajar */
+  gap: 2px;      /* jarak antar isi */
+} /* selesai */
+
+.papan li a { /* tautan di baris daftar */
+  padding: 0 16px;                       /* jarak dalam */
+  color: var(--kc2);                     /* warna tulisan: tulisan menu lainnya */
+  transition: background .2s,color .35s; /* gerakan halus saat berubah */
+  position: relative;                    /* jadi patokan letak isinya */
+  z-index: 1;                            /* urutan tumpukan, makin besar makin di depan */
+} /* selesai */
+
+.papan ul { /* daftar di menu atas */
+  position: relative; /* jadi patokan letak isinya */
+} /* selesai */
+
+.penanda { /* tetes penanda menu */
+  position: absolute;                                      /* letaknya diatur bebas */
+  left: 0;                                                 /* menempel di kiri */
+  top: 0;                                                  /* menempel di atas */
+  border-radius: 99px;                                     /* bulat sudut */
+  transition: transform .6s cubic-bezier(.3,1.2,.4,1),width .6s cubic-bezier(.3,1.2,.4,1),opacity .3s; /* gerakan halus saat berubah */
+} /* selesai */
+
+.penanda,.bahasa::before { /* tetes penanda menu, hiasan depan tombol ganti bahasa */
+  background: linear-gradient(180deg,rgba(255,255,255,.26),rgba(255,255,255,0) 55%),var(--tetes); /* latar dari campuran beberapa warna */
+  box-shadow: inset 0 1px 0 var(--rim),inset 0 -1px 1px rgba(255,255,255,.3),inset 0 0 0 .5px rgba(255,255,255,.3),0 3px 10px rgba(10,26,32,.2); /* bayangan */
+} /* selesai */
+
+.papan li a:hover { /* tautan di baris daftar saat disentuh kursor */
+  background: rgba(255,255,255,.14); /* warna latar: putih tembus pandang */
+} /* selesai */
+
+.papan li a[aria-current] { /* tautan di baris daftar yang sedang dibuka */
+  background: none; /* tanpa warna latar */
+  color: var(--kc); /* warna tulisan: tulisan menu */
+} /* selesai */
+
+.bahasa { /* tombol ganti bahasa */
+  display: flex;                                 /* susun berjajar */
+  margin-left: 8px;                              /* jarak ke kiri */
+  background: var(--parit);                      /* warna latar: campuran warna */
+  border-radius: 99px;                           /* bulat sudut */
+  padding: 3px;                                  /* jarak dalam */
+  box-shadow: inset 0 1px 3px rgba(8,22,27,.22); /* bayangan */
+  position: relative;                            /* jadi patokan letak isinya */
+} /* selesai */
+
+.bahasa button { /* tombol di tombol ganti bahasa */
+  min-width: 42px;       /* lebar paling kecil */
+  min-height: 36px;      /* tinggi paling kecil */
+  border-radius: 99px;   /* bulat sudut */
+  font-weight: 700;      /* tebal huruf: tebal */
+  font-size: 14px;       /* besar huruf */
+  color: var(--kc2);     /* warna tulisan: tulisan menu lainnya */
+  position: relative;    /* jadi patokan letak isinya */
+  z-index: 1;            /* urutan tumpukan, makin besar makin di depan */
+  transition: color .3s; /* gerakan halus saat berubah */
+} /* selesai */
+
+.bahasa button[aria-pressed=true] { /* tombol di tombol ganti bahasa yang terpilih */
+  color: var(--kc); /* warna tulisan: tulisan menu */
+} /* selesai */
+
+.bahasa::before { /* hiasan depan tombol ganti bahasa */
+  content: '';                                          /* hiasan tanpa tulisan */
+  position: absolute;                                   /* letaknya diatur bebas */
+  top: 3px;                                             /* jarak dari atas */
+  bottom: 3px;                                          /* jarak dari bawah */
+  left: 3px;                                            /* jarak dari kiri */
+  width: calc(50% - 3px);                               /* lebar */
+  border-radius: 99px;                                  /* bulat sudut */
+  transition: transform .45s cubic-bezier(.3,1.2,.4,1); /* gerakan halus saat berubah */
+} /* selesai */
+
+.bahasa[data-kini=en]::before { /* hiasan depan tombol ganti bahasa saat bahasa Inggris */
+  transform: translateX(100%); /* geser letak */
+} /* selesai */
+
+@media (prefers-reduced-transparency:reduce) { /* aturan khusus untuk orang yang mematikan efek tembus pandang */
+  .papan,.langit .papan { /* menu atas */
+    --kc: var(--tinta);  /* warna tulisan menu yang dibuka */
+    --kc2: var(--tinta); /* warna tulisan menu lainnya */
+    --tetes: #fff;       /* warna tetes penanda */
+    --parit: #e6dbc0;    /* warna alas tombol bahasa */
+  } /* selesai */
+  .kaca.kaca { /* kaca menu */
+    background: var(--krem);       /* warna latar: krem */
+    -webkit-backdrop-filter: none; /* tanpa efek kaca (Safari) */
+    backdrop-filter: none;         /* tanpa efek kaca */
+  } /* selesai */
+} /* akhir dari: aturan khusus untuk orang yang mematikan efek tembus pandang */
+
+/* satu ruang */
+
+.ruang { /* satu ruang */
+  height: calc(100svh + var(--b)*62svh); /* tinggi */
+} /* selesai */
+
+.ruang[data-babak-total="1"] { /* satu ruang yang isinya satu babak */
+  height: 134svh; /* tinggi */
+} /* selesai */
+
+[data-hal=kontak] .ruang { /* satu ruang di halaman Kontak */
+  height: 100svh; /* tinggi */
+} /* selesai */
+
+.layar { /* layar satu ruang */
+  position: fixed;                            /* menempel di layar */
+  left: 0;                                    /* menempel di kiri */
+  right: 0;                                   /* menempel di kanan */
+  top: 0;                                     /* menempel di atas */
+  height: 100svh;                             /* tinggi */
+  display: flex;                              /* susun berjajar */
+  align-items: center;                        /* letak atas bawah: tengah */
+  padding: 92px var(--tepi) 28px var(--teks); /* jarak dalam */
+} /* selesai */
+
+.blok { /* panel teks */
+  width: var(--kolom,min(38.5vw,600px)); /* lebar */
+  pointer-events: auto;                  /* bisa diklik */
+} /* selesai */
+
+.blok.pembuka { /* landing page */
+  width: min(45vw,820px); /* lebar: paling besar 45vw */
+} /* selesai */
+
+.blok h1 { /* judul besar */
+  font-size: clamp(46px,5.4vw,84px); /* besar huruf: paling kecil 46px, paling besar 84px */
+} /* selesai */
+
+.blok h2 { /* judul ruang */
+  font-size: clamp(34px,3.55vw,64px); /* besar huruf: paling kecil 34px, paling besar 64px */
+} /* selesai */
+
+.blok p { /* paragraf */
+  margin-top: 14px;  /* jarak ke atas */
+  max-width: 58ch;   /* lebar paling besar */
+  text-wrap: pretty; /* pembagian baris yang rapi */
+} /* selesai */
+
+.pembuka { /* landing page */
+  color: var(--tinta); /* warna tulisan: tinta */
+} /* selesai */
+
+.pembuka h1 { /* judul besar di landing page */
+  font-size: clamp(44px,min(6vw,10.3vh),114px); /* besar huruf: paling kecil 44px, paling besar 114px */
+  line-height: .93;                             /* jarak antar baris */
+} /* selesai */
+
+.pembuka h1 .baris:first-child .miring { /* huruf miring di satu baris judul yang pertama */
+  font-size: .7em;   /* besar huruf */
+  line-height: 1.06; /* jarak antar baris */
+} /* selesai */
+
+.blok.pembuka { /* landing page */
+  align-self: flex-start;           /* letak atas bawah: atas */
+  margin-top: clamp(0px,.6vh,10px); /* jarak ke atas: paling kecil 0px, paling besar 10px */
+} /* selesai */
+
+.jabatan { /* jabatan */
+  font-size: clamp(30px,min(4vw,6.9vh),78px); /* besar huruf: paling kecil 30px, paling besar 78px */
+  line-height: .9;                            /* jarak antar baris */
+  margin-top: .2em!important;                 /* jarak ke atas */
+  max-width: none!important;                  /* lebar paling besar menyesuaikan */
+} /* selesai */
+
+.jabatan .miring { /* huruf miring di jabatan */
+  font-size: 1em; /* besar huruf */
+  line-height: 1; /* jarak antar baris */
+} /* selesai */
+
+.ringkas { /* kalimat perkenalan */
+  max-width: 46ch!important; /* lebar paling besar */
+  margin-top: 8px!important; /* jarak ke atas */
+} /* selesai */
+
+.tombol { /* deretan tombol */
+  display: flex;   /* susun berjajar */
+  flex-wrap: wrap; /* boleh turun ke baris baru */
+  gap: 10px;       /* jarak antar isi */
+} /* selesai */
+
+.tombol a,.tombol button { /* tautan di deretan tombol, tombol di deretan tombol */
+  display: inline-flex;                       /* susun berjajar, selebar isinya */
+  align-items: center;                        /* letak atas bawah: tengah */
+  min-height: 46px;                           /* tinggi paling kecil */
+  padding: 0 20px;                            /* jarak dalam */
+  border-radius: 11px;                        /* bulat sudut */
+  background: var(--krem);                    /* warna latar: krem */
+  color: var(--tinta);                        /* warna tulisan: tinta */
+  font-weight: 700;                           /* tebal huruf: tebal */
+  font-size: 15.5px;                          /* besar huruf */
+  text-decoration: none;                      /* tanpa garis bawah */
+  box-shadow: 0 3px 0 rgba(20,38,44,.28);     /* bayangan */
+  transition: transform .15s,box-shadow .15s; /* gerakan halus saat berubah */
+} /* selesai */
+
+.tombol>:first-child { /* deretan tombol yang pertama */
+  background: var(--bata2); /* warna latar: bata gelap */
+  color: #fff;              /* warna tulisan: putih */
+} /* selesai */
+
+.tombol>:hover { /* deretan tombol saat disentuh kursor */
+  transform: translateY(-2px);            /* geser letak */
+  box-shadow: 0 5px 0 rgba(20,38,44,.28); /* bayangan */
+} /* selesai */
+
+.tombol>:active { /* deretan tombol saat ditekan */
+  transform: translateY(2px);             /* geser letak */
+  box-shadow: 0 1px 0 rgba(20,38,44,.28); /* bayangan */
+} /* selesai */
+
+dl { /* daftar fakta */
+  margin-top: 16px;                   /* jarak ke atas */
+  border-top: 1px solid var(--garis); /* garis atas */
+} /* selesai */
+
+dl>div { /* kotak di daftar fakta */
+  display: grid;                         /* susun dalam kotak kotak */
+  grid-template-columns: 5.8em 1fr;      /* pembagian kolom */
+  gap: .7em;                             /* jarak antar isi */
+  padding: .5em 0;                       /* jarak dalam */
+  border-bottom: 1px solid var(--garis); /* garis bawah */
+} /* selesai */
+
+dt { /* nama fakta */
+  color: var(--samar); /* warna tulisan: samar */
+} /* selesai */
+
+dd { /* isi fakta */
+  font-weight: 600; /* tebal huruf: agak tebal */
+} /* selesai */
+
+.rincian h2 { /* judul ruang di cerita proyek atau pengalaman */
+  margin-bottom: 4px; /* jarak ke bawah */
+} /* selesai */
+
+.blok .tempat { /* nama tempat */
+  margin-top: 6px;      /* jarak ke atas */
+  font-size: 1.3em;     /* besar huruf */
+  line-height: 1.2;     /* jarak antar baris */
+  color: var(--mustar); /* warna tulisan: mustar */
+} /* selesai */
+
+.kepala { /* logo, tempat, dan peran */
+  display: flex;       /* susun berjajar */
+  flex-wrap: wrap;     /* boleh turun ke baris baru */
+  align-items: center; /* letak atas bawah: tengah */
+  gap: 10px 20px;      /* jarak antar isi */
+  margin-top: 10px;    /* jarak ke atas */
+} /* selesai */
+
+.kepala>div { /* kotak di logo, tempat, dan peran */
+  flex: 1 1 200px; /* lebar awalnya */
+} /* selesai */
+
+.kepala .tempat { /* nama tempat di logo, tempat, dan peran */
+  margin-top: 0!important; /* tanpa jarak ke atas */
+} /* selesai */
+
+.kepala .tempat+.peran { /* peran saya di nama tempat */
+  margin-top: 4px!important; /* jarak ke atas */
+} /* selesai */
+
+.blok .plakat { /* papan logo */
+  display: inline-flex;                                    /* susun berjajar, selebar isinya */
+  align-items: center;                                     /* letak atas bawah: tengah */
+  gap: 16px;                                               /* jarak antar isi */
+  max-width: 100%;                                         /* lebar paling besar */
+  margin-top: 0!important;                                 /* tanpa jarak ke atas */
+  padding: 9px 20px;                                       /* jarak dalam */
+  border-radius: 10px;                                     /* bulat sudut */
+  background: var(--krem);                                 /* warna latar: krem */
+  box-shadow: 0 3px 0 #cdbf9f,0 9px 22px rgba(16,24,30,.3); /* bayangan */
+  position: relative;                                      /* jadi patokan letak isinya */
+} /* selesai */
+
+.plakat::before,.plakat::after { /* hiasan depan papan logo, hiasan belakang papan logo */
+  content: '';         /* hiasan tanpa tulisan */
+  position: absolute;  /* letaknya diatur bebas */
+  top: 50%;            /* jarak dari atas */
+  width: 5px;          /* lebar */
+  height: 5px;         /* tinggi */
+  margin-top: -2px;    /* jarak ke atas */
+  border-radius: 50%;  /* bulat sudut */
+  background: #bda97c; /* warna latar: kuning keemasan */
+  left: 7px;           /* jarak dari kiri */
+} /* selesai */
+
+.plakat::after { /* hiasan belakang papan logo */
+  left: auto; /* jarak dari kiri tidak diatur */
+  right: 7px; /* jarak dari kanan */
+} /* selesai */
+
+.plakat img { /* gambar di papan logo */
+  display: block;      /* satu baris penuh */
+  height: var(--t);    /* tinggi */
+  width: auto;         /* lebar menyesuaikan */
+  max-width: 100%;     /* lebar paling besar */
+  object-fit: contain; /* gambar tampil utuh, tidak terpotong */
+} /* selesai */
+
+.plakat img+img { /* gambar di papan logo */
+  padding-left: 16px;             /* jarak dalam kiri */
+  border-left: 1px solid #d5c8a8; /* garis kiri */
+} /* selesai */
+
+.blok .peran { /* peran saya */
+  margin-top: 8px;   /* jarak ke atas */
+  font-weight: 600;  /* tebal huruf: agak tebal */
+  font-size: 1.05em; /* besar huruf */
+} /* selesai */
+
+.peran span { /* tulisan "Peran" di peran saya */
+  display: block;      /* satu baris penuh */
+  font-weight: 400;    /* tebal huruf: biasa */
+  font-size: .88em;    /* besar huruf */
+  color: var(--samar); /* warna tulisan: samar */
+} /* selesai */
+
+.tab { /* deretan tab */
+  display: flex;                         /* susun berjajar */
+  gap: 4px;                              /* jarak antar isi */
+  margin-top: 20px;                      /* jarak ke atas */
+  border-bottom: 1px solid var(--garis); /* garis bawah */
+} /* selesai */
+
+.tab button { /* tombol di deretan tab */
+  padding: 0 14px 0 0;    /* jarak dalam */
+  margin-right: 10px;     /* jarak ke kanan */
+  min-height: 44px;       /* tinggi paling kecil */
+  font-weight: 650;       /* tebal huruf: agak tebal */
+  color: var(--samar);    /* warna tulisan: samar */
+  position: relative;     /* jadi patokan letak isinya */
+  transition: color .25s; /* gerakan halus saat berubah */
+} /* selesai */
+
+.tab button::after { /* hiasan belakang tombol */
+  content: '';                                         /* hiasan tanpa tulisan */
+  position: absolute;                                  /* letaknya diatur bebas */
+  left: 0;                                             /* menempel di kiri */
+  right: 14px;                                         /* jarak dari kanan */
+  bottom: -2px;                                        /* jarak dari bawah */
+  height: 3px;                                         /* tinggi */
+  border-radius: 2px;                                  /* bulat sudut */
+  background: var(--mustar);                           /* warna latar: mustar */
+  transform: scaleX(0);                                /* mengecil sampai hilang */
+  transform-origin: left;                              /* titik awal gerakan */
+  transition: transform .45s cubic-bezier(.2,.8,.2,1); /* gerakan halus saat berubah */
+} /* selesai */
+
+.tab button:hover,.tab button[aria-pressed=true] { /* tombol di deretan tab */
+  color: var(--krem); /* warna tulisan: krem */
+} /* selesai */
+
+.tab button[aria-pressed=true]::after { /* hiasan belakang tombol yang terpilih */
+  transform: none; /* kembali ke letak biasa */
+} /* selesai */
+
+.tab button { /* tombol di deretan tab */
+  white-space: nowrap; /* jangan pindah baris */
+} /* selesai */
+
+.tab.urut i { /* nomor tab di deretan tab yang bernomor */
+  display: inline-grid;              /* susun dalam kotak kecil */
+  place-items: center;               /* taruh isinya di tengah */
+  width: 24px;                       /* lebar */
+  height: 24px;                      /* tinggi */
+  border-radius: 50%;                /* bulat sudut */
+  background: rgba(245,239,223,.16); /* warna latar: krem tembus pandang */
+  margin-right: 8px;                 /* jarak ke kanan */
+  font-size: 13.5px;                 /* besar huruf */
+} /* selesai */
+
+.tab.urut [aria-pressed=true] i { /* nomor tab di deretan tab yang bernomor yang terpilih */
+  background: var(--mustar); /* warna latar: mustar */
+  color: var(--tinta);       /* warna tulisan: tinta */
+} /* selesai */
+
+.tumpuk { /* tempat isi tab */
+  display: grid;      /* susun dalam kotak kotak */
+  margin-top: 4px;    /* jarak ke atas */
+  align-items: start; /* letak atas bawah: atas */
+} /* selesai */
+
+.panel { /* isi satu tab */
+  grid-area: 1/1;                /* semua isi ditumpuk di tempat yang sama */
+  visibility: hidden;            /* disembunyikan */
+  transition: visibility 0s .3s; /* gerakan halus saat berubah */
+} /* selesai */
+
+.panel.aktif { /* isi satu tab yang sedang terbuka */
+  visibility: inherit;       /* ditampilkan */
+  transition: visibility 0s; /* gerakan halus saat berubah */
+} /* selesai */
+
+.tugas { /* daftar tugas */
+  margin-top: 14px; /* jarak ke atas */
+} /* selesai */
+
+.tugas li { /* baris daftar di daftar tugas */
+  padding-left: 26px; /* jarak dalam kiri */
+  position: relative; /* jadi patokan letak isinya */
+  margin-top: 9px;    /* jarak ke atas */
+} /* selesai */
+
+.tugas li::before { /* hiasan depan baris daftar */
+  content: '';               /* hiasan tanpa tulisan */
+  position: absolute;        /* letaknya diatur bebas */
+  left: 2px;                 /* jarak dari kiri */
+  top: .42em;                /* jarak dari atas */
+  width: 11px;               /* lebar */
+  height: 11px;              /* tinggi */
+  background: var(--mustar); /* warna latar: mustar */
+  transform: rotate(45deg);  /* putar */
+  border-radius: 2px;        /* bulat sudut */
+} /* selesai */
+
+.angka { /* angka hasil */
+  display: grid;                                           /* susun dalam kotak kotak */
+  grid-template-columns: repeat(auto-fit,minmax(110px,1fr)); /* pembagian kolom */
+  gap: 4px 18px;                                           /* jarak antar isi */
+  border: 0;                                               /* tanpa garis tepi */
+  margin-top: 16px;                                        /* jarak ke atas */
+} /* selesai */
+
+.angka>div { /* kotak di angka hasil */
+  display: block; /* satu baris penuh */
+  border: 0;      /* tanpa garis tepi */
+  padding: 0;     /* tanpa jarak dalam */
+} /* selesai */
+
+.angka dt { /* angkanya di angka hasil */
+  font-size: 2.35em;      /* besar huruf */
+  font-weight: 780;       /* tebal huruf: tebal */
+  letter-spacing: -.03em; /* jarak antar huruf */
+  line-height: 1.05;      /* jarak antar baris */
+  color: var(--mustar);   /* warna tulisan: mustar */
+} /* selesai */
+
+.angka dd { /* keterangan angkanya di angka hasil */
+  font-weight: 400;   /* tebal huruf: biasa */
+  font-size: .88em;   /* besar huruf */
+  line-height: 1.35;  /* jarak antar baris */
+  color: var(--krem); /* warna tulisan: krem */
+} /* selesai */
+
+.alat { /* daftar alat */
+  display: flex;    /* susun berjajar */
+  flex-wrap: wrap;  /* boleh turun ke baris baru */
+  gap: 7px 18px;    /* jarak antar isi */
+  margin-top: 16px; /* jarak ke atas */
+} /* selesai */
+
+.alat li { /* baris daftar di daftar alat */
+  display: flex;       /* susun berjajar */
+  align-items: center; /* letak atas bawah: tengah */
+  gap: .5em;           /* jarak antar isi */
+  font-weight: 600;    /* tebal huruf: agak tebal */
+  font-size: .92em;    /* besar huruf */
+} /* selesai */
+
+.alat svg { /* ikon di daftar alat */
+  width: 1.25em;  /* lebar */
+  height: 1.25em; /* tinggi */
+  flex: none;     /* ukurannya tetap */
+} /* selesai */
+
+.rincian .tombol { /* deretan tombol di cerita proyek atau pengalaman */
+  margin-top: 1em; /* jarak ke atas */
+  gap: 8px;        /* jarak antar isi */
+} /* selesai */
+
+.rincian .tombol>* { /* semua benda di deretan tombol */
+  padding: 0 1em;    /* jarak dalam */
+  font-size: .94em;  /* besar huruf */
+  min-height: 2.8em; /* tinggi paling kecil */
+} /* selesai */
+
+.blok .besar { /* ukuran besar */
+  font-size: 1.14em; /* besar huruf */
+  line-height: 1.48; /* jarak antar baris */
+} /* selesai */
+
+.kelompok { /* kelompok alat */
+  margin-top: 16px;                   /* jarak ke atas */
+  border-top: 1px solid var(--garis); /* garis atas */
+} /* selesai */
+
+.kelompok>div { /* kotak di kelompok alat */
+  padding: .65em 0 .75em;                /* jarak dalam */
+  border-bottom: 1px solid var(--garis); /* garis bawah */
+} /* selesai */
+
+.kelompok h3 { /* judul kecil di kelompok alat */
+  font-size: 1.2em;     /* besar huruf */
+  font-weight: 400;     /* tebal huruf: biasa */
+  letter-spacing: 0;    /* tanpa jarak antar huruf */
+  color: var(--mustar); /* warna tulisan: mustar */
+  line-height: 1.2;     /* jarak antar baris */
+} /* selesai */
+
+.blok.blok.blok.blok .kelompok p { /* paragraf di kelompok alat */
+  margin-top: .1em;    /* jarak ke atas */
+  color: var(--samar); /* warna tulisan: samar */
+  font-size: .92em;    /* besar huruf */
+  line-height: 1.4;    /* jarak antar baris */
+} /* selesai */
+
+.kelompok .alat { /* daftar alat di kelompok alat */
+  margin-top: .5em; /* jarak ke atas */
+} /* selesai */
+
+.kelompok .alat li { /* baris daftar di daftar alat */
+  font-size: .97em; /* besar huruf */
+} /* selesai */
+
+.arah { /* daftar tautan bergaris */
+  margin-top: 18px;                   /* jarak ke atas */
+  border-top: 1px solid var(--garis); /* garis atas */
+} /* selesai */
+
+.arah a { /* tautan di daftar tautan bergaris */
+  display: block;                        /* satu baris penuh */
+  padding: 12px 40px 13px 0;             /* jarak dalam */
+  border-bottom: 1px solid var(--garis); /* garis bawah */
+  text-decoration: none;                 /* tanpa garis bawah */
+  position: relative;                    /* jadi patokan letak isinya */
+  transition: padding .25s;              /* gerakan halus saat berubah */
+} /* selesai */
+
+.arah a::after { /* hiasan belakang tautan */
+  content: '';                               /* hiasan tanpa tulisan */
+  position: absolute;                        /* letaknya diatur bebas */
+  right: 10px;                               /* jarak dari kanan */
+  top: 50%;                                  /* jarak dari atas */
+  width: 10px;                               /* lebar */
+  height: 10px;                              /* tinggi */
+  border: solid var(--mustar);               /* garis tepi */
+  border-width: 3px 3px 0 0;                 /* tebal garis */
+  transform: translateY(-50%) rotate(45deg); /* geser letak dan putar */
+  transition: right .25s;                    /* gerakan halus saat berubah */
+} /* selesai */
+
+.arah a:hover { /* tautan di daftar tautan bergaris saat disentuh kursor */
+  padding-left: 10px; /* jarak dalam kiri */
+} /* selesai */
+
+.arah a:hover::after { /* hiasan belakang tautan saat disentuh kursor */
+  right: 2px; /* jarak dari kanan */
+} /* selesai */
+
+.arah b { /* nama tautan di daftar tautan bergaris */
+  display: block;         /* satu baris penuh */
+  font-size: 1.2em;       /* besar huruf */
+  font-weight: 700;       /* tebal huruf: tebal */
+  letter-spacing: -.01em; /* jarak antar huruf */
+} /* selesai */
+
+.arah span { /* keterangan tautan di daftar tautan bergaris */
+  color: var(--samar); /* warna tulisan: samar */
+} /* selesai */
+
+.arah.besar b { /* nama tautan di daftar tautan bergaris ukuran besar */
+  font-size: 1.5em; /* besar huruf */
+} /* selesai */
+
+.riwayat { /* daftar riwayat bertahun */
+  margin-top: 16px;                   /* jarak ke atas */
+  border-top: 1px solid var(--garis); /* garis atas */
+} /* selesai */
+
+.riwayat li { /* baris daftar di daftar riwayat bertahun */
+  display: grid;                         /* susun dalam kotak kotak */
+  align-items: baseline;                 /* letak atas bawah: sejajar tulisan */
+  grid-template-columns: 3.6em 1fr;      /* pembagian kolom */
+  gap: .8em;                             /* jarak antar isi */
+  padding: .6em 0 .7em;                  /* jarak dalam */
+  border-bottom: 1px solid var(--garis); /* garis bawah */
+} /* selesai */
+
+.riwayat i { /* tahunnya di daftar riwayat bertahun */
+  color: var(--mustar); /* warna tulisan: mustar */
+  font-weight: 700;     /* tebal huruf: tebal */
+} /* selesai */
+
+.riwayat b { /* judul riwayat di daftar riwayat bertahun */
+  display: block;    /* satu baris penuh */
+  font-size: 1.08em; /* besar huruf */
+} /* selesai */
+
+.riwayat span { /* tulisan pendamping di daftar riwayat bertahun */
+  color: var(--samar); /* warna tulisan: samar */
+} /* selesai */
+
+.riwayat b { /* judul riwayat di daftar riwayat bertahun */
+  color: var(--krem); /* warna tulisan: krem */
+} /* selesai */
+
+.indeks { /* daftar proyek atau pengalaman */
+  display: grid;                      /* susun dalam kotak kotak */
+  grid-template-columns: 1fr 1fr;     /* pembagian kolom */
+  gap: 0 26px;                        /* jarak antar isi */
+  margin-top: 20px;                   /* jarak ke atas */
+  border-top: 1px solid var(--garis); /* garis atas */
+} /* selesai */
+
+.indeks.satu { /* daftar proyek atau pengalaman yang satu kolom */
+  grid-template-columns: 1fr; /* pembagian kolom */
+} /* selesai */
+
+.indeks a { /* tautan di daftar proyek atau pengalaman */
+  display: flex;                         /* susun berjajar */
+  gap: 14px;                             /* jarak antar isi */
+  align-items: baseline;                 /* letak atas bawah: sejajar tulisan */
+  min-height: 46px;                      /* tinggi paling kecil */
+  padding: 9px 0;                        /* jarak dalam */
+  border-bottom: 1px solid var(--garis); /* garis bawah */
+  text-decoration: none;                 /* tanpa garis bawah */
+  font-weight: 650;                      /* tebal huruf: agak tebal */
+  font-size: 1.03em;                     /* besar huruf */
+  line-height: 1.35;                     /* jarak antar baris */
+  transition: padding .25s;              /* gerakan halus saat berubah */
+} /* selesai */
+
+.indeks a:hover { /* tautan di daftar proyek atau pengalaman saat disentuh kursor */
+  padding-left: 8px; /* jarak dalam kiri */
+} /* selesai */
+
+.indeks i { /* nomor atau tahunnya di daftar proyek atau pengalaman */
+  color: var(--mustar); /* warna tulisan: mustar */
+  font-size: .88em;     /* besar huruf */
+} /* selesai */
+
+.indeks small { /* keterangan kecil di daftar proyek atau pengalaman */
+  display: block;      /* satu baris penuh */
+  font-weight: 400;    /* tebal huruf: biasa */
+  font-size: .88em;    /* besar huruf */
+  color: var(--samar); /* warna tulisan: samar */
+} /* selesai */
+
+.jalur { /* daftar kontak */
+  margin-top: 22px; /* jarak ke atas */
+} /* selesai */
+
+.jalur a { /* tautan di daftar kontak */
+  display: flex;                         /* susun berjajar */
+  align-items: center;                   /* letak atas bawah: tengah */
+  gap: 18px;                             /* jarak antar isi */
+  padding: 11px 0;                       /* jarak dalam */
+  text-decoration: none;                 /* tanpa garis bawah */
+  border-bottom: 1px solid var(--garis); /* garis bawah */
+  transition: padding .25s;              /* gerakan halus saat berubah */
+} /* selesai */
+
+.jalur a:hover { /* tautan di daftar kontak saat disentuh kursor */
+  padding-left: 10px; /* jarak dalam kiri */
+} /* selesai */
+
+.jalur svg { /* ikon di daftar kontak */
+  width: 34px;          /* lebar */
+  height: 34px;         /* tinggi */
+  flex: none;           /* ukurannya tetap */
+  color: var(--mustar); /* warna tulisan: mustar */
+} /* selesai */
+
+.jalur b { /* nama kontak di daftar kontak */
+  display: block;    /* satu baris penuh */
+  font-size: 1.12em; /* besar huruf */
+} /* selesai */
+
+.jalur span { /* tulisan pendamping di daftar kontak */
+  overflow-wrap: anywhere; /* kata panjang boleh dipotong */
+} /* selesai */
+
+.kecil { /* tulisan kecil */
+  font-size: .88em;    /* besar huruf */
+  color: var(--samar); /* warna tulisan: samar */
+} /* selesai */
+
+.gulir { /* ajakan menggulir */
+  position: fixed;         /* menempel di layar */
+  left: var(--teks);       /* jarak dari kiri */
+  bottom: 24px;            /* jarak dari bawah */
+  z-index: 3;              /* urutan tumpukan, makin besar makin di depan */
+  margin: 0;               /* tanpa jarak luar */
+  color: var(--krem);      /* warna tulisan: krem */
+  font-size: 15px;         /* besar huruf */
+  font-weight: 600;        /* tebal huruf: agak tebal */
+  transition: opacity .4s; /* gerakan halus saat berubah */
+} /* selesai */
+
+.gulir::before { /* hiasan depan ajakan menggulir */
+  content: '';                    /* hiasan tanpa tulisan */
+  display: inline-block;          /* kotak selebar isinya */
+  width: 9px;                     /* lebar */
+  height: 9px;                    /* tinggi */
+  margin: 0 12px 3px 3px;         /* jarak luar */
+  border: solid var(--mustar);    /* garis tepi */
+  border-width: 0 3px 3px 0;      /* tebal garis */
+  transform: rotate(45deg);       /* putar */
+  animation: turun 1.6s infinite; /* animasi turun */
+} /* selesai */
+
+.turun .gulir { /* ajakan menggulir setelah mulai digulir */
+  opacity: 0; /* tidak terlihat */
+} /* selesai */
+
+@keyframes turun { /* gerakan panah naik turun */
+  50% { /* tengah gerakan */
+    translate: 0 5px; /* geser letak */
+  } /* selesai */
+} /* akhir dari: gerakan panah naik turun */
+
+[data-hal=proyek] .layar,[data-hal=pengalaman] .layar { /* layar satu ruang */
+  padding-bottom: 100px; /* jarak dalam bawah */
+} /* selesai */
+
+/* tombol lift */
+
+.penunjuk { /* tombol lift di pojok bawah */
+  position: fixed;   /* menempel di layar */
+  z-index: 15;       /* urutan tumpukan, makin besar makin di depan */
+  left: var(--teks); /* jarak dari kiri */
+  bottom: 22px;      /* jarak dari bawah */
+} /* selesai */
+
+.tombol-lift { /* badan tombol lift */
+  display: flex;                                           /* susun berjajar */
+  align-items: center;                                     /* letak atas bawah: tengah */
+  background: var(--krem);                                 /* warna latar: krem */
+  color: var(--tinta);                                     /* warna tulisan: tinta */
+  border-radius: 14px;                                     /* bulat sudut */
+  padding: 5px;                                            /* jarak dalam */
+  box-shadow: 0 4px 0 #cdbf9f,0 10px 26px rgba(20,38,44,.25); /* bayangan */
+} /* selesai */
+
+.tombol-lift button { /* tombol di badan tombol lift */
+  min-width: 44px;                        /* lebar paling kecil */
+  min-height: 44px;                       /* tinggi paling kecil */
+  border-radius: 10px;                    /* bulat sudut */
+  display: grid;                          /* susun dalam kotak kotak */
+  place-items: center;                    /* taruh isinya di tengah */
+  transition: background .2s,opacity .2s; /* gerakan halus saat berubah */
+} /* selesai */
+
+.tombol-lift button:hover:not(:disabled) { /* tombol di badan tombol lift saat disentuh kursor */
+  background: #e9dfc6; /* warna latar: krem */
+} /* selesai */
+
+.tombol-lift button:disabled { /* tombol di badan tombol lift saat tidak bisa dipakai */
+  opacity: .3;     /* agak tembus pandang */
+  cursor: default; /* bentuk kursor */
+} /* selesai */
+
+.tombol-lift svg { /* ikon di badan tombol lift */
+  width: 21px; /* lebar */
+} /* selesai */
+
+.tombol-lift .tengah { /* nama ruang di tombol lift di badan tombol lift */
+  min-width: 186px; /* lebar paling kecil */
+  padding: 0 12px;  /* jarak dalam */
+  line-height: 1.2; /* jarak antar baris */
+} /* selesai */
+
+.tengah b { /* tulisan tebal di nama ruang di tombol lift */
+  font-size: 15.5px; /* besar huruf */
+  font-weight: 700;  /* tebal huruf: tebal */
+} /* selesai */
+
+.tengah span { /* tulisan pendamping di nama ruang di tombol lift */
+  font-size: 13.5px; /* besar huruf */
+  color: #5b6a68;    /* warna tulisan: abu abu */
+} /* selesai */
+
+.penunjuk ol { /* daftar ruang di tombol lift di pojok bawah */
+  position: absolute;                         /* letaknya diatur bebas */
+  bottom: calc(100% + 12px);                  /* jarak dari bawah */
+  left: 0;                                    /* menempel di kiri */
+  width: min(350px,calc(100vw - 32px));       /* lebar: paling besar 350px */
+  max-height: 62svh;                          /* tinggi paling besar */
+  overflow: auto;                             /* bisa digulir kalau kepanjangan */
+  background: var(--krem);                    /* warna latar: krem */
+  color: var(--tinta);                        /* warna tulisan: tinta */
+  border-radius: 14px;                        /* bulat sudut */
+  padding: 6px;                               /* jarak dalam */
+  box-shadow: 0 12px 34px rgba(20,38,44,.34); /* bayangan */
+} /* selesai */
+
+.penunjuk ol button { /* tombol di daftar ruang */
+  display: grid;                   /* susun dalam kotak kotak */
+  grid-template-columns: 46px 1fr; /* pembagian kolom */
+  gap: 8px;                        /* jarak antar isi */
+  width: 100%;                     /* lebar */
+  text-align: left;                /* rata kiri */
+  padding: 8px 10px;               /* jarak dalam */
+  border-radius: 9px;              /* bulat sudut */
+  line-height: 1.3;                /* jarak antar baris */
+  font-size: 14px;                 /* besar huruf */
+  color: #5b6a68;                  /* warna tulisan: abu abu */
+} /* selesai */
+
+.penunjuk ol b { /* nama ruang di daftar ruang */
+  display: block;      /* satu baris penuh */
+  font-size: 15.5px;   /* besar huruf */
+  color: var(--tinta); /* warna tulisan: tinta */
+} /* selesai */
+
+.penunjuk ol i { /* nomor ruang di daftar ruang */
+  font-weight: 700;    /* tebal huruf: tebal */
+  color: var(--bata2); /* warna tulisan: bata gelap */
+  padding-top: 2px;    /* jarak dalam atas */
+} /* selesai */
+
+/* ↓ tombol di daftar ruang, daftar ruang di tombol lift di pojok bawah */
+.penunjuk ol button:hover,.penunjuk ol [aria-current] {
+  background: #e9dfc6; /* warna latar: krem */
+} /* selesai */
+
+/* kaki */
+
+.kaki { /* bagian paling bawah halaman */
+  position: relative;                          /* jadi patokan letak isinya */
+  z-index: 2;                                  /* urutan tumpukan, makin besar makin di depan */
+  pointer-events: auto;                        /* bisa diklik */
+  border-radius: 26px 26px 0 0;                /* bulat sudut */
+  box-shadow: 0 -18px 50px rgba(12,26,32,.34); /* bayangan */
+  background: #1f3841;                         /* warna latar: biru kehijauan gelap */
+  padding: 44px var(--tepi) 40px;              /* jarak dalam */
+} /* selesai */
+
+[data-hal=pengalaman] .kaki { /* bagian paling bawah halaman di halaman Pengalaman */
+  background: #362c33; /* warna latar: ungu gelap */
+} /* selesai */
+
+.kaki .lanjut { /* tautan ke halaman berikutnya di bagian paling bawah halaman */
+  display: block;                        /* satu baris penuh */
+  text-decoration: none;                 /* tanpa garis bawah */
+  padding-bottom: 30px;                  /* jarak dalam bawah */
+  margin-bottom: 26px;                   /* jarak ke bawah */
+  border-bottom: 1px solid var(--garis); /* garis bawah */
+} /* selesai */
+
+.lanjut span { /* tulisan pendamping di tautan ke halaman berikutnya */
+  color: var(--samar); /* warna tulisan: samar */
+} /* selesai */
+
+.lanjut b { /* tulisan tebal di tautan ke halaman berikutnya */
+  display: block;                  /* satu baris penuh */
+  font-size: clamp(40px,6vw,92px); /* besar huruf: paling kecil 40px, paling besar 92px */
+  line-height: 1;                  /* jarak antar baris */
+  letter-spacing: -.03em;          /* jarak antar huruf */
+  font-weight: 760;                /* tebal huruf: tebal */
+  transition: translate .3s;       /* gerakan halus saat berubah */
+} /* selesai */
+
+.lanjut:hover b { /* tulisan tebal di tautan ke halaman berikutnya saat disentuh kursor */
+  translate: 14px; /* geser letak */
+} /* selesai */
+
+.kaki>div { /* kotak di bagian paling bawah halaman */
+  display: flex;                  /* susun berjajar */
+  flex-wrap: wrap;                /* boleh turun ke baris baru */
+  gap: 12px 28px;                 /* jarak antar isi */
+  justify-content: space-between; /* sebar ke dua ujung */
+  font-size: 15px;                /* besar huruf */
+} /* selesai */
+
+.kaki ul { /* daftar di bagian paling bawah halaman */
+  display: flex; /* susun berjajar */
+  gap: 22px;     /* jarak antar isi */
+} /* selesai */
+
+.kaki ul a { /* tautan di daftar */
+  display: inline-block;      /* kotak selebar isinya */
+  padding: 4px 0;             /* jarak dalam */
+  text-underline-offset: 4px; /* jarak garis bawah tulisan */
+} /* selesai */
+
+/* pintu lift */
+
+.pintu { /* pintu lift */
+  position: fixed;              /* menempel di layar */
+  inset: 0;                     /* memenuhi tempatnya */
+  z-index: 40;                  /* urutan tumpukan, makin besar makin di depan */
+  display: grid;                /* susun dalam kotak kotak */
+  place-items: center;          /* taruh isinya di tengah */
+  pointer-events: none;         /* tidak bisa diklik */
+  overflow: hidden;             /* yang keluar batas dipotong */
+  visibility: hidden;           /* disembunyikan */
+  transition: visibility 0s 1s; /* gerakan halus saat berubah */
+} /* selesai */
+
+.pintu.tutup { /* pintu lift saat pintu tertutup */
+  visibility: visible;  /* ditampilkan */
+  pointer-events: auto; /* bisa diklik */
+  transition: none;     /* tanpa gerakan */
+} /* selesai */
+
+.daun { /* daun pintu */
+  position: absolute;                                      /* letaknya diatur bebas */
+  top: 0;                                                  /* menempel di atas */
+  bottom: 0;                                               /* menempel di bawah */
+  width: 50.2%;                                            /* lebar */
+  background: repeating-linear-gradient(90deg,#3f666d 0 34px,#385d64 34px 40px),#3f666d; /* latar dari campuran beberapa warna */
+  transition: transform .95s cubic-bezier(.65,0,.12,1);    /* gerakan halus saat berubah */
+  will-change: transform;                                  /* siapkan supaya gerakannya lancar */
+} /* selesai */
+
+.daun::before { /* hiasan depan daun pintu */
+  content: '';                                             /* hiasan tanpa tulisan */
+  position: absolute;                                      /* letaknya diatur bebas */
+  top: 0;                                                  /* menempel di atas */
+  bottom: 0;                                               /* menempel di bawah */
+  width: 60px;                                             /* lebar */
+  background: linear-gradient(90deg,transparent,rgba(16,34,40,.38)); /* latar dari campuran beberapa warna */
+} /* selesai */
+
+.kiri::before { /* hiasan depan sebelah kiri */
+  right: 0; /* menempel di kanan */
+} /* selesai */
+
+.kanan::before { /* hiasan depan sebelah kanan */
+  left: 0;               /* menempel di kiri */
+  transform: scaleX(-1); /* dibalik kiri kanan */
+} /* selesai */
+
+.daun.kiri { /* daun pintu sebelah kiri */
+  left: 0;                         /* menempel di kiri */
+  transform: translateX(-102%);    /* geser letak */
+  border-right: 5px solid #274850; /* garis kanan */
+} /* selesai */
+
+.daun.kanan { /* daun pintu sebelah kanan */
+  right: 0;                       /* menempel di kanan */
+  transform: translateX(102%);    /* geser letak */
+  border-left: 5px solid #274850; /* garis kiri */
+} /* selesai */
+
+.tutup .daun { /* daun pintu saat pintu tertutup */
+  transform: none;                                         /* kembali ke letak biasa */
+  transition: transform .62s cubic-bezier(.55,0,.15,1) .16s; /* gerakan halus saat berubah */
+} /* selesai */
+
+.jendela { /* jendela pintu */
+  position: absolute;                                      /* letaknya diatur bebas */
+  inset: 14% 11%;                                          /* jarak dari semua sisi */
+  border: 8px solid var(--bata);                           /* garis tepi */
+  border-radius: 22px;                                     /* bulat sudut */
+  overflow: hidden;                                        /* yang keluar batas dipotong */
+  background: #2b4b55;                                     /* warna latar: biru kehijauan gelap */
+  box-shadow: 0 0 0 5px #315159,inset 0 0 60px rgba(8,20,26,.55); /* bayangan */
+} /* selesai */
+
+.jendela i { /* dinding yang bergerak di jendela pintu */
+  position: absolute;                                      /* letaknya diatur bebas */
+  left: 0;                                                 /* menempel di kiri */
+  right: 0;                                                /* menempel di kanan */
+  top: 0;                                                  /* menempel di atas */
+  height: calc(100% + 480px);                              /* tinggi */
+  background: linear-gradient(180deg,transparent 0 40px,rgba(243,210,150,.5) 74px,rgba(243,210,150,.1) 118px,transparent 150px) 0 0/100% 480px,radial-gradient(60px 26px at 22% 250px,#466d73 96%,transparent) 0 0/100% 480px,radial-gradient(44px 20px at 74% 340px,#25434d 96%,transparent) 0 0/100% 480px,linear-gradient(180deg,#355a63 0 96px,#2d505a 96px 210px,#3c646b 210px 268px,#2a4a54 268px 392px,#33575f 392px 480px) 0 0/100% 480px; /* latar dari campuran beberapa warna */
+} /* selesai */
+
+.jendela::after { /* hiasan belakang jendela pintu */
+  content: '';                                             /* hiasan tanpa tulisan */
+  position: absolute;                                      /* letaknya diatur bebas */
+  inset: 0;                                                /* memenuhi tempatnya */
+  background: repeating-linear-gradient(45deg,transparent 0 40px,#b06f5b 40px 46px),repeating-linear-gradient(-45deg,transparent 0 40px,#b06f5b 40px 46px); /* latar dari campuran beberapa warna */
+  opacity: .82;                                            /* agak tembus pandang */
+} /* selesai */
+
+.jalan .jendela i { /* dinding yang bergerak di jendela pintu saat lift jalan */
+  animation: lewatDinding .62s linear infinite; /* animasi lewatDinding */
+} /* selesai */
+
+.naik .jendela i { /* dinding yang bergerak di jendela pintu saat lift naik */
+  animation-direction: reverse; /* arah animasi dibalik */
+} /* selesai */
+
+@keyframes lewatDinding { /* gerakan dinding lift lewat di jendela */
+  to { /* akhir gerakan */
+    transform: translateY(-480px); /* geser letak */
+  } /* selesai */
+} /* akhir dari: gerakan dinding lift lewat di jendela */
+
+.lampu { /* papan nama di pintu lift */
+  position: relative;                                      /* jadi patokan letak isinya */
+  min-width: min(330px,82vw);                              /* lebar paling kecil: paling besar 330px */
+  background: var(--krem);                                 /* warna latar: krem */
+  color: var(--tinta);                                     /* warna tulisan: tinta */
+  border-radius: 16px;                                     /* bulat sudut */
+  padding: 18px 26px 22px;                                 /* jarak dalam */
+  text-align: center;                                      /* rata tengah */
+  box-shadow: 0 5px 0 #cdbf9f,0 18px 44px rgba(16,32,38,.4); /* bayangan */
+  opacity: 0;                                              /* tidak terlihat */
+  transform: translateY(-26px) scale(.94);                 /* ubah besar dan geser letak */
+  transition: opacity .22s,transform .3s cubic-bezier(.6,0,.9,.4); /* gerakan halus saat berubah */
+} /* selesai */
+
+.tutup .lampu { /* papan nama di pintu lift saat pintu tertutup */
+  opacity: 1;                                              /* terlihat penuh */
+  transform: none;                                         /* kembali ke letak biasa */
+  transition: opacity .3s .5s,transform .7s cubic-bezier(.2,1.3,.35,1) .5s; /* gerakan halus saat berubah */
+} /* selesai */
+
+.lampu span { /* tulisan kecil di papan nama di pintu lift */
+  display: block;  /* satu baris penuh */
+  font-size: 15px; /* besar huruf */
+  color: #5b6a68;  /* warna tulisan: abu abu */
+} /* selesai */
+
+.lampu b { /* nama tujuan di papan nama di pintu lift */
+  display: block;    /* satu baris penuh */
+  font-size: 36px;   /* besar huruf */
+  line-height: 1.15; /* jarak antar baris */
+} /* selesai */
+
+.lampu .muat { /* garis kemajuan di papan nama di pintu lift */
+  position: absolute;        /* letaknya diatur bebas */
+  left: 26px;                /* jarak dari kiri */
+  right: 26px;               /* jarak dari kanan */
+  bottom: 12px;              /* jarak dari bawah */
+  height: 4px;               /* tinggi */
+  border-radius: 2px;        /* bulat sudut */
+  background: var(--bata);   /* warna latar: bata */
+  transform-origin: left;    /* titik awal gerakan */
+  transition: transform .4s; /* gerakan halus saat berubah */
+} /* selesai */
+
+.lampu ol { /* deretan lampu di papan nama di pintu lift */
+  display: flex;           /* susun berjajar */
+  justify-content: center; /* taruh di tengah */
+  gap: 9px;                /* jarak antar isi */
+  margin-top: 10px;        /* jarak ke atas */
+} /* selesai */
+
+.lampu li { /* satu lampu di papan nama di pintu lift */
+  width: 10px;                                             /* lebar */
+  height: 10px;                                            /* tinggi */
+  border-radius: 50%;                                      /* bulat sudut */
+  background: #d8cbab;                                     /* warna latar: krem */
+  transition: background .3s .75s,box-shadow .3s .75s,scale .3s .75s; /* gerakan halus saat berubah */
+} /* selesai */
+
+.lampu .nyala { /* papan nama di pintu lift yang menyala */
+  background: var(--bata);                    /* warna latar: bata */
+  box-shadow: 0 0 0 4px rgba(192,117,95,.22); /* bayangan */
+  scale: 1.15;                                /* ubah besar */
+} /* selesai */
+
+/* cuplikan tampilan asli */
+
+.cuplikan { /* galeri gambar */
+  margin: auto;                          /* taruh di tengah */
+  width: min(1040px,calc(100vw - 24px)); /* lebar: paling besar 1040px */
+  max-width: none;                       /* lebar paling besar menyesuaikan */
+  max-height: none;                      /* tinggi paling besar menyesuaikan */
+  border: 0;                             /* tanpa garis tepi */
+  border-radius: 18px;                   /* bulat sudut */
+  background: var(--krem);               /* warna latar: krem */
+  color: var(--tinta);                   /* warna tulisan: tinta */
+  padding: 14px;                         /* jarak dalam */
+  overflow: hidden;                      /* yang keluar batas dipotong */
+} /* selesai */
+
+.cuplikan::backdrop { /* latar gelap galeri gambar */
+  background: rgba(18,32,38,.76); /* warna latar: warna tembus pandang */
+} /* selesai */
+
+.cuplikan .atas,.cuplikan .bawah { /* bagian atas di galeri gambar, bagian bawah di galeri gambar */
+  display: flex;                  /* susun berjajar */
+  justify-content: space-between; /* sebar ke dua ujung */
+  align-items: center;            /* letak atas bawah: tengah */
+  gap: 12px;                      /* jarak antar isi */
+  padding: 0 6px;                 /* jarak dalam */
+} /* selesai */
+
+.cuplikan .atas b { /* tulisan tebal di bagian atas */
+  font-size: 19px; /* besar huruf */
+} /* selesai */
+
+.cuplikan button { /* tombol di galeri gambar */
+  min-height: 44px;    /* tinggi paling kecil */
+  padding: 0 16px;     /* jarak dalam */
+  border-radius: 10px; /* bulat sudut */
+  font-weight: 700;    /* tebal huruf: tebal */
+  background: #e6dbc0; /* warna latar: krem */
+} /* selesai */
+
+.cuplikan button:hover { /* tombol di galeri gambar saat disentuh kursor */
+  background: #dccfae; /* warna latar: krem */
+} /* selesai */
+
+.geser { /* gambar yang bisa digeser */
+  display: flex;                 /* susun berjajar */
+  overflow-x: auto;              /* bisa digulir kalau kepanjangan */
+  scroll-snap-type: x mandatory; /* berhenti pas di tiap gambar */
+  margin: 12px 0;                /* jarak luar */
+  border-radius: 10px;           /* bulat sudut */
+  scrollbar-width: none;         /* batang gulir disembunyikan */
+} /* selesai */
+
+.geser figure { /* satu gambar di gambar yang bisa digeser */
+  flex: 0 0 100%;           /* lebar awalnya */
+  scroll-snap-align: start; /* titik berhentinya */
+  display: flex;            /* susun berjajar */
+  flex-direction: column;   /* susun ke bawah */
+  align-items: center;      /* letak atas bawah: tengah */
+} /* selesai */
+
+.geser img { /* gambar di gambar yang bisa digeser */
+  display: block;           /* satu baris penuh */
+  max-width: 100%;          /* lebar paling besar */
+  height: min(62svh,560px); /* tinggi: paling besar 62svh */
+  object-fit: contain;      /* gambar tampil utuh, tidak terpotong */
+  border-radius: 10px;      /* bulat sudut */
+  background: #fff;         /* warna latar: putih */
+} /* selesai */
+
+.geser figcaption { /* keterangan gambar di gambar yang bisa digeser */
+  padding-top: 10px;  /* jarak dalam atas */
+  color: #4d5f5f;     /* warna tulisan: biru kehijauan */
+  text-align: center; /* rata tengah */
+} /* selesai */
+
+.tegak .geser figure { /* satu gambar di gambar yang bisa digeser untuk HP atau layar tegak */
+  justify-content: center; /* taruh di tengah */
+} /* selesai */
+
+.tegak .geser img { /* gambar di gambar yang bisa digeser untuk HP atau layar tegak */
+  width: 100%;       /* lebar */
+  height: auto;      /* tinggi menyesuaikan */
+  max-height: 58svh; /* tinggi paling besar */
+} /* selesai */
+
+/* tiga tombol di landing page supaya muat satu baris di HP */
+
+@media (max-width:500px) { /* hanya untuk HP */
+  .tegak .blok.pembuka .tombol.tombol { /* deretan tombol di landing page */
+    gap: 6px; /* jarak antar tombol */
+  } /* selesai */
+  /* ↓ semua tombol di landing page */
+  .tegak .blok.pembuka .tombol.tombol>* {
+    padding: 0 8px; /* jarak dalam */
+    font-size: clamp(12px,3.3vw,14.5px); /* besar huruf menyesuaikan lebar HP */
+    white-space: nowrap; /* tulisannya tetap satu baris */
+  } /* selesai */
+} /* akhir dari: hanya untuk HP */
+
+@media (max-width:340px) { /* hanya untuk HP yang sangat kecil */
+  /* ↓ tombol ketiga, Hubungi saya. Disembunyikan karena menu Kontak sudah ada di atas */
+  .tegak .blok.pembuka .tombol.tombol>:nth-child(3) {
+    display: none; /* tidak ditampilkan */
+  } /* selesai */
+} /* akhir dari: hanya untuk HP yang sangat kecil */
+
+/* ↓ laptop kecil atau tablet mendatar: tiga tombol di landing page tetap satu baris */
+@media (orientation:landscape) and (min-width:821px) and (max-width:1180px) {
+  html:not(.tegak) .blok.pembuka .tombol.tombol { /* deretan tombol di landing page */
+    gap: 7px;         /* jarak antar tombol */
+    flex-wrap: nowrap; /* jangan pindah baris */
+  } /* selesai */
+  /* ↓ semua tombol di landing page */
+  html:not(.tegak) .blok.pembuka .tombol.tombol>* {
+    padding: 0 clamp(10px,1.35vw,16px);  /* jarak dalam menyesuaikan lebar layar */
+    font-size: clamp(12.5px,1.35vw,15px); /* besar huruf menyesuaikan lebar layar */
+    white-space: nowrap;                 /* tulisannya tetap satu baris */
+  } /* selesai */
+} /* akhir dari: laptop kecil atau tablet mendatar */
+
+/* jendela ringkasan cepat */
+
+.singkat { /* jendela ringkasan */
+  margin: auto; /* taruh di tengah */
+  width: min(960px,calc(100vw - 24px)); /* lebar: paling besar 960px */
+  max-width: none; /* lebar paling besar menyesuaikan */
+  max-height: calc(100svh - 24px); /* tinggi paling besar, sisakan 12px di atas dan bawah */
+  border: 0; /* tanpa garis tepi */
+  border-radius: 18px; /* bulat sudut */
+  background: var(--krem); /* warna latar: krem */
+  color: var(--tinta); /* warna tulisan: tinta */
+  padding: 0; /* tanpa jarak dalam, supaya klik di tepi tidak menutup jendela */
+  overflow: hidden auto; /* bisa digulir ke bawah kalau kepanjangan */
+  overscroll-behavior: contain; /* halaman di belakang tidak ikut tergulir */
+  font-size: 15.5px; /* besar huruf */
+  line-height: 1.5; /* jarak antar baris */
+} /* selesai */
+
+.singkat[open] { /* jendela ringkasan saat terbuka */
+  animation: bukaDaftar .5s cubic-bezier(.16,1,.3,1); /* animasi bukaDaftar */
+} /* selesai */
+
+.singkat::backdrop { /* latar gelap di belakang jendela ringkasan */
+  background: rgba(18,32,38,.76); /* warna latar: warna tembus pandang */
+} /* selesai */
+
+.singkat .atas { /* bagian atas jendela ringkasan */
+  position: sticky; /* tetap terlihat saat isinya digulir */
+  top: 0; /* menempel di atas */
+  z-index: 1; /* tampil di atas isinya */
+  display: flex; /* susun berjajar */
+  justify-content: space-between; /* sebar ke dua ujung */
+  align-items: center; /* letak atas bawah: tengah */
+  gap: 12px; /* jarak antar isi */
+  padding: 18px 26px 12px; /* jarak dalam */
+  background: var(--krem); /* warna latar: krem */
+} /* selesai */
+
+.singkat h2 { /* nama lengkap di jendela ringkasan */
+  font-family: var(--ft); /* jenis huruf: huruf timbul */
+  font-size: 25px; /* besar huruf */
+  line-height: 1.1; /* jarak antar baris */
+} /* selesai */
+
+.singkat h2 span { /* jabatan di bawah nama */
+  display: block; /* satu baris penuh */
+  margin-top: 3px; /* jarak ke atas */
+  font-family: var(--fm); /* jenis huruf: huruf miring */
+  font-size: 21px; /* besar huruf */
+  color: var(--bata2); /* warna tulisan: bata gelap */
+} /* selesai */
+
+.singkat .atas button { /* tombol tutup di jendela ringkasan */
+  flex: none; /* ukurannya tetap */
+  min-height: 44px; /* tinggi paling kecil */
+  padding: 0 16px; /* jarak dalam */
+  border-radius: 10px; /* bulat sudut */
+  font-weight: 700; /* tebal huruf: tebal */
+  background: #e6dbc0; /* warna latar: krem gelap */
+} /* selesai */
+
+.singkat .atas button:hover { /* tombol tutup saat disentuh kursor */
+  background: #dccfae; /* warna latar: krem lebih gelap */
+} /* selesai */
+
+.singkat .isi { /* isi jendela ringkasan */
+  display: grid; /* susun dalam kotak kotak */
+  grid-template-columns: 5fr 6fr; /* dua kolom, yang kanan sedikit lebih lebar */
+  gap: 0 34px; /* jarak antar kolom */
+  padding: 4px 26px 0; /* jarak dalam */
+} /* selesai */
+
+.singkat h3 { /* judul kecil di jendela ringkasan */
+  margin-top: 16px; /* jarak ke atas */
+  font-family: var(--fm); /* jenis huruf: huruf miring */
+  font-size: 21px; /* besar huruf */
+  line-height: 1.2; /* jarak antar baris */
+  color: var(--bata2); /* warna tulisan: bata gelap */
+} /* selesai */
+
+.singkat .isi>div>h3:first-child { /* judul kecil yang paling atas di kolomnya */
+  margin-top: 0; /* tanpa jarak ke atas */
+} /* selesai */
+
+.singkat .isi dl { /* daftar fakta di jendela ringkasan */
+  display: block; /* susun ke bawah */
+  margin-top: 12px; /* jarak ke atas */
+} /* selesai */
+
+.singkat .isi dl>div { /* satu fakta di jendela ringkasan */
+  display: grid; /* susun dalam kotak kotak */
+  grid-template-columns: 6em 1fr; /* nama fakta di kiri, isinya di kanan */
+  gap: 10px; /* jarak antar isi */
+  align-items: baseline; /* letak atas bawah: sejajar tulisan */
+  padding: 7px 0; /* jarak dalam */
+  border: 0; /* buang garis bawaan */
+  border-top: 1px solid rgba(35,67,75,.18); /* garis tipis di atas */
+} /* selesai */
+
+.singkat .isi dt { /* nama fakta di jendela ringkasan */
+  font-size: 17.5px; /* besar huruf */
+  line-height: 1.3; /* jarak antar baris */
+  color: #4d5f5f; /* warna tulisan: biru kehijauan */
+} /* selesai */
+
+.singkat .isi dd { /* isi fakta di jendela ringkasan */
+  font-size: 15.5px; /* besar huruf */
+  line-height: 1.4; /* jarak antar baris */
+} /* selesai */
+
+.singkat ul { /* daftar proyek dan pengalaman di jendela ringkasan */
+  margin-top: 6px; /* jarak ke atas */
+  padding: 0; /* tanpa jarak dalam */
+  list-style: none; /* tanpa titik di depan */
+} /* selesai */
+
+.singkat li a { /* satu proyek atau pengalaman yang bisa diklik */
+  display: block; /* satu baris penuh */
+  margin: 0 -10px; /* melebar sedikit supaya tulisannya tetap sejajar judul */
+  padding: 6px 10px; /* jarak dalam */
+  border-radius: 9px; /* bulat sudut */
+  color: inherit; /* warna tulisan ikut jendelanya */
+  text-decoration: none; /* tanpa garis bawah */
+  transition: background .2s; /* gerakan halus saat berubah */
+} /* selesai */
+
+.singkat li a:hover { /* satu proyek atau pengalaman saat disentuh kursor */
+  background: #e9dfc6; /* warna latar: krem gelap */
+} /* selesai */
+
+.singkat li b { /* nama proyek atau pengalaman */
+  display: block; /* satu baris penuh */
+  font-weight: 700; /* tebal huruf: tebal */
+  line-height: 1.35; /* jarak antar baris */
+} /* selesai */
+
+.singkat li span { /* penjelasan proyek atau pengalaman */
+  display: block; /* satu baris penuh */
+  font-size: 14.5px; /* besar huruf */
+  line-height: 1.42; /* jarak antar baris */
+  color: #3f5558; /* warna tulisan: biru kehijauan gelap */
+} /* selesai */
+
+.singkat .tombol { /* deretan kontak di jendela ringkasan */
+  padding: 16px 26px 24px; /* jarak dalam */
+} /* selesai */
+
+.singkat .tombol>:not(:first-child) { /* kontak kedua dan seterusnya */
+  background: #e6dbc0; /* warna latar: krem gelap */
+} /* selesai */
+
+@media (max-width:760px) { /* hanya untuk layar sempit, seperti HP */
+  .singkat .isi { /* isi jendela ringkasan */
+    display: block; /* satu kolom saja */
+    padding: 4px 18px 0; /* jarak dalam */
+  } /* selesai */
+  .singkat .atas { /* bagian atas jendela ringkasan */
+    padding: 14px 18px 10px; /* jarak dalam */
+  } /* selesai */
+  .singkat h2 { /* nama lengkap di jendela ringkasan */
+    font-size: 20px; /* besar huruf */
+  } /* selesai */
+  .singkat h2 span { /* jabatan di bawah nama */
+    font-size: 18px; /* besar huruf */
+  } /* selesai */
+  .singkat .isi>div>h3:first-child { /* judul kecil yang paling atas di kolomnya */
+    margin-top: 16px; /* jarak ke atas */
+  } /* selesai */
+  .singkat .tombol { /* deretan kontak di jendela ringkasan */
+    padding: 14px 18px 20px; /* jarak dalam */
+  } /* selesai */
+} /* akhir dari: hanya untuk layar sempit, seperti HP */
+
+html:not(.tegak) .kelompok { /* kelompok alat untuk laptop atau layar mendatar */
+  display: grid;                  /* susun dalam kotak kotak */
+  grid-template-columns: 1fr 1fr; /* pembagian kolom */
+  column-gap: 1.6em;              /* jarak antar kolom */
+} /* selesai */
+
+/* ↓ kotak di kelompok alat untuk laptop atau layar mendatar yang selebar penuh */
+html:not(.tegak) .kelompok>div:not(.separuh) {
+  grid-column: 1/-1; /* selebar semua kolom */
+} /* selesai */
+
+/* bagian cerita: judul kecil, lalu isinya */
+
+.blok h3 { /* judul kecil */
+  font-family: var(--fm); /* jenis huruf: huruf miring */
+  font-weight: 400;       /* tebal huruf: biasa */
+  font-size: 1.22em;      /* besar huruf */
+  line-height: 1.2;       /* jarak antar baris */
+  color: var(--mustar);   /* warna tulisan: mustar */
+} /* selesai */
+
+.bab { /* satu bagian cerita */
+  margin-top: .8em; /* jarak ke atas */
+} /* selesai */
+
+.tumpuk .bab:first-child { /* satu bagian cerita di tempat isi tab yang pertama */
+  margin-top: .75em; /* jarak ke atas */
+} /* selesai */
+
+.blok.blok.blok.blok .bab p { /* paragraf di satu bagian cerita */
+  margin-top: .15em; /* jarak ke atas */
+} /* selesai */
+
+.fakta { /* fakta singkat */
+  display: grid;                  /* susun dalam kotak kotak */
+  grid-template-columns: 1fr 1fr; /* pembagian kolom */
+  gap: 0 1.6em;                   /* jarak antar isi */
+  margin-top: 1em;                /* jarak ke atas */
+} /* selesai */
+
+.fakta>div { /* kotak di fakta singkat */
+  display: block;        /* satu baris penuh */
+  padding: .45em 0 .5em; /* jarak dalam */
+} /* selesai */
+
+.fakta dt { /* nama fakta di fakta singkat */
+  line-height: 1.25; /* jarak antar baris */
+} /* selesai */
+
+.fakta dd { /* isi fakta di fakta singkat */
+  line-height: 1.35; /* jarak antar baris */
+} /* selesai */
+
+.tugas li b { /* judul tugas di baris daftar */
+  display: block;    /* satu baris penuh */
+  font-weight: 700;  /* tebal huruf: tebal */
+  line-height: 1.35; /* jarak antar baris */
+} /* selesai */
+
+.pakai { /* bagian alat */
+  margin-top: 1em; /* jarak ke atas */
+} /* selesai */
+
+.pakai .alat { /* daftar alat di bagian alat */
+  margin-top: .45em; /* jarak ke atas */
+} /* selesai */
+
+.temuan ul { /* daftar di bagian temuan */
+  margin-top: .25em; /* jarak ke atas */
+} /* selesai */
+
+.temuan li { /* baris daftar di bagian temuan */
+  position: relative;   /* jadi patokan letak isinya */
+  padding-left: 1.35em; /* jarak dalam kiri */
+  margin-top: .3em;     /* jarak ke atas */
+} /* selesai */
+
+.temuan li::before { /* hiasan depan baris daftar */
+  content: '';               /* hiasan tanpa tulisan */
+  position: absolute;        /* letaknya diatur bebas */
+  left: .1em;                /* jarak dari kiri */
+  top: .5em;                 /* jarak dari atas */
+  width: .5em;               /* lebar */
+  height: .5em;              /* tinggi */
+  background: var(--mustar); /* warna latar: mustar */
+  transform: rotate(45deg);  /* putar */
+  border-radius: 2px;        /* bulat sudut */
+} /* selesai */
+
+.blok .sambung { /* baris Nyambung ke */
+  display: flex;              /* susun berjajar */
+  align-items: baseline;      /* letak atas bawah: sejajar tulisan */
+  gap: .8em;                  /* jarak antar isi */
+  margin-top: 1em;            /* jarak ke atas */
+  padding: .55em 0;           /* jarak dalam */
+  border: solid var(--garis); /* garis tepi */
+  border-width: 1px 0;        /* tebal garis */
+  max-width: none;            /* lebar paling besar menyesuaikan */
+} /* selesai */
+
+.sambung span { /* tulisan pendamping di baris Nyambung ke */
+  font-family: var(--fm); /* jenis huruf: huruf miring */
+  font-size: 1.12em;      /* besar huruf */
+  color: var(--samar);    /* warna tulisan: samar */
+  flex: none;             /* ukurannya tetap */
+} /* selesai */
+
+.sambung a { /* tautan di baris Nyambung ke */
+  flex: 1;               /* mengisi sisa tempat */
+  text-decoration: none; /* tanpa garis bawah */
+  position: relative;    /* jadi patokan letak isinya */
+  padding-right: 1.6em;  /* jarak dalam kanan */
+  color: var(--samar);   /* warna tulisan: samar */
+  line-height: 1.4;      /* jarak antar baris */
+} /* selesai */
+
+.sambung a b { /* tulisan tebal di tautan */
+  color: var(--krem);  /* warna tulisan: krem */
+  margin-right: .55em; /* jarak ke kanan */
+} /* selesai */
+
+.sambung a::after { /* hiasan belakang tautan */
+  content: '';                               /* hiasan tanpa tulisan */
+  position: absolute;                        /* letaknya diatur bebas */
+  right: .35em;                              /* jarak dari kanan */
+  top: 50%;                                  /* jarak dari atas */
+  width: .55em;                              /* lebar */
+  height: .55em;                             /* tinggi */
+  border: solid var(--mustar);               /* garis tepi */
+  border-width: .16em .16em 0 0;             /* tebal garis */
+  transform: translateY(-50%) rotate(45deg); /* geser letak dan putar */
+  transition: right .25s;                    /* gerakan halus saat berubah */
+} /* selesai */
+
+.sambung a:hover::after { /* hiasan belakang tautan saat disentuh kursor */
+  right: 0; /* menempel di kanan */
+} /* selesai */
+
+.blok .anak { /* judul kecil */
+  margin-top: 1.15em; /* jarak ke atas */
+} /* selesai */
+
+.blok .contoh { /* contoh proyek */
+  margin-top: .45em; /* jarak ke atas */
+} /* selesai */
+
+.contoh b { /* tulisan tebal di contoh proyek */
+  font-size: 1.04em; /* besar huruf */
+} /* selesai */
+
+.contoh a { /* tautan di contoh proyek */
+  padding: .5em 40px .55em 0; /* jarak dalam */
+} /* selesai */
+
+.tanggal li { /* baris daftar di riwayat dengan bulan */
+  grid-template-columns: 5em 1fr; /* pembagian kolom */
+} /* selesai */
+
+.tanggal b { /* tulisan tebal di riwayat dengan bulan */
+  font-weight: 600; /* tebal huruf: agak tebal */
+} /* selesai */
+
+.blok .benang { /* paragraf penghubung */
+  margin-top: 1.1em;   /* jarak ke atas */
+  color: var(--samar); /* warna tulisan: samar */
+} /* selesai */
+
+.bantu { /* daftar bantuan di Kontak */
+  display: grid;                  /* susun dalam kotak kotak */
+  grid-template-columns: 1fr 1fr; /* pembagian kolom */
+  gap: .55em 1.6em;               /* jarak antar isi */
+  margin-top: .5em;               /* jarak ke atas */
+} /* selesai */
+
+.bantu li { /* baris daftar di daftar bantuan di Kontak */
+  line-height: 1.42;   /* jarak antar baris */
+  color: var(--samar); /* warna tulisan: samar */
+} /* selesai */
+
+.bantu b { /* tulisan tebal di daftar bantuan di Kontak */
+  display: block;     /* satu baris penuh */
+  color: var(--krem); /* warna tulisan: krem */
+} /* selesai */
+
+.pangkas .lebih,.pangkas2 .lebih2,.pangkas3 .lebih3 { /* isi tambahan, isi tambahan 2, isi tambahan 3 */
+  display: none; /* disembunyikan */
+} /* selesai */
+
+/* ↓ judul tugas di baris daftar untuk laptop atau layar mendatar kalau isinya sangat penuh */
+html:not(.tegak) .padat3 .tugas li b {
+  display: inline; /* menyatu dengan tulisan */
+} /* selesai */
+
+/* ↓ hiasan belakang judul tugas untuk laptop atau layar mendatar kalau isinya sangat penuh */
+html:not(.tegak) .padat3 .tugas li b::after {
+  content: '. '; /* tulisan tambahan */
+} /* selesai */
+
+@media (min-height:700px) { /* aturan khusus untuk tinggi layar mulai 700 piksel */
+  html:not(.tegak) .blok { /* panel teks untuk laptop atau layar mendatar */
+    container-type: inline-size; /* ukur lebar panel ini */
+  } /* selesai */
+  @container (max-width:440px) { /* aturan khusus kalau panel teksnya sempit, paling besar 440 piksel */
+    html:not(.tegak) .indeks { /* daftar proyek atau pengalaman untuk laptop atau layar mendatar */
+      grid-template-columns: 1fr; /* pembagian kolom */
+    } /* selesai */
+    html:not(.tegak) .tab.urut button { /* tombol di deretan tab untuk laptop atau layar mendatar yang bernomor */
+      margin-right: 2px;  /* jarak ke kanan */
+      padding-right: 9px; /* jarak dalam kanan */
+    } /* selesai */
+    html:not(.tegak) .tab.urut i { /* nomor tab di deretan tab untuk laptop atau layar mendatar yang bernomor */
+      margin-right: 5px; /* jarak ke kanan */
+    } /* selesai */
+  } /* akhir dari: aturan khusus kalau panel teksnya sempit, paling besar 440 piksel */
+} /* akhir dari: aturan khusus untuk tinggi layar mulai 700 piksel */
+
+.kaki-kontak { /* baris tombol salin email */
+  display: flex;       /* susun berjajar */
+  flex-wrap: wrap;     /* boleh turun ke baris baru */
+  align-items: center; /* letak atas bawah: tengah */
+  gap: 8px 18px;       /* jarak antar isi */
+  margin-top: 1.1em;   /* jarak ke atas */
+} /* selesai */
+
+.blok.blok .kaki-kontak p { /* paragraf di baris tombol salin email */
+  margin-top: 0; /* tanpa jarak ke atas */
+} /* selesai */
+
+.jalur a { /* tautan di daftar kontak */
+  line-height: 1.35; /* jarak antar baris */
+} /* selesai */
+
+/* laptop yang pendek */
+
+.blok.padat { /* panel teks kalau isinya agak penuh */
+  font-size: max(14.2px,.93rem); /* besar huruf */
+  line-height: 1.48;             /* jarak antar baris */
+} /* selesai */
+
+.blok.padat h2 { /* judul ruang kalau isinya agak penuh */
+  font-size: clamp(30px,3.1vw,54px); /* besar huruf: paling kecil 30px, paling besar 54px */
+} /* selesai */
+
+.blok.padat .tugas li { /* baris daftar di daftar tugas kalau isinya agak penuh */
+  margin-top: .45em; /* jarak ke atas */
+} /* selesai */
+
+.blok.padat p { /* paragraf kalau isinya agak penuh */
+  margin-top: 10px; /* jarak ke atas */
+} /* selesai */
+
+.blok.padat .tab { /* deretan tab kalau isinya agak penuh */
+  margin-top: 10px; /* jarak ke atas */
+} /* selesai */
+
+.blok.padat .angka dt { /* angkanya di angka hasil kalau isinya agak penuh */
+  font-size: 2.1em; /* besar huruf */
+} /* selesai */
+
+.blok.padat2 { /* panel teks kalau isinya penuh */
+  font-size: max(13.6px,.86rem); /* besar huruf */
+  line-height: 1.42;             /* jarak antar baris */
+} /* selesai */
+
+.blok.padat2 h2 { /* judul ruang kalau isinya penuh */
+  font-size: 32px; /* besar huruf */
+} /* selesai */
+
+.blok.padat2 .tugas li { /* baris daftar di daftar tugas kalau isinya penuh */
+  margin-top: 5px; /* jarak ke atas */
+} /* selesai */
+
+.blok.padat2 .peran { /* peran saya kalau isinya penuh */
+  font-size: 1.05em; /* besar huruf */
+} /* selesai */
+
+.blok.padat2 .tombol>* { /* semua benda di deretan tombol kalau isinya penuh */
+  min-height: 42px;  /* tinggi paling kecil */
+  font-size: 14.5px; /* besar huruf */
+} /* selesai */
+
+.blok.padat2 dl { /* daftar fakta kalau isinya penuh */
+  margin-top: 12px; /* jarak ke atas */
+} /* selesai */
+
+.blok.padat2 dl>div { /* kotak di daftar fakta kalau isinya penuh */
+  padding: 6px 0; /* jarak dalam */
+} /* selesai */
+
+html:not(.tegak) .blok.padat h1 { /* judul besar untuk laptop atau layar mendatar kalau isinya agak penuh */
+  font-size: clamp(38px,4.3vw,66px); /* besar huruf: paling kecil 38px, paling besar 66px */
+} /* selesai */
+
+/* ↓ daftar proyek atau pengalaman untuk laptop atau layar mendatar kalau isinya agak penuh */
+html:not(.tegak) .blok.padat .indeks {
+  margin-top: 14px; /* jarak ke atas */
+} /* selesai */
+
+/* ↓ tautan di daftar proyek atau pengalaman untuk laptop atau layar mendatar kalau isinya agak penuh */
+html:not(.tegak) .blok.padat .indeks a {
+  min-height: 42px; /* tinggi paling kecil */
+  padding: 7px 0;   /* jarak dalam */
+} /* selesai */
+
+/* ↓ logo kecil di daftar di daftar proyek atau pengalaman untuk laptop atau layar mendatar kalau isinya agak penuh */
+html:not(.tegak) .blok.padat .indeks .cap {
+  height: 32px;     /* tinggi */
+  padding: 5px 9px; /* jarak dalam */
+} /* selesai */
+
+html:not(.tegak) .blok.padat2 h1 { /* judul besar untuk laptop atau layar mendatar kalau isinya penuh */
+  font-size: 46px; /* besar huruf */
+} /* selesai */
+
+/* ↓ tautan di daftar proyek atau pengalaman untuk laptop atau layar mendatar kalau isinya penuh */
+html:not(.tegak) .blok.padat2 .indeks a {
+  min-height: 38px; /* tinggi paling kecil */
+  padding: 4px 0;   /* jarak dalam */
+} /* selesai */
+
+/* ↓ logo kecil di daftar di daftar proyek atau pengalaman untuk laptop atau layar mendatar kalau isinya penuh */
+html:not(.tegak) .blok.padat2 .indeks .cap {
+  height: 28px; /* tinggi */
+} /* selesai */
+
+/* layar tegak: teks di atas, ruang 3D di bawah */
+
+.tegak { /* seluruh web untuk HP atau layar tegak */
+  font-size: 15.5px; /* besar huruf */
+  line-height: 1.5;  /* jarak antar baris */
+} /* selesai */
+
+.tegak .papan { /* menu atas untuk HP atau layar tegak */
+  top: 10px;   /* jarak dari atas */
+  left: 10px;  /* jarak dari kiri */
+  right: 10px; /* jarak dari kanan */
+} /* selesai */
+
+.tegak .papan nav { /* badan menu di menu atas untuk HP atau layar tegak */
+  padding: 4px 5px 4px 16px; /* jarak dalam */
+  gap: 2px;                  /* jarak antar isi */
+} /* selesai */
+
+.tegak .papan a { /* tautan di menu atas untuk HP atau layar tegak */
+  font-size: 13.5px; /* besar huruf */
+  min-height: 40px;  /* tinggi paling kecil */
+} /* selesai */
+
+.tegak .papan .merek { /* nama di menu di menu atas untuk HP atau layar tegak */
+  font-size: 15.5px;  /* besar huruf */
+  margin-right: auto; /* dorong ke sisi lain */
+  padding-right: 6px; /* jarak dalam kanan */
+} /* selesai */
+
+.tegak .papan li a { /* tautan di baris daftar untuk HP atau layar tegak */
+  padding: 0 6.5px; /* jarak dalam */
+} /* selesai */
+
+.tegak .papan li.beranda { /* baris daftar menu Beranda di menu atas untuk HP atau layar tegak */
+  display: none; /* disembunyikan */
+} /* selesai */
+
+.tegak .papan ul { /* daftar di menu atas untuk HP atau layar tegak */
+  gap: 0; /* tanpa jarak antar isi */
+} /* selesai */
+
+.tegak .bahasa { /* tombol ganti bahasa untuk HP atau layar tegak */
+  margin-left: 3px; /* jarak ke kiri */
+  padding: 2px;     /* jarak dalam */
+} /* selesai */
+
+.tegak .bahasa button { /* tombol di tombol ganti bahasa untuk HP atau layar tegak */
+  min-width: 31px;   /* lebar paling kecil */
+  min-height: 36px;  /* tinggi paling kecil */
+  font-size: 12.5px; /* besar huruf */
+} /* selesai */
+
+.tegak .layar.layar { /* layar satu ruang untuk HP atau layar tegak */
+  align-items: flex-start;   /* letak atas bawah: atas */
+  padding: 74px 20px 0 25px; /* jarak dalam */
+} /* selesai */
+
+.tegak .blok { /* panel teks untuk HP atau layar tegak */
+  width: 100%;         /* lebar */
+  max-width: 560px;    /* lebar paling besar */
+  margin-inline: auto; /* taruh di tengah */
+} /* selesai */
+
+.tegak .blok h1 { /* judul besar untuk HP atau layar tegak */
+  font-size: clamp(38px,11.5vw,60px); /* besar huruf: paling kecil 38px, paling besar 60px */
+} /* selesai */
+
+.tegak .blok h2 { /* judul ruang untuk HP atau layar tegak */
+  font-size: clamp(27px,8.2vw,42px); /* besar huruf: paling kecil 27px, paling besar 42px */
+} /* selesai */
+
+.tegak .blok p { /* paragraf untuk HP atau layar tegak */
+  margin-top: 9px; /* jarak ke atas */
+} /* selesai */
+
+.tegak .blok.pembuka { /* landing page untuk HP atau layar tegak */
+  margin-top: 4px; /* jarak ke atas */
+} /* selesai */
+
+.tegak .pembuka h1 { /* judul besar di landing page untuk HP atau layar tegak */
+  font-size: clamp(40px,min(14.4vw,7.6svh),76px); /* besar huruf: paling kecil 40px, paling besar 76px */
+} /* selesai */
+
+.tegak .jabatan { /* jabatan untuk HP atau layar tegak */
+  font-size: clamp(28px,min(10vw,5.3svh),54px); /* besar huruf: paling kecil 28px, paling besar 54px */
+  margin-top: .2em!important;                   /* jarak ke atas */
+} /* selesai */
+
+.tegak .ringkas { /* kalimat perkenalan untuk HP atau layar tegak */
+  font-size: 15.5px;         /* besar huruf */
+  margin-top: 4px!important; /* jarak ke atas */
+} /* selesai */
+
+.tegak .tombol a,.tegak .tombol button { /* tautan di deretan tombol, tombol di deretan tombol untuk HP atau layar tegak */
+  min-height: 44px;  /* tinggi paling kecil */
+  padding: 0 16px;   /* jarak dalam */
+  font-size: 14.5px; /* besar huruf */
+} /* selesai */
+
+.tegak .blok .tempat { /* nama tempat untuk HP atau layar tegak */
+  font-size: 18.5px; /* besar huruf */
+  margin-top: 3px;   /* jarak ke atas */
+} /* selesai */
+
+.tegak .kepala { /* logo, tempat, dan peran untuk HP atau layar tegak */
+  margin-top: 6px; /* jarak ke atas */
+  gap: 6px 14px;   /* jarak antar isi */
+} /* selesai */
+
+.tegak .kepala>div { /* kotak di logo, tempat, dan peran untuk HP atau layar tegak */
+  flex-basis: 140px; /* lebar awalnya */
+} /* selesai */
+
+.tegak .blok .plakat { /* papan logo untuk HP atau layar tegak */
+  padding: 6px 16px; /* jarak dalam */
+  gap: 12px;         /* jarak antar isi */
+} /* selesai */
+
+.tegak .plakat img { /* gambar di papan logo untuk HP atau layar tegak */
+  height: calc(var(--t)*.72); /* tinggi */
+} /* selesai */
+
+.tegak .plakat img+img { /* gambar di papan logo untuk HP atau layar tegak */
+  padding-left: 12px; /* jarak dalam kiri */
+} /* selesai */
+
+.tegak .blok .peran { /* peran saya untuk HP atau layar tegak */
+  font-size: 15px;   /* besar huruf */
+  line-height: 1.35; /* jarak antar baris */
+  margin-top: 5px;   /* jarak ke atas */
+} /* selesai */
+
+.tegak .peran span { /* tulisan "Peran" di peran saya untuk HP atau layar tegak */
+  display: none; /* disembunyikan */
+} /* selesai */
+
+.tegak .tab { /* deretan tab untuk HP atau layar tegak */
+  margin-top: 6px; /* jarak ke atas */
+} /* selesai */
+
+.tegak .tab button { /* tombol di deretan tab untuk HP atau layar tegak */
+  min-height: 42px;  /* tinggi paling kecil */
+  margin-right: 6px; /* jarak ke kanan */
+  font-size: 15px;   /* besar huruf */
+} /* selesai */
+
+.tegak .tab.urut button { /* tombol di deretan tab untuk HP atau layar tegak yang bernomor */
+  padding-right: 8px; /* jarak dalam kanan */
+} /* selesai */
+
+.tegak .tab.urut i { /* nomor tab di deretan tab untuk HP atau layar tegak yang bernomor */
+  width: 21px;       /* lebar */
+  height: 21px;      /* tinggi */
+  margin-right: 5px; /* jarak ke kanan */
+  font-size: 12.5px; /* besar huruf */
+} /* selesai */
+
+.tegak .tugas { /* daftar tugas untuk HP atau layar tegak */
+  margin-top: 8px; /* jarak ke atas */
+} /* selesai */
+
+.tegak .tugas li { /* baris daftar di daftar tugas untuk HP atau layar tegak */
+  margin-top: .45em;   /* jarak ke atas */
+  padding-left: 1.5em; /* jarak dalam kiri */
+  font-size: .95em;    /* besar huruf */
+  line-height: 1.4;    /* jarak antar baris */
+} /* selesai */
+
+.tegak .tugas li::before { /* hiasan depan baris daftar untuk HP atau layar tegak */
+  width: 9px;  /* lebar */
+  height: 9px; /* tinggi */
+} /* selesai */
+
+.tegak dl { /* daftar fakta untuk HP atau layar tegak */
+  margin-top: 12px; /* jarak ke atas */
+} /* selesai */
+
+.tegak dl>div { /* kotak di daftar fakta untuk HP atau layar tegak */
+  grid-template-columns: 74px 1fr; /* pembagian kolom */
+  padding: 6px 0;                  /* jarak dalam */
+  font-size: 14.5px;               /* besar huruf */
+  line-height: 1.35;               /* jarak antar baris */
+} /* selesai */
+
+.tegak .angka { /* angka hasil untuk HP atau layar tegak */
+  margin-top: 10px;                                        /* jarak ke atas */
+  gap: 4px 12px;                                           /* jarak antar isi */
+  grid-template-columns: repeat(auto-fit,minmax(90px,1fr)); /* pembagian kolom */
+} /* selesai */
+
+.tegak .angka dt { /* angkanya di angka hasil untuk HP atau layar tegak */
+  font-size: 25px; /* besar huruf */
+} /* selesai */
+
+.tegak .angka dd { /* keterangan angkanya di angka hasil untuk HP atau layar tegak */
+  font-size: 12.5px; /* besar huruf */
+  line-height: 1.28; /* jarak antar baris */
+} /* selesai */
+
+.tegak .alat { /* daftar alat untuk HP atau layar tegak */
+  gap: 5px 13px;    /* jarak antar isi */
+  margin-top: 10px; /* jarak ke atas */
+} /* selesai */
+
+.tegak .alat li { /* baris daftar di daftar alat untuk HP atau layar tegak */
+  font-size: 13.5px; /* besar huruf */
+  gap: 6px;          /* jarak antar isi */
+} /* selesai */
+
+.tegak .alat svg { /* ikon di daftar alat untuk HP atau layar tegak */
+  width: 16px;  /* lebar */
+  height: 16px; /* tinggi */
+} /* selesai */
+
+.tegak .rincian .tombol { /* deretan tombol di cerita proyek atau pengalaman untuk HP atau layar tegak */
+  margin-top: 11px; /* jarak ke atas */
+  gap: 8px;         /* jarak antar isi */
+} /* selesai */
+
+.tegak .kelompok { /* kelompok alat untuk HP atau layar tegak */
+  margin-top: 10px; /* jarak ke atas */
+} /* selesai */
+
+.tegak .kelompok>div { /* kotak di kelompok alat untuk HP atau layar tegak */
+  padding: 8px 0 9px; /* jarak dalam */
+} /* selesai */
+
+.tegak .kelompok h3 { /* judul kecil di kelompok alat untuk HP atau layar tegak */
+  font-size: 14px; /* besar huruf */
+} /* selesai */
+
+.tegak .kelompok .alat { /* daftar alat di kelompok alat untuk HP atau layar tegak */
+  margin-top: 5px; /* jarak ke atas */
+} /* selesai */
+
+.tegak .kelompok .alat li { /* baris daftar di daftar alat untuk HP atau layar tegak */
+  font-size: 14.5px; /* besar huruf */
+} /* selesai */
+
+.tegak .kelompok .alat svg { /* ikon di daftar alat untuk HP atau layar tegak */
+  width: 18px;  /* lebar */
+  height: 18px; /* tinggi */
+} /* selesai */
+
+.tegak .arah { /* daftar tautan bergaris untuk HP atau layar tegak */
+  margin-top: 10px; /* jarak ke atas */
+} /* selesai */
+
+.tegak .arah a { /* tautan di daftar tautan bergaris untuk HP atau layar tegak */
+  padding: 8px 34px 9px 0; /* jarak dalam */
+  font-size: 14.5px;       /* besar huruf */
+  line-height: 1.35;       /* jarak antar baris */
+} /* selesai */
+
+.tegak .arah b { /* nama tautan di daftar tautan bergaris untuk HP atau layar tegak */
+  font-size: 17px; /* besar huruf */
+} /* selesai */
+
+.tegak .arah.besar b { /* nama tautan di daftar tautan bergaris ukuran besar untuk HP atau layar tegak */
+  font-size: 21px; /* besar huruf */
+} /* selesai */
+
+.tegak .riwayat { /* daftar riwayat bertahun untuk HP atau layar tegak */
+  margin-top: 10px; /* jarak ke atas */
+} /* selesai */
+
+.tegak .riwayat li { /* baris daftar di daftar riwayat bertahun untuk HP atau layar tegak */
+  grid-template-columns: 46px 1fr; /* pembagian kolom */
+  padding: 7px 0 8px;              /* jarak dalam */
+  font-size: 14px;                 /* besar huruf */
+  line-height: 1.35;               /* jarak antar baris */
+} /* selesai */
+
+.tegak .riwayat b { /* judul riwayat di daftar riwayat bertahun untuk HP atau layar tegak */
+  font-size: 15.5px; /* besar huruf */
+} /* selesai */
+
+.tegak .riwayat.tanggal li { /* baris daftar di daftar riwayat bertahun riwayat dengan bulan untuk HP atau layar tegak */
+  grid-template-columns: 4.9em 1fr; /* pembagian kolom */
+} /* selesai */
+
+.tegak .tugas li b { /* judul tugas di baris daftar untuk HP atau layar tegak */
+  display: inline; /* menyatu dengan tulisan */
+} /* selesai */
+
+.tegak .tugas li b::after { /* hiasan belakang judul tugas untuk HP atau layar tegak */
+  content: '. '; /* tulisan tambahan */
+} /* selesai */
+
+@media (max-width:699px) { /* aturan khusus untuk lebar layar paling besar 699 piksel */
+  .tegak .angka>div:nth-child(4) { /* kotak di angka hasil untuk HP atau layar tegak yang keempat */
+    display: none; /* disembunyikan */
+  } /* selesai */
+} /* akhir dari: aturan khusus untuk lebar layar paling besar 699 piksel */
+
+.tegak .indeks { /* daftar proyek atau pengalaman untuk HP atau layar tegak */
+  margin-top: 10px; /* jarak ke atas */
+  gap: 0 18px;      /* jarak antar isi */
+} /* selesai */
+
+.tegak .indeks a { /* tautan di daftar proyek atau pengalaman untuk HP atau layar tegak */
+  min-height: 42px;  /* tinggi paling kecil */
+  padding: 7px 0;    /* jarak dalam */
+  font-size: 14.5px; /* besar huruf */
+  gap: 9px;          /* jarak antar isi */
+  line-height: 1.25; /* jarak antar baris */
+} /* selesai */
+
+.tegak .indeks i { /* nomor atau tahunnya di daftar proyek atau pengalaman untuk HP atau layar tegak */
+  font-size: 13px; /* besar huruf */
+} /* selesai */
+
+.tegak .indeks .cap { /* logo kecil di daftar di daftar proyek atau pengalaman untuk HP atau layar tegak */
+  height: 28px;     /* tinggi */
+  padding: 5px 8px; /* jarak dalam */
+  max-width: 86px;  /* lebar paling besar */
+} /* selesai */
+
+.tegak .indeks small { /* keterangan kecil di daftar proyek atau pengalaman untuk HP atau layar tegak */
+  font-size: 13px; /* besar huruf */
+} /* selesai */
+
+.tegak .jalur { /* daftar kontak untuk HP atau layar tegak */
+  margin-top: 10px; /* jarak ke atas */
+} /* selesai */
+
+.tegak .jalur a { /* tautan di daftar kontak untuk HP atau layar tegak */
+  padding: 8px 0;   /* jarak dalam */
+  gap: 14px;        /* jarak antar isi */
+  line-height: 1.3; /* jarak antar baris */
+} /* selesai */
+
+.tegak .jalur svg { /* ikon di daftar kontak untuk HP atau layar tegak */
+  width: 28px;  /* lebar */
+  height: 28px; /* tinggi */
+} /* selesai */
+
+.tegak .jalur b { /* nama kontak di daftar kontak untuk HP atau layar tegak */
+  font-size: 16.5px; /* besar huruf */
+} /* selesai */
+
+.tegak .penunjuk { /* tombol lift di pojok bawah untuk HP atau layar tegak */
+  left: 0;                                          /* menempel di kiri */
+  right: 0;                                         /* menempel di kanan */
+  bottom: calc(12px + env(safe-area-inset-bottom)); /* jarak dari bawah */
+  display: grid;                                    /* susun dalam kotak kotak */
+  justify-items: center;                            /* taruh di tengah */
+  pointer-events: none;                             /* tidak bisa diklik */
+} /* selesai */
+
+.tegak .penunjuk>* { /* semua benda di tombol lift di pojok bawah untuk HP atau layar tegak */
+  pointer-events: auto; /* bisa diklik */
+} /* selesai */
+
+.tegak .penunjuk ol { /* daftar ruang di tombol lift di pojok bawah untuk HP atau layar tegak */
+  left: 50%;       /* jarak dari kiri */
+  translate: -50%; /* geser letak */
+} /* selesai */
+
+.tegak .gulir { /* ajakan menggulir untuk HP atau layar tegak */
+  left: 0;            /* menempel di kiri */
+  right: 0;           /* menempel di kanan */
+  text-align: center; /* rata tengah */
+  bottom: 16px;       /* jarak dari bawah */
+} /* selesai */
+
+.tegak .kaki { /* bagian paling bawah halaman untuk HP atau layar tegak */
+  padding: 32px 18px 30px; /* jarak dalam */
+} /* selesai */
+
+.tegak .blok.padat { /* panel teks untuk HP atau layar tegak kalau isinya agak penuh */
+  font-size: 14.2px; /* besar huruf */
+  line-height: 1.42; /* jarak antar baris */
+} /* selesai */
+
+.tegak .blok.padat h2 { /* judul ruang untuk HP atau layar tegak kalau isinya agak penuh */
+  font-size: 26px; /* besar huruf */
+} /* selesai */
+
+.tegak .blok.padat p { /* paragraf untuk HP atau layar tegak kalau isinya agak penuh */
+  margin-top: 7px; /* jarak ke atas */
+} /* selesai */
+
+.tegak .blok.padat .tugas li { /* baris daftar di daftar tugas untuk HP atau layar tegak kalau isinya agak penuh */
+  line-height: 1.36; /* jarak antar baris */
+  margin-top: .4em;  /* jarak ke atas */
+} /* selesai */
+
+.tegak .blok.padat .angka dt { /* angkanya di angka hasil untuk HP atau layar tegak kalau isinya agak penuh */
+  font-size: 22px; /* besar huruf */
+} /* selesai */
+
+.tegak .blok.padat dl { /* daftar fakta untuk HP atau layar tegak kalau isinya agak penuh */
+  margin-top: 8px; /* jarak ke atas */
+} /* selesai */
+
+.tegak .blok.padat dl>div { /* kotak di daftar fakta untuk HP atau layar tegak kalau isinya agak penuh */
+  padding: 4.5px 0;  /* jarak dalam */
+  font-size: 13.5px; /* besar huruf */
+} /* selesai */
+
+.tegak .blok.padat .tombol>* { /* semua benda di deretan tombol untuk HP atau layar tegak kalau isinya agak penuh */
+  min-height: 40px;  /* tinggi paling kecil */
+  font-size: 13.8px; /* besar huruf */
+  padding: 0 13px;   /* jarak dalam */
+} /* selesai */
+
+.tegak .blok.padat .indeks a { /* tautan di daftar proyek atau pengalaman untuk HP atau layar tegak kalau isinya agak penuh */
+  min-height: 36px; /* tinggi paling kecil */
+  padding: 5px 0;   /* jarak dalam */
+} /* selesai */
+
+/* ↓ baris daftar di daftar riwayat bertahun untuk HP atau layar tegak kalau isinya agak penuh */
+.tegak .blok.padat .riwayat li {
+  padding: 5px 0 6px; /* jarak dalam */
+} /* selesai */
+
+.tegak .blok.padat .arah a { /* tautan di daftar tautan bergaris untuk HP atau layar tegak kalau isinya agak penuh */
+  padding: 6px 34px 7px 0; /* jarak dalam */
+} /* selesai */
+
+.tegak .blok.padat2 { /* panel teks untuk HP atau layar tegak kalau isinya penuh */
+  font-size: 13.2px; /* besar huruf */
+  line-height: 1.36; /* jarak antar baris */
+} /* selesai */
+
+.tegak .blok.padat2 h2 { /* judul ruang untuk HP atau layar tegak kalau isinya penuh */
+  font-size: 23px; /* besar huruf */
+} /* selesai */
+
+.tegak .blok.padat2 .tab button { /* tombol di deretan tab untuk HP atau layar tegak kalau isinya penuh */
+  min-height: 36px; /* tinggi paling kecil */
+  font-size: 14px;  /* besar huruf */
+} /* selesai */
+
+.tegak .blok.padat2 .tugas li { /* baris daftar di daftar tugas untuk HP atau layar tegak kalau isinya penuh */
+  line-height: 1.3; /* jarak antar baris */
+  margin-top: .3em; /* jarak ke atas */
+} /* selesai */
+
+.tegak .blok.padat2 .peran { /* peran saya untuk HP atau layar tegak kalau isinya penuh */
+  font-size: 13.6px; /* besar huruf */
+} /* selesai */
+
+.tegak .blok.padat2 .alat { /* daftar alat untuk HP atau layar tegak kalau isinya penuh */
+  gap: 3px 11px;   /* jarak antar isi */
+  margin-top: 7px; /* jarak ke atas */
+} /* selesai */
+
+.tegak .blok.padat2 .alat li { /* baris daftar di daftar alat untuk HP atau layar tegak kalau isinya penuh */
+  font-size: 12.6px; /* besar huruf */
+} /* selesai */
+
+.tegak .blok.padat2 .catatan b { /* tulisan tebal di bagian pelajaran untuk HP atau layar tegak kalau isinya penuh */
+  display: none; /* disembunyikan */
+} /* selesai */
+
+.tegak .blok.padat2 .tombol { /* deretan tombol untuk HP atau layar tegak kalau isinya penuh */
+  margin-top: 8px; /* jarak ke atas */
+} /* selesai */
+
+.tegak .blok.padat2 .tombol>* { /* semua benda di deretan tombol untuk HP atau layar tegak kalau isinya penuh */
+  min-height: 38px;  /* tinggi paling kecil */
+  font-size: 13.2px; /* besar huruf */
+} /* selesai */
+
+/* ↓ peran saya, nama tempat, papan logo untuk HP atau layar tegak selain tab pertama kalau isinya penuh */
+.tegak .ruang:not([data-babak="0"]) .padat2 .peran,.tegak .ruang:not([data-babak="0"]) .padat2 .tempat,.tegak .ruang:not([data-babak="0"]) .padat2 .plakat {
+  display: none; /* disembunyikan */
+} /* selesai */
+
+@media (max-width:384px) { /* aturan khusus untuk lebar layar paling besar 384 piksel */
+  .tegak .merek span { /* tulisan pendamping di nama di menu untuk HP atau layar tegak */
+    position: absolute; /* letaknya diatur bebas */
+    opacity: 0;         /* tidak terlihat */
+  } /* selesai */
+  .tegak .merek svg { /* ikon di nama di menu untuk HP atau layar tegak */
+    display: block; /* satu baris penuh */
+  } /* selesai */
+  .tegak .indeks { /* daftar proyek atau pengalaman untuk HP atau layar tegak */
+    gap: 0 10px; /* jarak antar isi */
+  } /* selesai */
+  .tegak .indeks a { /* tautan di daftar proyek atau pengalaman untuk HP atau layar tegak */
+    gap: 6px;          /* jarak antar isi */
+    font-size: 13.6px; /* besar huruf */
+  } /* selesai */
+} /* akhir dari: aturan khusus untuk lebar layar paling besar 384 piksel */
+
+.tegak .blok.intro.padat a { /* tautan di ruang pembuka halaman untuk HP atau layar tegak kalau isinya agak penuh */
+  min-height: 34px; /* tinggi paling kecil */
+  padding: 4px 0;   /* jarak dalam */
+} /* selesai */
+
+/* ↓ keterangan kecil di ruang pembuka halaman untuk HP atau layar tegak kalau isinya agak penuh */
+.tegak .blok.intro.padat small {
+  line-height: 1.2; /* jarak antar baris */
+} /* selesai */
+
+@media (max-height:660px) { /* aturan khusus untuk tinggi layar paling besar 660 piksel */
+  .tegak .blok.padat2 { /* panel teks untuk HP atau layar tegak kalau isinya penuh */
+    font-size: 12.6px; /* besar huruf */
+    line-height: 1.32; /* jarak antar baris */
+  } /* selesai */
+  .tegak .blok.padat2 p { /* paragraf untuk HP atau layar tegak kalau isinya penuh */
+    margin-top: 5px; /* jarak ke atas */
+  } /* selesai */
+  .tegak .blok.padat2 dl { /* daftar fakta untuk HP atau layar tegak kalau isinya penuh */
+    margin-top: 5px; /* jarak ke atas */
+  } /* selesai */
+  .tegak .blok.padat2 dl>div { /* kotak di daftar fakta untuk HP atau layar tegak kalau isinya penuh */
+    padding: 3px 0;    /* jarak dalam */
+    font-size: 12.6px; /* besar huruf */
+  } /* selesai */
+  .tegak .blok.padat2 .angka dt { /* angkanya di angka hasil untuk HP atau layar tegak kalau isinya penuh */
+    font-size: 20px; /* besar huruf */
+  } /* selesai */
+  .tegak .blok.padat2 .angka dd { /* keterangan angkanya di angka hasil untuk HP atau layar tegak kalau isinya penuh */
+    font-size: 11.8px; /* besar huruf */
+  } /* selesai */
+  .tegak .blok.padat2 .tombol>* { /* semua benda di deretan tombol untuk HP atau layar tegak kalau isinya penuh */
+    min-height: 36px; /* tinggi paling kecil */
+  } /* selesai */
+} /* akhir dari: aturan khusus untuk tinggi layar paling besar 660 piksel */
+
+@media (max-height:730px) { /* aturan khusus untuk tinggi layar paling besar 730 piksel */
+  .tegak .tombol-lift { /* badan tombol lift untuk HP atau layar tegak */
+    padding: 2px; /* jarak dalam */
+  } /* selesai */
+  .tegak .tombol-lift button { /* tombol di badan tombol lift untuk HP atau layar tegak */
+    min-height: 42px; /* tinggi paling kecil */
+  } /* selesai */
+  .tegak .penunjuk { /* tombol lift di pojok bawah untuk HP atau layar tegak */
+    bottom: 8px; /* jarak dari bawah */
+  } /* selesai */
+  .tegak .layar.layar { /* layar satu ruang untuk HP atau layar tegak */
+    padding-top: 68px; /* jarak dalam atas */
+  } /* selesai */
+} /* akhir dari: aturan khusus untuk tinggi layar paling besar 730 piksel */
+
+.penunjuk,.huruf-buka { /* tombol lift di pojok bawah, tombol Coba font */
+  transition: opacity .3s,visibility .3s; /* gerakan halus saat berubah */
+} /* selesai */
+
+.dikaki .penunjuk,.dikaki .huruf-buka { /* tombol lift di pojok bawah, tombol Coba font saat sudah di paling bawah */
+  opacity: 0;         /* tidak terlihat */
+  visibility: hidden; /* disembunyikan */
+} /* selesai */
+
+.ukur * { /* semua benda saat web mengukur tulisan */
+  transition: none!important; /* tanpa gerakan */
+} /* selesai */
+
+/* ---------- tulisan masuk dan keluar ---------- */
+
+.ruang[data-ada] .layar { /* layar satu ruang */
+  visibility: hidden;            /* disembunyikan */
+  transition: visibility 0s .5s; /* gerakan halus saat berubah */
+} /* selesai */
+
+.ruang[data-ada=ada] .layar { /* layar satu ruang saat tampil di layar */
+  visibility: visible;       /* ditampilkan */
+  transition: visibility 0s; /* gerakan halus saat berubah */
+} /* selesai */
+
+/* judul: tiap huruf naik dari balik garis, urut dari kiri */
+
+.kata { /* satu kata judul */
+  display: inline-block; /* kotak selebar isinya */
+  white-space: nowrap;   /* jangan pindah baris */
+} /* selesai */
+
+.hrf { /* satu huruf judul */
+  display: inline-block; /* kotak selebar isinya */
+} /* selesai */
+
+[data-ada] .kata { /* satu kata judul */
+  clip-path: inset(-.26em -1em -.27em -1em); /* huruf yang keluar garis dipotong */
+} /* selesai */
+
+[data-ada] .miring .hrf { /* satu huruf judul di huruf miring */
+  transition: transform .42s cubic-bezier(.6,0,.85,.35) calc(var(--i)*8ms); /* gerakan halus saat berubah */
+} /* selesai */
+
+[data-ada=belum] .hrf { /* satu huruf judul sebelum masuk layar */
+  transform: translateY(150%) rotate(10deg); /* geser letak dan putar */
+} /* selesai */
+
+[data-ada=lewat] .hrf { /* satu huruf judul setelah lewat */
+  transform: translateY(-150%) rotate(-8deg); /* geser letak dan putar */
+} /* selesai */
+
+[data-ada=ada] .hrf { /* satu huruf judul saat tampil di layar */
+  transition: transform .85s cubic-bezier(.2,1.3,.35,1) calc(70ms + var(--i)*26ms); /* gerakan halus saat berubah */
+  transition-timing-function: linear(0,.009,.035 2.1%,.141,.281 6.7%,.723 12.9%,.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,.991,.977 51%,.974 53.8%,.975 57.1%,.997 69.8%,1.003 76.9%,1.004 83.8%,1); /* irama gerakan, sedikit memantul */
+} /* selesai */
+
+/* ↓ huruf miring di landing page sudah tersembunyi sejak web pertama dibuka */
+html:not(.tanpa3d) .ruang.pembuka:not([data-ada]) .miring .hrf,
+.pembuka[data-ada=belum] .hrf { /* satu huruf judul di landing page sebelum masuk layar */
+  transform: translateY(-150%) rotate(-12deg); /* geser letak dan putar */
+} /* selesai */
+
+.pembuka[data-ada=ada] .hrf { /* satu huruf judul di landing page saat tampil di layar */
+  transition-duration: 1.15s;                   /* lama gerakan */
+  transition-delay: calc(90ms + var(--i)*38ms); /* jeda sebelum bergerak */
+  transition-timing-function: linear(0,.009,.035 2.1%,.141,.281 6.7%,.723 12.9%,.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,.991,.977 51%,.974 53.8%,.975 57.1%,.997 69.8%,1.003 76.9%,1.004 83.8%,1); /* irama masuk, sedikit memantul */
+} /* selesai */
+
+.pembuka[data-ada=ada] .jabatan .hrf { /* huruf jabatan di landing page saat tampil di layar */
+  transition-delay: calc(900ms + var(--i)*20ms); /* menunggu nama selesai diantar kereta */
+} /* selesai */
+
+/* isi: menyusul bertahap di belakang judul */
+
+[data-ada] .brs { /* satu baris isi */
+  opacity: 0;                                              /* tidak terlihat */
+  translate: 0 34px;                                       /* geser letak */
+  transition: opacity .24s,translate .4s cubic-bezier(.6,0,.9,.5); /* gerakan halus saat berubah */
+} /* selesai */
+
+[data-ada=lewat] .brs { /* satu baris isi setelah lewat */
+  translate: 0 -30px; /* geser letak */
+} /* selesai */
+
+[data-ada=ada] .brs { /* satu baris isi saat tampil di layar */
+  opacity: 1;                                              /* terlihat penuh */
+  translate: 0 0;                                          /* geser letak */
+  transition: opacity .5s calc(230ms + var(--u)*55ms),translate .95s cubic-bezier(.16,1,.3,1) calc(230ms + var(--u)*55ms); /* gerakan halus saat berubah */
+} /* selesai */
+
+.pembuka[data-ada=ada] .brs { /* satu baris isi di landing page saat tampil di layar */
+  transition-delay: calc(1100ms + var(--u)*90ms); /* jeda sebelum bergerak */
+} /* selesai */
+
+[data-ada=ada] .panel .brs { /* satu baris isi di isi satu tab saat tampil di layar */
+  transition-delay: calc(190ms + var(--u)*50ms); /* jeda sebelum bergerak */
+} /* selesai */
+
+[data-ada=ada] .panel:not(.aktif) .brs { /* satu baris isi di isi satu tab saat tampil di layar yang tidak terbuka */
+  opacity: 0;                                              /* tidak terlihat */
+  translate: 0 30px;                                       /* geser letak */
+  transition: opacity .2s calc(var(--u)*14ms),translate .32s cubic-bezier(.6,0,.9,.5) calc(var(--u)*14ms); /* gerakan halus saat berubah */
+} /* selesai */
+
+[data-ada=ada] .panel[data-k=lewat] .brs { /* satu baris isi di isi satu tab saat tampil di layar setelah lewat */
+  translate: 0 -26px; /* geser letak */
+} /* selesai */
+
+[data-ada] .tugas li::before { /* hiasan depan baris daftar */
+  transition: transform .3s; /* gerakan halus saat berubah */
+} /* selesai */
+
+[data-ada] .tugas .brs::before { /* hiasan depan satu baris isi */
+  transform: rotate(-90deg) scale(0); /* mengecil sampai hilang dan putar */
+} /* selesai */
+
+[data-ada=ada] .panel.aktif .tugas .brs::before { /* hiasan depan satu baris isi saat tampil di layar yang sedang terbuka */
+  transform: rotate(45deg);                                /* putar */
+  transition: transform .7s cubic-bezier(.3,1.6,.5,1) calc(300ms + var(--u)*50ms); /* gerakan halus saat berubah */
+} /* selesai */
+
+@media (hover:hover) { /* aturan khusus untuk perangkat yang memakai kursor */
+  .pembuka .hrf { /* satu huruf judul di landing page */
+    transition-property: transform,translate; /* yang bergerak halus */
+  } /* selesai */
+  .pembuka .hrf:hover { /* satu huruf judul di landing page saat disentuh kursor */
+    translate: 0 -.09em; /* geser letak */
+  } /* selesai */
+} /* akhir dari: aturan khusus untuk perangkat yang memakai kursor */
+
+/* papan menu turun sekali di awal */
+
+.papan { /* menu atas */
+  transition: transform 1s cubic-bezier(.2,1.2,.35,1) .35s; /* gerakan halus saat berubah */
+} /* selesai */
+
+html:not(.mulai):not(.tanpa3d) .papan { /* menu atas sebelum web dibuka, disimpan dulu di atas layar */
+  transform: translateY(-130%); /* geser letak */
+} /* selesai */
+
+.tengah b { /* tulisan tebal di nama ruang di tombol lift */
+  display: block;                                    /* satu baris penuh */
+  animation: gantiNama .5s cubic-bezier(.16,1,.3,1); /* animasi gantiNama */
+} /* selesai */
+
+@keyframes gantiNama { /* gerakan nama ruang saat berganti */
+  from { /* awal gerakan */
+    opacity: 0;                  /* tidak terlihat */
+    transform: translateY(12px); /* geser letak */
+  } /* selesai */
+} /* akhir dari: gerakan nama ruang saat berganti */
+
+.penunjuk ol { /* daftar ruang di tombol lift di pojok bawah */
+  animation: bukaDaftar .4s cubic-bezier(.16,1,.3,1); /* animasi bukaDaftar */
+  transform-origin: 0 100%;                           /* titik awal gerakan */
+} /* selesai */
+
+@keyframes bukaDaftar { /* gerakan saat daftar dibuka */
+  from { /* awal gerakan */
+    opacity: 0;                             /* tidak terlihat */
+    transform: translateY(16px) scale(.97); /* ubah besar dan geser letak */
+  } /* selesai */
+} /* akhir dari: gerakan saat daftar dibuka */
+
+.cuplikan[open] { /* galeri gambar saat terbuka */
+  animation: bukaDaftar .5s cubic-bezier(.16,1,.3,1); /* animasi bukaDaftar */
+} /* selesai */
+
+.cuplikan[open]::backdrop { /* latar gelap galeri gambar saat terbuka */
+  animation: redup .4s; /* animasi redup */
+} /* selesai */
+
+@keyframes redup { /* gerakan latar saat jadi gelap */
+  from { /* awal gerakan */
+    opacity: 0; /* tidak terlihat */
+  } /* selesai */
+} /* akhir dari: gerakan latar saat jadi gelap */
+
+html.lenis,html.lenis body { /* seluruh web, badan halaman saat gulir halus jalan */
+  height: auto; /* tinggi menyesuaikan */
+} /* selesai */
+
+.lenis.lenis-smooth { /* seluruh web saat gulir halus jalan */
+  scroll-behavior: auto!important; /* gulir halus bawaan dimatikan */
+} /* selesai */
+
+.lenis.lenis-smooth [data-lenis-prevent] { /* seluruh web saat gulir halus jalan bagian yang bisa digulir sendiri */
+  overscroll-behavior: contain; /* gulirannya tidak menular ke halaman */
+} /* selesai */
+
+/* pemilih huruf, hanya di halaman pratinjau */
+
+.huruf-buka { /* tombol Coba font */
+  position: fixed;                                         /* menempel di layar */
+  z-index: 16;                                             /* urutan tumpukan, makin besar makin di depan */
+  right: var(--tepi);                                      /* jarak dari kanan */
+  bottom: 22px;                                            /* jarak dari bawah */
+  display: flex;                                           /* susun berjajar */
+  align-items: center;                                     /* letak atas bawah: tengah */
+  gap: 10px;                                               /* jarak antar isi */
+  min-height: 48px;                                        /* tinggi paling kecil */
+  padding: 0 18px;                                         /* jarak dalam */
+  background: var(--mustar);                               /* warna latar: mustar */
+  color: var(--tinta);                                     /* warna tulisan: tinta */
+  border-radius: 14px;                                     /* bulat sudut */
+  font-weight: 700;                                        /* tebal huruf: tebal */
+  font-size: 15px;                                         /* besar huruf */
+  box-shadow: 0 4px 0 #ab8c54,0 10px 26px rgba(20,38,44,.28); /* bayangan */
+} /* selesai */
+
+.huruf-buka b { /* tulisan tebal di tombol Coba font */
+  font-family: var(--ft); /* jenis huruf: huruf timbul */
+  font-weight: 400;       /* tebal huruf: biasa */
+  font-size: 21px;        /* besar huruf */
+} /* selesai */
+
+.huruf-pilih { /* jendela Coba font */
+  position: fixed;                                         /* menempel di layar */
+  z-index: 17;                                             /* urutan tumpukan, makin besar makin di depan */
+  right: var(--tepi);                                      /* jarak dari kanan */
+  bottom: 22px;                                            /* jarak dari bawah */
+  width: min(400px,calc(100vw - 20px));                    /* lebar: paling besar 400px */
+  background: var(--krem);                                 /* warna latar: krem */
+  color: var(--tinta);                                     /* warna tulisan: tinta */
+  border-radius: 18px;                                     /* bulat sudut */
+  padding: 12px;                                           /* jarak dalam */
+  box-shadow: 0 5px 0 #cdbf9f,0 18px 44px rgba(16,32,38,.42); /* bayangan */
+  animation: bukaDaftar .45s cubic-bezier(.16,1,.3,1);     /* animasi bukaDaftar */
+  transform-origin: 100% 100%;                             /* titik awal gerakan */
+} /* selesai */
+
+.huruf-atas { /* bagian atas Coba font */
+  display: grid;                        /* susun dalam kotak kotak */
+  grid-template-columns: 44px 1fr 44px; /* pembagian kolom */
+  align-items: center;                  /* letak atas bawah: tengah */
+  gap: 6px;                             /* jarak antar isi */
+  text-align: center;                   /* rata tengah */
+} /* selesai */
+
+.huruf-atas button { /* tombol di bagian atas Coba font */
+  height: 44px;        /* tinggi */
+  border-radius: 11px; /* bulat sudut */
+  background: #e6dbc0; /* warna latar: krem */
+  display: grid;       /* susun dalam kotak kotak */
+  place-items: center; /* taruh isinya di tengah */
+} /* selesai */
+
+.huruf-atas button:hover { /* tombol di bagian atas Coba font saat disentuh kursor */
+  background: #dccfae; /* warna latar: krem */
+} /* selesai */
+
+.huruf-pilih ol button:not([aria-pressed=true]):hover { /* tombol di daftar yang tidak terpilih saat disentuh kursor */
+  background: #dccfae; /* warna latar: krem */
+} /* selesai */
+
+.huruf-atas svg { /* ikon di bagian atas Coba font */
+  width: 21px; /* lebar */
+} /* selesai */
+
+.huruf-atas b { /* tulisan tebal di bagian atas Coba font */
+  display: block;    /* satu baris penuh */
+  font-weight: 400;  /* tebal huruf: biasa */
+  font-size: 20px;   /* besar huruf */
+  line-height: 1.16; /* jarak antar baris */
+} /* selesai */
+
+.huruf-atas b>* { /* semua benda di tulisan tebal */
+  display: block; /* satu baris penuh */
+} /* selesai */
+
+.huruf-atas b i { /* angka atau tanda kecil di tulisan tebal */
+  font-size: 1.12em; /* besar huruf */
+} /* selesai */
+
+.huruf-atas small { /* keterangan kecil di bagian atas Coba font */
+  display: block;    /* satu baris penuh */
+  margin-top: 3px;   /* jarak ke atas */
+  font-size: 13.5px; /* besar huruf */
+  color: #5b6a68;    /* warna tulisan: abu abu */
+} /* selesai */
+
+.huruf-pilih ol { /* daftar di jendela Coba font */
+  display: grid;                         /* susun dalam kotak kotak */
+  grid-template-columns: repeat(10,1fr); /* pembagian kolom */
+  gap: 5px;                              /* jarak antar isi */
+  margin-top: 10px;                      /* jarak ke atas */
+} /* selesai */
+
+.huruf-pilih ol button { /* tombol di daftar */
+  width: 100%;         /* lebar */
+  height: 38px;        /* tinggi */
+  border-radius: 9px;  /* bulat sudut */
+  background: #ece2ca; /* warna latar: krem */
+  font-size: 16px;     /* besar huruf */
+  display: grid;       /* susun dalam kotak kotak */
+  place-items: center; /* taruh isinya di tengah */
+} /* selesai */
+
+.huruf-pilih ol [aria-pressed=true] { /* daftar di jendela Coba font yang terpilih */
+  background: var(--tinta); /* warna latar: tinta */
+  color: var(--krem);       /* warna tulisan: krem */
+} /* selesai */
+
+.huruf-kabar { /* kabar Coba font */
+  margin-top: 9px;    /* jarak ke atas */
+  text-align: center; /* rata tengah */
+  font-size: 13.5px;  /* besar huruf */
+  font-weight: 600;   /* tebal huruf: agak tebal */
+  color: #5b6a68;     /* warna tulisan: abu abu */
+} /* selesai */
+
+.huruf-kabar.jadi { /* kabar Coba font saat berhasil */
+  color: #2f6a52; /* warna tulisan: hijau gelap */
+} /* selesai */
+
+.huruf-kabar.gagal { /* kabar Coba font saat gagal */
+  color: #a03c2c; /* warna tulisan: merah */
+} /* selesai */
+
+.huruf-tutup { /* tombol tutup Coba font */
+  display: block;    /* satu baris penuh */
+  width: 100%;       /* lebar */
+  min-height: 36px;  /* tinggi paling kecil */
+  margin-top: 6px;   /* jarak ke atas */
+  font-size: 13.5px; /* besar huruf */
+  font-weight: 600;  /* tebal huruf: agak tebal */
+  color: #5b6a68;    /* warna tulisan: abu abu */
+} /* selesai */
+
+.tegak .huruf-buka { /* tombol Coba font untuk HP atau layar tegak */
+  left: 12px;                                      /* jarak dari kiri */
+  right: auto;                                     /* jarak dari kanan tidak diatur */
+  bottom: calc(7px + env(safe-area-inset-bottom)); /* jarak dari bawah */
+  min-height: 37px;                                /* tinggi paling kecil */
+  padding: 0 11px;                                 /* jarak dalam */
+  border-radius: 11px;                             /* bulat sudut */
+} /* selesai */
+
+.tegak .huruf-buka b { /* tulisan tebal di tombol Coba font untuk HP atau layar tegak */
+  font-size: 18px; /* besar huruf */
+} /* selesai */
+
+.tegak[data-hal=proyek] .huruf-buka,.tegak[data-hal=pengalaman] .huruf-buka { /* tombol Coba font untuk HP atau layar tegak */
+  left: auto;                                       /* jarak dari kiri tidak diatur */
+  right: 10px;                                      /* jarak dari kanan */
+  bottom: calc(16px + env(safe-area-inset-bottom)); /* jarak dari bawah */
+  min-height: 44px;                                 /* tinggi paling kecil */
+  padding: 0 12px;                                  /* jarak dalam */
+} /* selesai */
+
+.tegak:has(.huruf-buka) .penunjuk { /* tombol lift di pojok bawah untuk HP atau layar tegak saat ada tombol Coba font */
+  padding-right: 52px; /* jarak dalam kanan */
+} /* selesai */
+
+/* ↓ nama ruang di tombol lift di badan tombol lift untuk HP atau layar tegak saat ada tombol Coba font */
+.tegak:has(.huruf-buka) .tombol-lift .tengah {
+  min-width: min(186px,calc(100vw - 184px)); /* lebar paling kecil: paling besar 186px */
+  padding: 0 4px;                            /* jarak dalam */
+} /* selesai */
+
+@media (max-width:384px) { /* aturan khusus untuk lebar layar paling besar 384 piksel */
+  /* ↓ tulisan tebal di nama ruang di tombol lift untuk HP atau layar tegak saat ada tombol Coba font */
+  .tegak:has(.huruf-buka) .tengah b {
+    font-size: 14.3px;      /* besar huruf */
+    letter-spacing: -.01em; /* jarak antar huruf */
+  } /* selesai */
+  .tegak:has(.huruf-buka) .penunjuk { /* tombol lift di pojok bawah untuk HP atau layar tegak saat ada tombol Coba font */
+    padding-right: 56px; /* jarak dalam kanan */
+  } /* selesai */
+} /* akhir dari: aturan khusus untuk lebar layar paling besar 384 piksel */
+
+.tegak .huruf-buka span { /* tulisan pendamping di tombol Coba font untuk HP atau layar tegak */
+  display: none; /* disembunyikan */
+} /* selesai */
+
+.tegak .huruf-pilih { /* jendela Coba font untuk HP atau layar tegak */
+  right: 10px;                                      /* jarak dari kanan */
+  bottom: calc(10px + env(safe-area-inset-bottom)); /* jarak dari bawah */
+} /* selesai */
+
+/* ↓ huruf judul dan baris isi tepat setelah web selesai mengukur */
+.diam .hrf,.diam .brs {
+  transition: none!important; /* langsung berubah tanpa gerakan */
+} /* selesai */
+
+.ukur .hrf { /* satu huruf judul saat web mengukur tulisan */
+  transform: none!important; /* kembali ke letak biasa */
+} /* selesai */
+
+.ukur .brs { /* satu baris isi saat web mengukur tulisan */
+  translate: none!important; /* kembali ke letak biasa */
+} /* selesai */
+
+/* tanpa WebGL: semua isi tetap terbaca */
+
+/* ↓ gambar 3D, ajakan menggulir, pintu lift, tombol lift di pojok bawah, tombol Coba font kalau 3D tidak jalan */
+.tanpa3d .kanvas,.tanpa3d .gulir,.tanpa3d .pintu,.tanpa3d .penunjuk,.tanpa3d .huruf-buka {
+  display: none; /* disembunyikan */
+} /* selesai */
+
+.tanpa3d .ruang { /* satu ruang kalau 3D tidak jalan */
+  height: auto; /* tinggi menyesuaikan */
+} /* selesai */
+
+.tanpa3d .layar { /* layar satu ruang kalau 3D tidak jalan */
+  position: static;               /* letak biasa */
+  height: auto;                   /* tinggi menyesuaikan */
+  padding: 96px var(--tepi) 40px; /* jarak dalam */
+} /* selesai */
+
+.tanpa3d .blok { /* panel teks kalau 3D tidak jalan */
+  width: min(100%,720px); /* lebar: paling besar 100% */
+} /* selesai */
+
+.tanpa3d .panel { /* isi satu tab kalau 3D tidak jalan */
+  grid-area: auto;     /* tidak ditumpuk */
+  visibility: visible; /* ditampilkan */
+} /* selesai */
+
+.tanpa3d .pembuka { /* landing page kalau 3D tidak jalan */
+  color: var(--krem); /* warna tulisan: krem */
+} /* selesai */
+
+html.tanpa3d .pembuka h1.campur .timbul { /* nama di landing page kalau 3D tidak jalan */
+  color: var(--krem); /* warna tulisan: krem, karena latarnya gelap */
+} /* selesai */
+
+@media (prefers-reduced-motion:reduce) { /* aturan khusus untuk orang yang mematikan gerakan di perangkatnya */
+  *,*::before,*::after { /* semua benda, hiasan depan semua benda, hiasan belakang semua benda */
+    animation: none!important;           /* tanpa animasi */
+    transition-duration: .01s!important; /* lama gerakan */
+    transition-delay: 0s!important;      /* jeda sebelum bergerak */
+  } /* selesai */
+} /* akhir dari: aturan khusus untuk orang yang mematikan gerakan di perangkatnya */
+
+/* HP dengan posisi rebah: teks di kiri, ruang di kanan, tombol lift pindah ke bawah ruang */
+
+/* ↓ aturan khusus untuk layar mendatar, tinggi layar paling besar 520 piksel */
+@media (orientation:landscape) and (max-height:520px) {
+  html:not(.tegak) { /* seluruh web untuk laptop atau layar mendatar */
+    --tepi: 26px; /* jarak dari tepi layar */
+  } /* selesai */
+  html:not(.tegak) .papan { /* menu atas untuk laptop atau layar mendatar */
+    top: 6px; /* jarak dari atas */
+  } /* selesai */
+  html:not(.tegak) .papan nav { /* badan menu di menu atas untuk laptop atau layar mendatar */
+    padding: 3px 3px 3px 16px; /* jarak dalam */
+  } /* selesai */
+  /* ↓ baris daftar di menu atas, tombol ganti bahasa di menu atas untuk laptop atau layar mendatar */
+  html:not(.tegak) .papan li,html:not(.tegak) .papan .bahasa {
+    min-height: 0; /* tanpa tinggi paling kecil */
+  } /* selesai */
+  /* ↓ tautan di menu atas, tombol di menu atas untuk laptop atau layar mendatar */
+  html:not(.tegak) .papan a,html:not(.tegak) .papan button {
+    min-height: 34px;  /* tinggi paling kecil */
+    font-size: 13.5px; /* besar huruf */
+  } /* selesai */
+  html:not(.tegak) .layar.layar { /* layar satu ruang untuk laptop atau layar mendatar */
+    padding: 54px var(--tepi) 8px 36px; /* jarak dalam */
+  } /* selesai */
+  html:not(.tegak) .angka>div:nth-child(4) { /* kotak di angka hasil untuk laptop atau layar mendatar yang keempat */
+    display: none; /* disembunyikan */
+  } /* selesai */
+  html:not(.tegak) .blok.blok { /* panel teks untuk laptop atau layar mendatar */
+    width: calc(var(--kolom,40vw) + 22px); /* lebar */
+    font-size: 12.6px;                     /* besar huruf */
+    line-height: 1.34;                     /* jarak antar baris */
+    margin-top: 0;                         /* tanpa jarak ke atas */
+    align-self: center;                    /* letak atas bawah: tengah */
+  } /* selesai */
+  html:not(.tegak) .blok.blok h1 { /* judul besar untuk laptop atau layar mendatar */
+    font-size: 30px; /* besar huruf */
+  } /* selesai */
+  html:not(.tegak) .blok.blok h2 { /* judul ruang untuk laptop atau layar mendatar */
+    font-size: 22px;    /* besar huruf */
+    margin-bottom: 2px; /* jarak ke bawah */
+  } /* selesai */
+  html:not(.tegak) .blok.pembuka { /* landing page untuk laptop atau layar mendatar */
+    width: 52vw;            /* lebar */
+    align-self: flex-start; /* letak atas bawah: atas */
+  } /* selesai */
+  html:not(.tegak) .blok.pembuka h1 { /* judul besar di landing page untuk laptop atau layar mendatar */
+    font-size: min(5.8vw,11vh); /* besar huruf: paling besar 5.8vw */
+  } /* selesai */
+  html:not(.tegak) .blok.blok p { /* paragraf untuk laptop atau layar mendatar */
+    margin-top: 5px; /* jarak ke atas */
+    max-width: none; /* lebar paling besar menyesuaikan */
+  } /* selesai */
+  html:not(.tegak) .blok .jabatan { /* jabatan untuk laptop atau layar mendatar */
+    font-size: min(3.8vw,7.6vh); /* besar huruf: paling besar 3.8vw */
+    margin-top: 4px!important;   /* jarak ke atas */
+  } /* selesai */
+  html:not(.tegak) .blok .ringkas { /* kalimat perkenalan untuk laptop atau layar mendatar */
+    display: none; /* disembunyikan */
+  } /* selesai */
+  html:not(.tegak) .blok .tempat { /* nama tempat untuk laptop atau layar mendatar */
+    font-size: 13px; /* besar huruf */
+    margin-top: 0;   /* tanpa jarak ke atas */
+  } /* selesai */
+  html:not(.tegak) .blok .peran { /* peran saya untuk laptop atau layar mendatar */
+    font-size: 13px; /* besar huruf */
+    margin-top: 1px; /* jarak ke atas */
+  } /* selesai */
+  html:not(.tegak) .blok .peran span { /* tulisan "Peran" di peran saya untuk laptop atau layar mendatar */
+    display: none; /* disembunyikan */
+  } /* selesai */
+  html:not(.tegak) .blok .tab { /* deretan tab untuk laptop atau layar mendatar */
+    margin-top: 4px; /* jarak ke atas */
+  } /* selesai */
+  html:not(.tegak) .blok .tab button { /* tombol di deretan tab untuk laptop atau layar mendatar */
+    min-height: 32px; /* tinggi paling kecil */
+    font-size: 13px;  /* besar huruf */
+  } /* selesai */
+  html:not(.tegak) .blok .tab.urut i { /* nomor tab di deretan tab untuk laptop atau layar mendatar yang bernomor */
+    width: 19px;       /* lebar */
+    height: 19px;      /* tinggi */
+    font-size: 11.5px; /* besar huruf */
+    margin-right: 5px; /* jarak ke kanan */
+  } /* selesai */
+  html:not(.tegak) .blok .tugas { /* daftar tugas untuk laptop atau layar mendatar */
+    margin-top: 6px; /* jarak ke atas */
+  } /* selesai */
+  html:not(.tegak) .blok .tugas li { /* baris daftar di daftar tugas untuk laptop atau layar mendatar */
+    margin-top: 3px;    /* jarak ke atas */
+    padding-left: 18px; /* jarak dalam kiri */
+  } /* selesai */
+  html:not(.tegak) .blok .tugas li::before { /* hiasan depan baris daftar untuk laptop atau layar mendatar */
+    width: 8px;  /* lebar */
+    height: 8px; /* tinggi */
+  } /* selesai */
+  html:not(.tegak) .blok dl { /* daftar fakta untuk laptop atau layar mendatar */
+    margin-top: 6px; /* jarak ke atas */
+  } /* selesai */
+  html:not(.tegak) .blok dl>div { /* kotak di daftar fakta untuk laptop atau layar mendatar */
+    padding: 3px 0;                  /* jarak dalam */
+    grid-template-columns: 64px 1fr; /* pembagian kolom */
+  } /* selesai */
+  html:not(.tegak) .blok dl.angka { /* daftar fakta angka hasil untuk laptop atau layar mendatar */
+    margin-top: 6px;                                       /* jarak ke atas */
+    grid-template-columns: repeat(auto-fit,minmax(92px,1fr)); /* pembagian kolom */
+    gap: 2px 12px;                                         /* jarak antar isi */
+  } /* selesai */
+  html:not(.tegak) .blok .angka>div { /* kotak di angka hasil untuk laptop atau layar mendatar */
+    padding: 0; /* tanpa jarak dalam */
+  } /* selesai */
+  html:not(.tegak) .blok .angka dt { /* angkanya di angka hasil untuk laptop atau layar mendatar */
+    font-size: 20px; /* besar huruf */
+  } /* selesai */
+  html:not(.tegak) .blok .angka dd { /* keterangan angkanya di angka hasil untuk laptop atau layar mendatar */
+    font-size: 11.8px; /* besar huruf */
+    line-height: 1.25; /* jarak antar baris */
+  } /* selesai */
+  html:not(.tegak) .blok .catatan b { /* tulisan tebal di bagian pelajaran untuk laptop atau layar mendatar */
+    display: none; /* disembunyikan */
+  } /* selesai */
+  html:not(.tegak) .blok .alat { /* daftar alat untuk laptop atau layar mendatar */
+    margin-top: 6px; /* jarak ke atas */
+    gap: 3px 11px;   /* jarak antar isi */
+  } /* selesai */
+  html:not(.tegak) .blok .alat li { /* baris daftar di daftar alat untuk laptop atau layar mendatar */
+    font-size: 12px; /* besar huruf */
+    gap: 5px;        /* jarak antar isi */
+  } /* selesai */
+  html:not(.tegak) .blok .alat svg { /* ikon di daftar alat untuk laptop atau layar mendatar */
+    width: 14px;  /* lebar */
+    height: 14px; /* tinggi */
+  } /* selesai */
+  html:not(.tegak) .blok .tombol.tombol { /* deretan tombol untuk laptop atau layar mendatar */
+    margin-top: 7px; /* jarak ke atas */
+  } /* selesai */
+  html:not(.tegak) .blok .tombol>* { /* semua benda di deretan tombol untuk laptop atau layar mendatar */
+    min-height: 34px; /* tinggi paling kecil */
+    padding: 0 13px;  /* jarak dalam */
+    font-size: 13px;  /* besar huruf */
+  } /* selesai */
+  html:not(.tegak) .blok .kelompok { /* kelompok alat untuk laptop atau layar mendatar */
+    margin-top: 5px; /* jarak ke atas */
+  } /* selesai */
+  html:not(.tegak) .blok .kelompok>div { /* kotak di kelompok alat untuk laptop atau layar mendatar */
+    padding: 4px 0 5px; /* jarak dalam */
+  } /* selesai */
+  html:not(.tegak) .blok .kelompok .alat { /* daftar alat di kelompok alat untuk laptop atau layar mendatar */
+    margin-top: 2px; /* jarak ke atas */
+  } /* selesai */
+  html:not(.tegak) .blok .kelompok h3 { /* judul kecil di kelompok alat untuk laptop atau layar mendatar */
+    font-size: 12px; /* besar huruf */
+  } /* selesai */
+  html:not(.tegak) .blok .indeks { /* daftar proyek atau pengalaman untuk laptop atau layar mendatar */
+    margin-top: 6px; /* jarak ke atas */
+    gap: 0 16px;     /* jarak antar isi */
+  } /* selesai */
+  html:not(.tegak) .blok .indeks a { /* tautan di daftar proyek atau pengalaman untuk laptop atau layar mendatar */
+    min-height: 34px; /* tinggi paling kecil */
+    padding: 5px 0;   /* jarak dalam */
+    font-size: 13px;  /* besar huruf */
+    gap: 8px;         /* jarak antar isi */
+  } /* selesai */
+  /* ↓ nomor atau tahunnya di daftar proyek atau pengalaman, keterangan kecil di daftar proyek atau pengalaman untuk laptop atau layar mendatar */
+  html:not(.tegak) .blok .indeks i,html:not(.tegak) .blok .indeks small {
+    font-size: 11.8px; /* besar huruf */
+  } /* selesai */
+  /* ↓ tautan di daftar proyek atau pengalaman untuk laptop atau layar mendatar yang satu kolom */
+  html:not(.tegak) .blok .indeks.satu a {
+    min-height: 0;  /* tanpa tinggi paling kecil */
+    padding: 3px 0; /* jarak dalam */
+  } /* selesai */
+  html:not(.tegak) .blok .arah { /* daftar tautan bergaris untuk laptop atau layar mendatar */
+    margin-top: 6px; /* jarak ke atas */
+  } /* selesai */
+  html:not(.tegak) .blok .arah a { /* tautan di daftar tautan bergaris untuk laptop atau layar mendatar */
+    padding: 5px 34px 5px 0; /* jarak dalam */
+  } /* selesai */
+  html:not(.tegak) .blok .arah b { /* nama tautan di daftar tautan bergaris untuk laptop atau layar mendatar */
+    font-size: 14.5px; /* besar huruf */
+  } /* selesai */
+  html:not(.tegak) .blok .arah.arah span { /* keterangan tautan di daftar tautan bergaris untuk laptop atau layar mendatar */
+    font-size: 12.6px; /* besar huruf */
+  } /* selesai */
+  html:not(.tegak) .blok .riwayat { /* daftar riwayat bertahun untuk laptop atau layar mendatar */
+    margin-top: 6px; /* jarak ke atas */
+  } /* selesai */
+  html:not(.tegak) .blok .riwayat li { /* baris daftar di daftar riwayat bertahun untuk laptop atau layar mendatar */
+    padding: 4px 0;                  /* jarak dalam */
+    grid-template-columns: 44px 1fr; /* pembagian kolom */
+  } /* selesai */
+  html:not(.tegak) .blok .riwayat b { /* judul riwayat di daftar riwayat bertahun untuk laptop atau layar mendatar */
+    font-size: 13.5px; /* besar huruf */
+  } /* selesai */
+  /* ↓ baris daftar di daftar riwayat bertahun riwayat dengan bulan untuk laptop atau layar mendatar */
+  html:not(.tegak) .blok .riwayat.tanggal li {
+    grid-template-columns: 4.9em 1fr; /* pembagian kolom */
+  } /* selesai */
+  html:not(.tegak) .blok .jalur { /* daftar kontak untuk laptop atau layar mendatar */
+    margin-top: 6px; /* jarak ke atas */
+  } /* selesai */
+  html:not(.tegak) .blok .jalur a { /* tautan di daftar kontak untuk laptop atau layar mendatar */
+    padding: 5px 0; /* jarak dalam */
+    gap: 12px;      /* jarak antar isi */
+  } /* selesai */
+  html:not(.tegak) .blok .jalur svg { /* ikon di daftar kontak untuk laptop atau layar mendatar */
+    width: 22px;  /* lebar */
+    height: 22px; /* tinggi */
+  } /* selesai */
+  html:not(.tegak) .blok .jalur b { /* nama kontak di daftar kontak untuk laptop atau layar mendatar */
+    font-size: 14px; /* besar huruf */
+  } /* selesai */
+  html:not(.tegak) .blok .kecil { /* tulisan kecil untuk laptop atau layar mendatar */
+    font-size: 11.8px; /* besar huruf */
+  } /* selesai */
+  html:not(.tegak) .gulir { /* ajakan menggulir untuk laptop atau layar mendatar */
+    display: none; /* disembunyikan */
+  } /* selesai */
+  html:not(.tegak) .huruf-buka { /* tombol Coba font untuk laptop atau layar mendatar */
+    right: 10px;         /* jarak dari kanan */
+    bottom: 7px;         /* jarak dari bawah */
+    min-height: 42px;    /* tinggi paling kecil */
+    padding: 0 11px;     /* jarak dalam */
+    border-radius: 11px; /* bulat sudut */
+  } /* selesai */
+  html:not(.tegak) .huruf-buka span { /* tulisan pendamping di tombol Coba font untuk laptop atau layar mendatar */
+    display: none; /* disembunyikan */
+  } /* selesai */
+  html:not(.tegak) .huruf-pilih { /* jendela Coba font untuk laptop atau layar mendatar */
+    bottom: 6px; /* jarak dari bawah */
+    right: 10px; /* jarak dari kanan */
+  } /* selesai */
+  /* ↓ logo kecil di daftar di daftar proyek atau pengalaman untuk laptop atau layar mendatar */
+  html:not(.tegak) .blok .indeks .cap {
+    height: 21px;       /* tinggi */
+    padding: 3px 7px;   /* jarak dalam */
+    border-radius: 6px; /* bulat sudut */
+  } /* selesai */
+  html:not(.tegak) .blok .plakat img { /* gambar di papan logo untuk laptop atau layar mendatar */
+    height: calc(var(--t)*.62); /* tinggi */
+  } /* selesai */
+  html:not(.tegak) .blok .plakat { /* papan logo untuk laptop atau layar mendatar */
+    padding: 5px 15px; /* jarak dalam */
+  } /* selesai */
+  html:not(.tegak) .kepala { /* logo, tempat, dan peran untuk laptop atau layar mendatar */
+    margin-top: 4px; /* jarak ke atas */
+    gap: 4px 14px;   /* jarak antar isi */
+  } /* selesai */
+  html:not(.tegak) .penunjuk { /* tombol lift di pojok bawah untuk laptop atau layar mendatar */
+    left: auto;  /* jarak dari kiri tidak diatur */
+    right: 9vw;  /* jarak dari kanan */
+    bottom: 7px; /* jarak dari bawah */
+  } /* selesai */
+  html:not(.tegak) .tombol-lift { /* badan tombol lift untuk laptop atau layar mendatar */
+    padding: 2px;        /* jarak dalam */
+    border-radius: 11px; /* bulat sudut */
+  } /* selesai */
+  html:not(.tegak) .tombol-lift button { /* tombol di badan tombol lift untuk laptop atau layar mendatar */
+    min-height: 36px; /* tinggi paling kecil */
+  } /* selesai */
+  html:not(.tegak) .tombol-lift .tengah b { /* tulisan tebal di nama ruang di tombol lift untuk laptop atau layar mendatar */
+    font-size: 13.5px; /* besar huruf */
+  } /* selesai */
+  /* ↓ tulisan pendamping di nama ruang di tombol lift untuk laptop atau layar mendatar */
+  html:not(.tegak) .tombol-lift .tengah span {
+    font-size: 11.5px; /* besar huruf */
+  } /* selesai */
+  html:not(.tegak) .penunjuk ol { /* daftar ruang di tombol lift di pojok bawah untuk laptop atau layar mendatar */
+    left: auto; /* jarak dari kiri tidak diatur */
+    right: 0;   /* menempel di kanan */
+  } /* selesai */
+} /* akhir dari: aturan khusus untuk layar mendatar, tinggi layar paling besar 520 piksel */
+
+.tegak .blok.padat2.rincian dd { /* isi fakta di cerita proyek atau pengalaman untuk HP atau layar tegak kalau isinya penuh */
+  padding-right: 22px; /* jarak dalam kanan */
+} /* selesai */
+
+.tegak .blok.padat2.rincian .angka dd { /* keterangan angkanya di angka hasil untuk HP atau layar tegak kalau isinya penuh */
+  padding-right: 0; /* tanpa jarak dalam kanan */
+} /* selesai */
+
+/* ↓ aturan khusus untuk layar mendatar, tinggi layar paling besar 380 piksel */
+@media (orientation:landscape) and (max-height:380px) {
+  html:not(.tegak) .blok .tempat+.peran { /* peran saya di nama tempat untuk laptop atau layar mendatar */
+    display: none; /* disembunyikan */
+  } /* selesai */
+} /* akhir dari: aturan khusus untuk layar mendatar, tinggi layar paling besar 380 piksel */
+
+/* ↓ aturan khusus untuk layar mendatar, tinggi layar paling besar 520 piksel */
+@media (orientation:landscape) and (max-height:520px) {
+  html:not(.tegak) .blok.padat2.padat2 { /* panel teks untuk laptop atau layar mendatar kalau isinya penuh */
+    align-self: flex-start; /* letak atas bawah: atas */
+  } /* selesai */
+} /* akhir dari: aturan khusus untuk layar mendatar, tinggi layar paling besar 520 piksel */
+
+/* ↓ aturan khusus untuk layar mendatar, tinggi layar paling besar 380 piksel */
+@media (orientation:landscape) and (max-height:380px) {
+  html:not(.tegak) .blok.padat2.padat2 { /* panel teks untuk laptop atau layar mendatar kalau isinya penuh */
+    font-size: 11.6px; /* besar huruf */
+    line-height: 1.27; /* jarak antar baris */
+  } /* selesai */
+  html:not(.tegak) .blok.padat2 .tab button { /* tombol di deretan tab untuk laptop atau layar mendatar kalau isinya penuh */
+    min-height: 28px; /* tinggi paling kecil */
+  } /* selesai */
+  html:not(.tegak) .blok.padat2 .tombol.tombol { /* deretan tombol untuk laptop atau layar mendatar kalau isinya penuh */
+    gap: 7px; /* jarak antar isi */
+  } /* selesai */
+  /* ↓ semua benda di deretan tombol untuk laptop atau layar mendatar kalau isinya penuh */
+  html:not(.tegak) .blok.padat2 .tombol>* {
+    min-height: 30px; /* tinggi paling kecil */
+    padding: 0 10px;  /* jarak dalam */
+    font-size: 12px;  /* besar huruf */
+  } /* selesai */
+} /* akhir dari: aturan khusus untuk layar mendatar, tinggi layar paling besar 380 piksel */
+
+.tegak .blok.padat2 p { /* paragraf untuk HP atau layar tegak kalau isinya penuh */
+  margin-top: 5px; /* jarak ke atas */
+} /* selesai */
+
+.tegak .blok.padat2 dl { /* daftar fakta untuk HP atau layar tegak kalau isinya penuh */
+  margin-top: 6px; /* jarak ke atas */
+} /* selesai */
+
+.indeks i { /* nomor atau tahunnya di daftar proyek atau pengalaman */
+  flex: none; /* ukurannya tetap */
+} /* selesai */
+
+/* jendela laptop yang sangat pendek */
+
+/* ↓ aturan khusus untuk layar mendatar, tinggi layar mulai 521 piksel, tinggi layar paling besar 620 piksel */
+@media (orientation:landscape) and (min-height:521px) and (max-height:620px) {
+  html:not(.tegak) .layar.layar { /* layar satu ruang untuk laptop atau layar mendatar */
+    padding-top: 84px; /* jarak dalam atas */
+  } /* selesai */
+  /* ↓ layar satu ruang untuk laptop atau layar mendatar */
+  html:not(.tegak)[data-hal=proyek] .layar.layar,html:not(.tegak)[data-hal=pengalaman] .layar.layar {
+    padding-bottom: 86px; /* jarak dalam bawah */
+  } /* selesai */
+  html:not(.tegak) .blok.padat2 { /* panel teks untuk laptop atau layar mendatar kalau isinya penuh */
+    font-size: 13.4px; /* besar huruf */
+    line-height: 1.36; /* jarak antar baris */
+  } /* selesai */
+  html:not(.tegak) .blok.padat2 h1 { /* judul besar untuk laptop atau layar mendatar kalau isinya penuh */
+    font-size: 40px; /* besar huruf */
+  } /* selesai */
+  html:not(.tegak) .blok.padat2 h2 { /* judul ruang untuk laptop atau layar mendatar kalau isinya penuh */
+    font-size: 27px; /* besar huruf */
+  } /* selesai */
+  html:not(.tegak) .blok.padat2 p { /* paragraf untuk laptop atau layar mendatar kalau isinya penuh */
+    margin-top: 7px; /* jarak ke atas */
+  } /* selesai */
+  html:not(.tegak) .blok.padat2 .peran { /* peran saya untuk laptop atau layar mendatar kalau isinya penuh */
+    margin-top: 3px; /* jarak ke atas */
+  } /* selesai */
+  /* ↓ tulisan "Peran" di peran saya untuk laptop atau layar mendatar kalau isinya penuh */
+  html:not(.tegak) .blok.padat2 .peran span {
+    display: none; /* disembunyikan */
+  } /* selesai */
+  html:not(.tegak) .blok.padat2 .tab { /* deretan tab untuk laptop atau layar mendatar kalau isinya penuh */
+    margin-top: 6px; /* jarak ke atas */
+  } /* selesai */
+  html:not(.tegak) .blok.padat2 .tab button { /* tombol di deretan tab untuk laptop atau layar mendatar kalau isinya penuh */
+    min-height: 36px; /* tinggi paling kecil */
+  } /* selesai */
+  html:not(.tegak) .blok.padat2 .tugas { /* daftar tugas untuk laptop atau layar mendatar kalau isinya penuh */
+    margin-top: 8px; /* jarak ke atas */
+  } /* selesai */
+  /* ↓ baris daftar di daftar tugas untuk laptop atau layar mendatar kalau isinya penuh */
+  html:not(.tegak) .blok.padat2 .tugas li {
+    margin-top: 4px; /* jarak ke atas */
+  } /* selesai */
+  html:not(.tegak) .blok.padat2 dl { /* daftar fakta untuk laptop atau layar mendatar kalau isinya penuh */
+    margin-top: 8px; /* jarak ke atas */
+  } /* selesai */
+  html:not(.tegak) .blok.padat2 dl>div { /* kotak di daftar fakta untuk laptop atau layar mendatar kalau isinya penuh */
+    padding: 4px 0; /* jarak dalam */
+  } /* selesai */
+  html:not(.tegak) .blok.padat2 .angka dt { /* angkanya di angka hasil untuk laptop atau layar mendatar kalau isinya penuh */
+    font-size: 25px; /* besar huruf */
+  } /* selesai */
+  html:not(.tegak) .blok.padat2 .alat { /* daftar alat untuk laptop atau layar mendatar kalau isinya penuh */
+    margin-top: 8px; /* jarak ke atas */
+    gap: 4px 13px;   /* jarak antar isi */
+  } /* selesai */
+  /* ↓ baris daftar di daftar alat untuk laptop atau layar mendatar kalau isinya penuh */
+  html:not(.tegak) .blok.padat2 .alat li {
+    font-size: 13px; /* besar huruf */
+  } /* selesai */
+  html:not(.tegak) .blok.padat2 .tombol { /* deretan tombol untuk laptop atau layar mendatar kalau isinya penuh */
+    margin-top: 9px; /* jarak ke atas */
+  } /* selesai */
+  /* ↓ semua benda di deretan tombol untuk laptop atau layar mendatar kalau isinya penuh */
+  html:not(.tegak) .blok.padat2 .tombol>* {
+    min-height: 37px;  /* tinggi paling kecil */
+    font-size: 13.6px; /* besar huruf */
+    padding: 0 14px;   /* jarak dalam */
+  } /* selesai */
+  /* ↓ daftar proyek atau pengalaman untuk laptop atau layar mendatar kalau isinya penuh */
+  html:not(.tegak) .blok.padat2 .indeks {
+    margin-top: 9px; /* jarak ke atas */
+  } /* selesai */
+  /* ↓ tautan di daftar proyek atau pengalaman untuk laptop atau layar mendatar kalau isinya penuh */
+  html:not(.tegak) .blok.padat2 .indeks a {
+    min-height: 33px;  /* tinggi paling kecil */
+    padding: 4px 0;    /* jarak dalam */
+    font-size: 14px;   /* besar huruf */
+    line-height: 1.25; /* jarak antar baris */
+  } /* selesai */
+  /* ↓ keterangan kecil di daftar proyek atau pengalaman untuk laptop atau layar mendatar kalau isinya penuh */
+  html:not(.tegak) .blok.padat2 .indeks small {
+    font-size: 12.6px; /* besar huruf */
+  } /* selesai */
+  /* ↓ tautan di daftar tautan bergaris untuk laptop atau layar mendatar kalau isinya penuh */
+  html:not(.tegak) .blok.padat2 .arah a {
+    padding: 6px 36px 7px 0; /* jarak dalam */
+  } /* selesai */
+  /* ↓ nama tautan di daftar tautan bergaris untuk laptop atau layar mendatar kalau isinya penuh */
+  html:not(.tegak) .blok.padat2 .arah b {
+    font-size: 16px; /* besar huruf */
+  } /* selesai */
+  /* ↓ keterangan tautan di daftar tautan bergaris untuk laptop atau layar mendatar kalau isinya penuh */
+  html:not(.tegak) .blok.padat2 .arah.arah span {
+    font-size: 13.4px; /* besar huruf */
+  } /* selesai */
+  html:not(.tegak) .blok.padat2 .riwayat { /* daftar riwayat bertahun untuk laptop atau layar mendatar kalau isinya penuh */
+    margin-top: 9px; /* jarak ke atas */
+  } /* selesai */
+  /* ↓ baris daftar di daftar riwayat bertahun untuk laptop atau layar mendatar kalau isinya penuh */
+  html:not(.tegak) .blok.padat2 .riwayat li {
+    padding: 5px 0; /* jarak dalam */
+  } /* selesai */
+  /* ↓ judul riwayat di daftar riwayat bertahun untuk laptop atau layar mendatar kalau isinya penuh */
+  html:not(.tegak) .blok.padat2 .riwayat b {
+    font-size: 15px; /* besar huruf */
+  } /* selesai */
+  html:not(.tegak) .blok.padat2 .kelompok { /* kelompok alat untuk laptop atau layar mendatar kalau isinya penuh */
+    margin-top: 9px; /* jarak ke atas */
+  } /* selesai */
+  /* ↓ kotak di kelompok alat untuk laptop atau layar mendatar kalau isinya penuh */
+  html:not(.tegak) .blok.padat2 .kelompok>div {
+    padding: 6px 0; /* jarak dalam */
+  } /* selesai */
+  html:not(.tegak) .blok.padat2 .jalur { /* daftar kontak untuk laptop atau layar mendatar kalau isinya penuh */
+    margin-top: 9px; /* jarak ke atas */
+  } /* selesai */
+  html:not(.tegak) .blok.padat2 .jalur a { /* tautan di daftar kontak untuk laptop atau layar mendatar kalau isinya penuh */
+    padding: 6px 0; /* jarak dalam */
+  } /* selesai */
+} /* akhir dari: aturan khusus untuk layar mendatar, tinggi layar mulai 521 piksel, tinggi layar paling besar 620 piksel */
+
+/* tablet tegak */
+
+@media (min-width:700px) { /* aturan khusus untuk lebar layar mulai 700 piksel */
+  .tegak .blok.blok { /* panel teks untuk HP atau layar tegak */
+    max-width: 680px; /* lebar paling besar */
+    font-size: 19px;  /* besar huruf */
+  } /* selesai */
+  .tegak .blok.blok h1 { /* judul besar untuk HP atau layar tegak */
+    font-size: 68px; /* besar huruf */
+  } /* selesai */
+  .tegak .blok.blok h2 { /* judul ruang untuk HP atau layar tegak */
+    font-size: 54px; /* besar huruf */
+  } /* selesai */
+  .tegak .blok.blok p { /* paragraf untuk HP atau layar tegak */
+    margin-top: 14px; /* jarak ke atas */
+  } /* selesai */
+  .tegak .blok.pembuka h1 { /* judul besar di landing page untuk HP atau layar tegak */
+    font-size: clamp(44px,13.6svh - 68px,90px); /* besar huruf: paling kecil 44px, paling besar 90px */
+  } /* selesai */
+  .tegak .blok .jabatan { /* jabatan untuk HP atau layar tegak */
+    font-size: clamp(30px,9.2svh - 46px,61px); /* besar huruf: paling kecil 30px, paling besar 61px */
+  } /* selesai */
+  .tegak .blok .ringkas { /* kalimat perkenalan untuk HP atau layar tegak */
+    font-size: 20px; /* besar huruf */
+  } /* selesai */
+  .tegak .blok .tempat { /* nama tempat untuk HP atau layar tegak */
+    font-size: 20px; /* besar huruf */
+  } /* selesai */
+  .tegak .blok .peran { /* peran saya untuk HP atau layar tegak */
+    font-size: 19px; /* besar huruf */
+    margin-top: 8px; /* jarak ke atas */
+  } /* selesai */
+  .tegak .blok .tab { /* deretan tab untuk HP atau layar tegak */
+    margin-top: 16px; /* jarak ke atas */
+  } /* selesai */
+  .tegak .blok .tab button { /* tombol di deretan tab untuk HP atau layar tegak */
+    font-size: 18px;    /* besar huruf */
+    min-height: 48px;   /* tinggi paling kecil */
+    margin-right: 14px; /* jarak ke kanan */
+  } /* selesai */
+  .tegak .blok .tugas { /* daftar tugas untuk HP atau layar tegak */
+    margin-top: 14px; /* jarak ke atas */
+  } /* selesai */
+  .tegak .blok .tugas li { /* baris daftar di daftar tugas untuk HP atau layar tegak */
+    font-size: 18px;    /* besar huruf */
+    margin-top: 9px;    /* jarak ke atas */
+    padding-left: 28px; /* jarak dalam kiri */
+  } /* selesai */
+  .tegak .blok .tugas li::before { /* hiasan depan baris daftar untuk HP atau layar tegak */
+    width: 11px;  /* lebar */
+    height: 11px; /* tinggi */
+  } /* selesai */
+  .tegak .blok dl { /* daftar fakta untuk HP atau layar tegak */
+    margin-top: 20px; /* jarak ke atas */
+  } /* selesai */
+  .tegak .blok dl>div { /* kotak di daftar fakta untuk HP atau layar tegak */
+    font-size: 18px;                  /* besar huruf */
+    padding: 10px 0;                  /* jarak dalam */
+    grid-template-columns: 110px 1fr; /* pembagian kolom */
+  } /* selesai */
+  .tegak .blok dl.angka { /* daftar fakta angka hasil untuk HP atau layar tegak */
+    margin-top: 18px;                                      /* jarak ke atas */
+    grid-template-columns: repeat(auto-fit,minmax(160px,1fr)); /* pembagian kolom */
+  } /* selesai */
+  .tegak .blok .angka dt { /* angkanya di angka hasil untuk HP atau layar tegak */
+    font-size: 42px; /* besar huruf */
+  } /* selesai */
+  .tegak .blok .angka dd { /* keterangan angkanya di angka hasil untuk HP atau layar tegak */
+    font-size: 16px; /* besar huruf */
+  } /* selesai */
+  .tegak .blok .alat { /* daftar alat untuk HP atau layar tegak */
+    margin-top: 18px; /* jarak ke atas */
+    gap: 9px 20px;    /* jarak antar isi */
+  } /* selesai */
+  .tegak .blok .alat li { /* baris daftar di daftar alat untuk HP atau layar tegak */
+    font-size: 17px; /* besar huruf */
+  } /* selesai */
+  .tegak .blok .alat svg { /* ikon di daftar alat untuk HP atau layar tegak */
+    width: 21px;  /* lebar */
+    height: 21px; /* tinggi */
+  } /* selesai */
+  .tegak .blok .tombol.tombol { /* deretan tombol untuk HP atau layar tegak */
+    margin-top: 20px; /* jarak ke atas */
+  } /* selesai */
+  .tegak .blok .tombol>* { /* semua benda di deretan tombol untuk HP atau layar tegak */
+    min-height: 50px; /* tinggi paling kecil */
+    font-size: 17px;  /* besar huruf */
+    padding: 0 21px;  /* jarak dalam */
+  } /* selesai */
+  .tegak .blok .indeks { /* daftar proyek atau pengalaman untuk HP atau layar tegak */
+    margin-top: 20px; /* jarak ke atas */
+    gap: 0 28px;      /* jarak antar isi */
+  } /* selesai */
+  .tegak .blok .indeks a { /* tautan di daftar proyek atau pengalaman untuk HP atau layar tegak */
+    font-size: 18.5px; /* besar huruf */
+    min-height: 52px;  /* tinggi paling kecil */
+    gap: 14px;         /* jarak antar isi */
+  } /* selesai */
+  .tegak .blok .indeks i { /* nomor atau tahunnya di daftar proyek atau pengalaman untuk HP atau layar tegak */
+    font-size: 16px; /* besar huruf */
+  } /* selesai */
+  .tegak .blok .indeks small { /* keterangan kecil di daftar proyek atau pengalaman untuk HP atau layar tegak */
+    font-size: 15.5px; /* besar huruf */
+  } /* selesai */
+  .tegak .blok .arah b { /* nama tautan di daftar tautan bergaris untuk HP atau layar tegak */
+    font-size: 23px; /* besar huruf */
+  } /* selesai */
+  .tegak .blok .arah.arah a { /* tautan di daftar tautan bergaris untuk HP atau layar tegak */
+    font-size: 17.5px;         /* besar huruf */
+    padding: 13px 44px 14px 0; /* jarak dalam */
+  } /* selesai */
+  .tegak .blok .riwayat li { /* baris daftar di daftar riwayat bertahun untuk HP atau layar tegak */
+    font-size: 17px;                 /* besar huruf */
+    grid-template-columns: 70px 1fr; /* pembagian kolom */
+    padding: 12px 0;                 /* jarak dalam */
+  } /* selesai */
+  .tegak .blok .riwayat.tanggal li { /* baris riwayat yang pakai bulan, misalnya Okt 2025, untuk tablet tegak */
+    grid-template-columns: 5.2em 1fr; /* kolom tanggal dibuat lebih lebar supaya tidak pindah baris */
+  } /* selesai */
+  .tegak .blok .riwayat b { /* judul riwayat di daftar riwayat bertahun untuk HP atau layar tegak */
+    font-size: 20px; /* besar huruf */
+  } /* selesai */
+  .tegak .blok .kelompok h3 { /* judul kecil di kelompok alat untuk HP atau layar tegak */
+    font-size: 16px; /* besar huruf */
+  } /* selesai */
+  .tegak .blok .kelompok .alat li { /* baris daftar di daftar alat untuk HP atau layar tegak */
+    font-size: 18px; /* besar huruf */
+  } /* selesai */
+  .tegak .blok .jalur a { /* tautan di daftar kontak untuk HP atau layar tegak */
+    padding: 14px 0; /* jarak dalam */
+    gap: 20px;       /* jarak antar isi */
+  } /* selesai */
+  .tegak .blok .jalur svg { /* ikon di daftar kontak untuk HP atau layar tegak */
+    width: 38px;  /* lebar */
+    height: 38px; /* tinggi */
+  } /* selesai */
+  .tegak .blok .jalur b { /* nama kontak di daftar kontak untuk HP atau layar tegak */
+    font-size: 21px; /* besar huruf */
+  } /* selesai */
+  .tegak .papan a { /* tautan di menu atas untuk HP atau layar tegak */
+    font-size: 16px;  /* besar huruf */
+    min-height: 44px; /* tinggi paling kecil */
+  } /* selesai */
+  .tegak .papan .merek { /* nama di menu di menu atas untuk HP atau layar tegak */
+    font-size: 19px; /* besar huruf */
+  } /* selesai */
+  .tegak .papan li a { /* tautan di baris daftar untuk HP atau layar tegak */
+    padding: 0 14px; /* jarak dalam */
+  } /* selesai */
+  .tegak .papan li.beranda { /* baris daftar menu Beranda di menu atas untuk HP atau layar tegak */
+    display: block; /* satu baris penuh */
+  } /* selesai */
+  .tegak .bahasa button { /* tombol di tombol ganti bahasa untuk HP atau layar tegak */
+    min-width: 42px; /* lebar paling kecil */
+    font-size: 14px; /* besar huruf */
+  } /* selesai */
+  .tegak .layar.layar { /* layar satu ruang untuk HP atau layar tegak */
+    padding-top: 100px; /* jarak dalam atas */
+  } /* selesai */
+} /* akhir dari: aturan khusus untuk lebar layar mulai 700 piksel */
+
+/* ↓ aturan khusus untuk layar mendatar, tinggi layar mulai 521 piksel, tinggi layar paling besar 590 piksel */
+@media (orientation:landscape) and (min-height:521px) and (max-height:590px) {
+  html:not(.tegak) .blok .ringkas { /* kalimat perkenalan untuk laptop atau layar mendatar */
+    display: none; /* disembunyikan */
+  } /* selesai */
+} /* akhir dari: aturan khusus untuk layar mendatar, tinggi layar mulai 521 piksel, tinggi layar paling besar 590 piksel */
+
+/* tingkat paling rapat, hanya dipakai kalau layarnya benar benar sempit */
+
+.blok.padat3.padat3 .baris { /* satu baris judul kalau isinya sangat penuh */
+  display: inline; /* menyatu dengan tulisan */
+} /* selesai */
+
+.blok.padat3.padat3.pembuka .baris { /* baris judul di landing page untuk HP kecil */
+  display: block; /* nama dan jabatan tetap satu baris masing masing */
+} /* selesai */
+
+.blok.padat3.padat3 .campur { /* judul campuran kalau isinya sangat penuh */
+  padding-bottom: .06em; /* jarak dalam bawah */
+} /* selesai */
+
+.blok.padat3.padat3.intro .campur { /* judul campuran di ruang pembuka halaman kalau isinya sangat penuh */
+  padding-bottom: .2em; /* jarak dalam bawah */
+} /* selesai */
+
+.blok.padat3.padat3 .kepala { /* logo, tempat, dan peran kalau isinya sangat penuh */
+  margin-top: 3px; /* jarak ke atas */
+  gap: 4px 12px;   /* jarak antar isi */
+} /* selesai */
+
+.blok.padat3.padat3 .plakat { /* papan logo kalau isinya sangat penuh */
+  padding: 4px 12px;  /* jarak dalam */
+  border-radius: 8px; /* bulat sudut */
+} /* selesai */
+
+.blok.padat3.padat3 .plakat img { /* gambar di papan logo kalau isinya sangat penuh */
+  height: calc(var(--t)*.46); /* tinggi */
+} /* selesai */
+
+/* ↓ hiasan depan papan logo, hiasan belakang papan logo kalau isinya sangat penuh */
+.blok.padat3.padat3 .plakat::before,.blok.padat3.padat3 .plakat::after {
+  display: none; /* disembunyikan */
+} /* selesai */
+
+.blok.padat3.padat3 .plakat+div .tempat { /* nama tempat di kotak kalau isinya sangat penuh */
+  display: none; /* disembunyikan */
+} /* selesai */
+
+.blok.padat3.padat3 .peran { /* peran saya kalau isinya sangat penuh */
+  margin-top: 0; /* tanpa jarak ke atas */
+} /* selesai */
+
+.blok.padat3.padat3 .tab { /* deretan tab kalau isinya sangat penuh */
+  margin-top: 2px; /* jarak ke atas */
+} /* selesai */
+
+.tegak .blok.padat3.padat3 h1 { /* judul besar untuk HP atau layar tegak kalau isinya sangat penuh */
+  font-size: 32px; /* besar huruf */
+} /* selesai */
+
+/* ↓ paragraf di ruang pembuka halaman untuk HP atau layar tegak kalau isinya sangat penuh */
+.tegak .blok.padat3.padat3.intro p {
+  margin-top: 4px; /* jarak ke atas */
+} /* selesai */
+
+/* ↓ tombol di deretan tab untuk laptop atau layar mendatar kalau isinya sangat penuh */
+html:not(.tegak) .blok.padat3.padat3 .tab button {
+  min-height: 32px; /* tinggi paling kecil */
+} /* selesai */
+
+/* ↓ paragraf di isi satu tab untuk laptop atau layar mendatar kalau isinya sangat penuh */
+html:not(.tegak) .blok.padat3.padat3 .panel p {
+  margin-top: 3px; /* jarak ke atas */
+} /* selesai */
+
+/* ↓ baris daftar di daftar tugas untuk laptop atau layar mendatar kalau isinya sangat penuh */
+html:not(.tegak) .blok.padat3.padat3 .tugas li {
+  margin-top: 2px; /* jarak ke atas */
+} /* selesai */
+
+/* ↓ keterangan kecil di ruang pembuka halaman untuk laptop atau layar mendatar kalau isinya sangat penuh */
+html:not(.tegak) .blok.padat3.padat3.intro small {
+  display: inline;  /* menyatu dengan tulisan */
+  margin-left: 9px; /* jarak ke kiri */
+} /* selesai */
+
+.tegak .blok.padat3.padat3 { /* panel teks untuk HP atau layar tegak kalau isinya sangat penuh */
+  font-size: 12.8px; /* besar huruf */
+  line-height: 1.33; /* jarak antar baris */
+} /* selesai */
+
+.tegak .blok.padat3.padat3 .alat { /* daftar alat untuk HP atau layar tegak kalau isinya sangat penuh */
+  gap: 2px 10px;   /* jarak antar isi */
+  margin-top: 5px; /* jarak ke atas */
+} /* selesai */
+
+.tegak .blok.padat3.padat3 .tombol { /* deretan tombol untuk HP atau layar tegak kalau isinya sangat penuh */
+  margin-top: 6px; /* jarak ke atas */
+} /* selesai */
+
+.tegak .blok.padat3.padat3 .tombol>* { /* semua benda di deretan tombol untuk HP atau layar tegak kalau isinya sangat penuh */
+  min-height: 36px; /* tinggi paling kecil */
+} /* selesai */
+
+.tegak .blok.padat3.padat3 .tab button { /* tombol di deretan tab untuk HP atau layar tegak kalau isinya sangat penuh */
+  min-height: 34px; /* tinggi paling kecil */
+} /* selesai */
+
+.blok.padat3.padat3 .riwayat li { /* baris daftar di daftar riwayat bertahun kalau isinya sangat penuh */
+  padding: .26em 0 .3em; /* jarak dalam */
+  line-height: 1.28;     /* jarak antar baris */
+} /* selesai */
+
+.blok.padat3.padat3 .riwayat { /* daftar riwayat bertahun kalau isinya sangat penuh */
+  margin-top: 6px; /* jarak ke atas */
+} /* selesai */
+
+.blok.padat3.padat3 .tombol { /* deretan tombol kalau isinya sangat penuh */
+  gap: 6px;         /* jarak antar isi */
+  margin-top: .5em; /* jarak ke atas */
+} /* selesai */
+
+.blok.padat3.padat3 .tombol>* { /* semua benda di deretan tombol kalau isinya sangat penuh */
+  padding: 0 .8em;   /* jarak dalam */
+  font-size: .86em;  /* besar huruf */
+  min-height: 2.6em; /* tinggi paling kecil */
+} /* selesai */

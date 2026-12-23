@@ -1,0 +1,3 @@
+{
+  "rewrites": [{ "source": "/(proyek|pengalaman|kontak)", "destination": "/index.html" }]
+}

@@ -1,0 +1,8 @@
+# BERKAS INI: pengaturan alamat untuk Netlify. Kalau memakai Vercel, pengaturannya ada di vercel.json
+# Artinya: alamat yang dibuka, lalu berkas yang dikirim, lalu kode 200 = berhasil
+# Halaman Proyek
+/proyek /index.html 200
+# Halaman Pengalaman
+/pengalaman /index.html 200
+# Halaman Kontak
+/kontak /index.html 200

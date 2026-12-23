@@ -1,0 +1,53 @@
+<!DOCTYPE html> <!-- memberi tahu browser bahwa ini halaman HTML modern. Harus tetap di baris pertama -->
+<!-- BERKAS INI: halaman HTML satu satunya. Isi webnya dipasang oleh React lewat src/main.jsx -->
+<!-- ↓ bahasa awal web: id = Indonesia -->
+<html lang="id">
+<!-- ↓ bagian kepala: keterangan web, tidak tampil di halaman -->
+<head>
+<!-- ↓ supaya semua huruf dan tanda baca terbaca benar -->
+<meta charset="utf-8">
+<!-- ↓ judul di tab browser. Judul tiap halaman ada di src/isi/umum.js bagian HALAMAN -->
+<title>Muhamad Chandra, Data Scientist & AI Engineer</title>
+<!-- ↓ keterangan yang tampil di hasil pencarian Google. Ganti kalau jumlah proyeknya berubah -->
+<meta name="description" content="Portofolio Muhamad Chandra, Data Scientist & AI Engineer. Delapan proyek dan lima pengalaman, diceritakan lengkap dalam tambang data 3D.">
+<!-- PRATINJAU LINK: yang muncul saat link web ini dikirim di WhatsApp, LinkedIn, dan sejenisnya -->
+<!-- ↓ jenis halamannya: website biasa -->
+<meta property="og:type" content="website">
+<!-- ↓ bahasa keterangannya: Indonesia -->
+<meta property="og:locale" content="id_ID">
+<!-- ↓ judul di bawah gambar pratinjau -->
+<meta property="og:title" content="Muhamad Chandra, Data Scientist &amp; AI Engineer">
+<!-- ↓ kalimat kecil di bawah judul pratinjau -->
+<meta property="og:description" content="Saya gali data mentah sampai ketemu isinya, lalu saya jadikan dashboard, chatbot, atau aplikasi yang bisa dipakai orang.">
+<!-- ↓ gambar pratinjaunya, berkasnya public/gambar/pratinjau.jpg. %ALAMAT_WEB% diisi otomatis oleh vite.config.js, jangan diubah -->
+<meta property="og:image" content="%ALAMAT_WEB%/gambar/pratinjau.jpg">
+<!-- ↓ jenis berkas gambarnya -->
+<meta property="og:image:type" content="image/jpeg">
+<!-- ↓ lebar gambarnya dalam piksel -->
+<meta property="og:image:width" content="1200">
+<!-- ↓ tinggi gambarnya dalam piksel -->
+<meta property="og:image:height" content="630">
+<!-- ↓ penjelasan gambar untuk pembaca layar -->
+<meta property="og:image:alt" content="Foto Muhamad Chandra di depan kota 3D, dengan tulisan Data Scientist dan AI Engineer">
+<!-- ↓ di X (Twitter), gambarnya tampil besar -->
+<meta name="twitter:card" content="summary_large_image">
+<!-- ↓ supaya lebarnya pas di HP -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- ↓ warna bagian atas browser di HP -->
+<meta name="theme-color" content="#4f7678">
+<!-- ↓ ikon kecil di tab browser, bergambar beliung. 365a62 = warna latar, d9b87c = warna beliung -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23365a62'/%3E%3Cpath d='M6 13c6-7 14-7 20 0M16 9v17' stroke='%23d9b87c' stroke-width='3.4' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+<!-- ↓ warna latar sebelum web selesai dimuat, supaya tidak berkedip putih -->
+<style>html{background:#365a62}</style>
+<!-- ↓ akhir bagian kepala -->
+</head>
+<!-- ↓ bagian yang tampil di layar -->
+<body>
+<!-- ↓ tempat React memasang seluruh isi web. Nama akar dipakai di src/main.jsx, jangan diubah -->
+<div id="akar"></div>
+<!-- ↓ menjalankan kode utama web -->
+<script type="module" src="/src/main.jsx"></script>
+<!-- ↓ akhir bagian yang tampil -->
+</body>
+<!-- ↓ akhir halaman -->
+</html>
