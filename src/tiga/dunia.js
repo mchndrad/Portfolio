@@ -284,7 +284,7 @@ export function buatDunia(S,A,{ruang,tanah,permukaan,bahasa,dasarM=0}){
   const fokus=P=>{                                      // tinggi yang harus dilihat kamera di ruang nomor P
     const a=clamp(P,0,N-1),i=Math.floor(a),f=a-i;       // ruang sekarang dan seberapa jauh menuju berikutnya
     const L0=j=>-j*G*sk-(permukaan&&j===0?fl0:fl);      // tinggi pandang satu ruang
-    return i>=N-1?L0(N-1):lerp(L0(i),L0(i+1),lerp(f,ss(0,1,f),.4)) // bergerak halus dari ruang ini ke berikutnya
+    return i>=N-1?L0(N-1):lerp(L0(i),L0(i+1),lerp(f,ss(0,1,f),S.hp?0:.4)) // bergerak halus dari ruang ini ke berikutnya. Di HP rata supaya pas dengan jari
   }                                                     // akhir dari: tinggi yang harus dilihat kamera di ruang nomor P
   // tinggi kamera sekarang, termasuk gerakan waktu datang dan pergi
   const mata=()=>{                     // tinggi kamera saat ini

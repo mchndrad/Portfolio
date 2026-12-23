@@ -495,7 +495,31 @@ html.ringan.langit .kaca.kaca { /* kaca menu di perangkat yang kewalahan saat di
 } /* selesai */
 
 .tegak .ruang { /* satu ruang untuk HP atau layar tegak */
-  height: calc(100svh + (var(--b) - .65)*72svh); /* tinggi: jarak tiap tab lebih panjang, supaya usapan jari tidak melewati tab */
+  height: calc(100svh + (var(--b) - .65)*60svh); /* tinggi: jarak tiap tab sedikit lebih panjang dari laptop, supaya tab tidak gampang kelewat tapi usapan kencang tetap jauh */
+} /* selesai */
+
+/* Kunci posisi di HP: luncuran usapan langsung mendarat pas di sebuah ruang, diatur browser sendiri. Dinyalakan dari mesin.js */
+
+html.kait { /* seluruh web saat kunci posisi menyala */
+  scroll-snap-type: y mandatory; /* gulir selalu berhenti di titik yang ditandai */
+} /* selesai */
+
+.kait .ruang { /* satu ruang saat kunci posisi menyala */
+  position: relative;       /* jadi patokan letak penandanya */
+  scroll-snap-align: start; /* titik berhenti: awal ruang */
+} /* selesai */
+
+.kait .ruang::after { /* penanda di ujung ruang yang punya beberapa tab */
+  content: '';              /* hiasan tanpa tulisan */
+  position: absolute;       /* letaknya diatur bebas */
+  bottom: 0;                /* menempel di bawah */
+  width: 1px;               /* lebar, tidak kelihatan */
+  height: 100svh;           /* tinggi: satu layar */
+  scroll-snap-align: start; /* titik berhenti: tab terakhir */
+} /* selesai */
+
+.kait .kaki { /* bagian bawah halaman saat kunci posisi menyala */
+  scroll-snap-align: end; /* titik berhenti: paling bawah */
 } /* selesai */
 
 .ruang.ruang[data-babak-total="1"] { /* satu ruang yang isinya satu babak */

@@ -88,9 +88,20 @@ export default function App() {                    // bagian paling luar dari se
         a.rel = 'noopener';                                // supaya tab baru tidak bisa mengendalikan web ini
         a.click()                                          // klik link itu
       }                                                    // akhir dari: yang dilakukan saat benda 3D yang punya link diklik
-      Promise.resolve(hurufAwal.siap)                      // tunggu font selesai dimuat
+      const siap = Promise.resolve(hurufAwal.siap)         // tunggu font selesai dimuat
         .then(() => m.siap((v) => setPintu((p) => ({ ...p, muat: v })))) // siapkan 3D sambil mengisi garis kemajuan
+      // ↓ paling lama 25 detik, supaya pintunya tidak tertutup terus kalau internetnya macet
+      const batas = tunggu(25000).then(() => { throw new Error('Berkas 3D terlalu lama diunduh') })
+      Promise.race([siap, batas])                          // mana yang lebih dulu
         .then(() => { if (!batal) setPintu((p) => ({ ...p, siap: true, muat: 1 })) }) // tandai semuanya sudah siap
+        .catch((e) => {                                    // kalau tetap gagal diunduh
+          if (batal) return                                // web sudah ditutup, tidak perlu apa apa
+          console.error(e)                                 // catat kesalahannya di alat pengembang browser
+          m.gagal()                                        // tampilkan versi tanpa 3D
+          m.lepas()                                        // lepaskan mesin 3D dari memori
+          mesin.current = null                             // tandai tidak ada mesin 3D
+          setPintu((p) => ({ ...p, tutup: false }))        // buka pintunya supaya isi tetap bisa dibaca
+        })                                                 // akhir dari: kalau tetap gagal diunduh
     } catch (e) {                                          // kalau 3D gagal menyala
         console.error(e)                                   // catat kesalahannya di alat pengembang browser
         document.documentElement.classList.add('tanpa3d')  // tampilkan versi tanpa 3D

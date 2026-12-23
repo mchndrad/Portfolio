@@ -16,11 +16,25 @@ const isiAlamat = {                                                             
   transformIndexHtml: { order: 'pre', handler: (html) => html.replaceAll('%ALAMAT_WEB%/', `${ALAMAT_WEB}/`) },
 }                                                                                     // akhir dari: alat pengisi alamat web
 
+const gayaBelakangan = {                                                              // alat kecil supaya layar pembuka tidak menunggu berkas gaya
+  name: 'gaya-belakangan',                                                            // nama alatnya
+  transformIndexHtml: { order: 'post', handler: (html) => {                           // dijalankan paling akhir, setelah index.html jadi
+    const gaya = html.match(/[ \t]*<link rel="stylesheet"[^>]*>\n?/)                  // cari baris berkas gaya
+    if (!gaya) return html                                                            // waktu npm run dev tidak ada, biarkan saja
+    const alamat = gaya[0].match(/href="([^"]+)"/)[1]                                 // alamat berkas gayanya
+    // ↓ di atas: minta browser mengunduhnya dari awal, tanpa menahan layar pembuka
+    const awal = `  <link rel="preload" as="style" crossorigin href="${alamat}">\n`
+    // ↓ di bawah: media print membuat Safari tidak menunggu, lalu dipakai begitu selesai diunduh. main.jsx menunggu ini dulu
+    const pakai = `<link id="gaya" rel="stylesheet" crossorigin href="${alamat}" media="print" onload="this.media='all'">`
+    return html.replace(gaya[0], () => awal).replace(/<!-- tempat-gaya[^>]*-->/, () => pakai) // pasang keduanya
+  } },                                                                                // akhir dari: dijalankan paling akhir
+}                                                                                     // akhir dari: alat pemindah berkas gaya
+
 // npm run build           alamat biasa (/proyek), buat Vercel, Netlify, dan sejenisnya
 // npm run build:artefak   alamat pakai tanda pagar (#proyek), buat dibuka sebagai halaman tunggal
 export default defineConfig(({ mode }) => ({              // pengaturan utama, mode menentukan web dibuat untuk apa
   base: mode === 'artefak' ? './' : '/',                  // alamat dasar: './' untuk halaman tunggal, '/' untuk hosting sendiri
-  plugins: [react(), isiAlamat],                          // pasang dukungan React dan pengisi alamat web
+  plugins: [react(), isiAlamat, gayaBelakangan],          // pasang dukungan React, pengisi alamat web, dan pemindah berkas gaya
   build: {                                                // pengaturan saat web dijadikan
     outDir: mode === 'artefak' ? 'dist-artefak' : 'dist', // nama folder hasilnya
     chunkSizeWarningLimit: 1600,                          // batas ukuran berkas sebelum muncul peringatan (kilobyte)

@@ -5,7 +5,7 @@
 //   miring  serif miring, gayanya seperti tulisan di peta tambang lama
 //   teks    huruf untuk bacaan
 // Angka di belakang nama adalah ukuran dalam persen, supaya semua huruf kelihatan sama besar.
-import { aturHuruf } from './tiga/inti.js' // pemberi tahu mesin 3D font apa yang dipakai
+import { aturHuruf, cobaLagi, sabar } from './tiga/inti.js' // pemberi tahu mesin 3D font apa yang dipakai, dan pengaman unduhan
 
 export const PAKAI = 'gabarito' // font yang dipakai web. Ganti dengan nama pendek dari daftar di bawah, misalnya 'fredoka'
 
@@ -144,9 +144,9 @@ export async function pasangHuruf(id) {                      // memasang satu pa
   // waktu pertama buka langsung dipasang. Waktu ganti pilihan, tunggu semua berkasnya siap dulu
   if (!r.dataset.huruf) pakai() // saat web pertama dibuka langsung dipakai
   // ↓ unduh semua ketebalan yang dibutuhkan (400 biasa, 600 dan 800 tebal)
-  const muat = [[400, h.timbul], [400, h.miring], [400, h.teks], [600, h.teks], [800, h.teks]].map(([b, q]) => document.fonts.load(`${b} 40px '${q.nama}'`))
+  const muat = [[400, h.timbul], [400, h.miring], [400, h.teks], [600, h.teks], [800, h.teks]].map(([b, q]) => sabar(document.fonts.load(`${b} 40px '${q.nama}'`)))
   // ↓ tunggu semuanya selesai, termasuk bentuk huruf 3D
-  const [glif] = await Promise.all([GLIF[`./tiga/glif/${h.timbul.id}.json`](), ...muat])
+  const [glif] = await Promise.all([cobaLagi(GLIF[`./tiga/glif/${h.timbul.id}.json`]), ...muat])
   aturHuruf({                                // beri tahu mesin 3D
     timbul: `'${h.timbul.nama}',sans-serif`, // font besar
     miring: `'${h.miring.nama}',serif`,      // font miring

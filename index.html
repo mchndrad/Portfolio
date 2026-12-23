@@ -37,14 +37,150 @@
 <meta name="theme-color" content="#4f7678">
 <!-- ↓ ikon kecil di tab browser, bergambar beliung. 365a62 = warna latar, d9b87c = warna beliung -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23365a62'/%3E%3Cpath d='M6 13c6-7 14-7 20 0M16 9v17' stroke='%23d9b87c' stroke-width='3.4' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
-<!-- ↓ warna latar sebelum web selesai dimuat, supaya tidak berkedip putih -->
-<style>html{background:#365a62}</style>
+<!-- LAYAR PEMBUKA: tampil saat itu juga, selagi kode webnya masih diunduh. Gaya lengkapnya menyusul dari src/gaya.css -->
+<!-- ↓ gaya secukupnya untuk layar pembuka -->
+<style>
+html { /* seluruh web */
+  background: #365a62;                     /* warna latar, supaya tidak berkedip putih */
+  font: 16px/1.55 system-ui,sans-serif;    /* huruf bawaan perangkat, jadi tidak perlu diunduh */
+} /* selesai */
+#tunggu { /* pintu lift sementara */
+  position: fixed;                         /* menempel di layar */
+  inset: 0;                                /* memenuhi layar */
+  display: grid;                           /* susun dalam kotak */
+  place-items: center;                     /* taruh isinya di tengah */
+  background: repeating-linear-gradient(90deg,#3f666d 0 34px,#385d64 34px 40px); /* garis garis daun pintu */
+} /* selesai */
+#tunggu .daun { /* daun pintu, gambarnya menyusul dari src/gaya.css */
+  position: absolute;                      /* tidak ikut mendorong papan nama */
+} /* selesai */
+#tunggu .lampu { /* papan nama di tengah */
+  position: relative;                      /* jadi patokan letak garis kemajuan */
+  box-sizing: border-box;                  /* lebar sudah termasuk jarak dalam */
+  min-width: min(340px,82vw);              /* lebar paling kecil */
+  max-width: 94vw;                         /* lebar paling besar */
+  padding: 18px 26px 26px;                 /* jarak dalam */
+  border-radius: 16px;                     /* bulat sudut */
+  background: #f5efdf;                     /* warna latar: krem */
+  color: #23434b;                          /* warna tulisan: tinta */
+  text-align: center;                      /* rata tengah */
+} /* selesai */
+#tunggu span, #tunggu b { /* tulisan kecil dan nama */
+  display: block;                          /* satu baris penuh */
+} /* selesai */
+#tunggu b { /* nama */
+  font-size: min(34px,8.4vw);              /* besar huruf, mengecil di HP */
+  font-weight: 700;                        /* tebal */
+  white-space: nowrap;                     /* nama tetap satu baris */
+  line-height: 1.15;                       /* jarak antar baris */
+} /* selesai */
+#tunggu .muat { /* garis yang bergerak selama menunggu */
+  position: absolute;                      /* letaknya diatur bebas */
+  left: 26px;                              /* jarak dari kiri */
+  right: 26px;                             /* jarak dari kanan */
+  bottom: 12px;                            /* jarak dari bawah */
+  height: 4px;                             /* tinggi */
+  border-radius: 2px;                      /* bulat sudut */
+  background: #c0755f;                     /* warna: bata */
+  transform: scaleX(.2);                   /* panjangnya seperlima */
+  transform-origin: left;                  /* dihitung dari kiri */
+  animation: mondarMandir 1.1s ease-in-out infinite alternate; /* bergerak bolak balik */
+} /* selesai */
+#tunggu button { /* tombol coba lagi */
+  min-height: 44px;                        /* tinggi yang enak dipencet jari */
+  margin-top: 12px;                        /* jarak ke atas */
+  padding: 0 22px;                         /* jarak kiri kanan */
+  border: 0;                               /* tanpa garis tepi */
+  border-radius: 10px;                     /* bulat sudut */
+  background: #a85f4b;                     /* warna latar: bata gelap */
+  color: #fff;                             /* warna tulisan: putih */
+  font: 600 16px system-ui,sans-serif;     /* huruf */
+  cursor: pointer;                         /* kursor jadi tangan */
+} /* selesai */
+#tunggu [hidden] { /* yang belum waktunya tampil */
+  display: none;                           /* disembunyikan */
+} /* selesai */
+@keyframes mondarMandir { /* gerakan garis bolak balik */
+  to { /* akhir gerakan */
+    transform: translateX(80%) scaleX(.2); /* sampai ujung kanan */
+  } /* selesai */
+} /* akhir dari: gerakan garis bolak balik */
+@media (prefers-reduced-motion: reduce) { /* untuk yang meminta gerakan dikurangi */
+  #tunggu .muat { /* garis kemajuan */
+    animation: none;                       /* diam saja */
+  } /* selesai */
+} /* akhir dari: untuk yang meminta gerakan dikurangi */
+</style>
 <!-- ↓ akhir bagian kepala -->
 </head>
 <!-- ↓ bagian yang tampil di layar -->
 <body>
 <!-- ↓ tempat React memasang seluruh isi web. Nama akar dipakai di src/main.jsx, jangan diubah -->
-<div id="akar"></div>
+<div id="akar">
+<!-- ↓ pintu lift sementara. Begitu webnya siap, React menggantinya dengan pintu yang asli -->
+<div id="tunggu" class="pintu tutup">
+<!-- ↓ daun pintu kiri dan kanan -->
+<div class="daun kiri"><div class="jendela"><i></i></div></div><div class="daun kanan"><div class="jendela"><i></i></div></div>
+<!-- ↓ papan nama di tengah -->
+<div class="lampu" role="status">
+<!-- ↓ kabar pemuatan, diganti oleh kode di bawah kalau internetnya pelan atau gagal -->
+<span id="kabar">Lift sedang disiapkan</span>
+<!-- ↓ nama -->
+<b>Muhamad Chandra</b>
+<!-- ↓ garis yang bergerak selama menunggu -->
+<i class="muat"></i>
+<!-- ↓ tombol yang baru muncul kalau terlalu lama atau gagal -->
+<button id="ulangi" type="button" hidden>Coba lagi</button>
+<!-- ↓ akhir papan nama -->
+</div>
+<!-- ↓ akhir pintu lift sementara -->
+</div>
+<!-- ↓ akhir tempat React -->
+</div>
+<!-- ↓ kode kecil yang menjaga layar pembuka -->
+<script>
+(function () { // dibungkus supaya namanya tidak bentrok dengan kode lain
+  var ambil = function (id) { return document.getElementById(id) } // mengambil benda di halaman dari namanya
+  var inggris = false // bahasa bawaan: Indonesia
+  try { inggris = localStorage.getItem('bahasa') === 'en' } catch (e) { /* tidak ada penyimpanan, pakai bahasa Indonesia */ }
+  var kata = inggris // kalimat yang dipakai, sesuai bahasa terakhir
+    ? { muat: 'Getting the lift ready', pelan: 'Your connection is slow, one moment', gagal: 'The site did not load', tombol: 'Try again', lagi: 'Trying again' } // bahasa Inggris
+    : { muat: 'Lift sedang disiapkan', pelan: 'Internetnya sedang pelan, tunggu sebentar', gagal: 'Webnya belum berhasil dimuat', tombol: 'Coba lagi', lagi: 'Sedang mencoba lagi' } // bahasa Indonesia
+  var mencoba = false // jadi benar begitu ada yang gagal, supaya satu gangguan tidak dihitung dua kali
+  var putus = false // jadi benar kalau sudah pasti gagal, supaya kabarnya tidak tertimpa
+  function tulis(isi, tombol) { // mengganti kabar, dan memunculkan tombol kalau perlu
+    if (!ambil('tunggu')) return // webnya sudah terbuka, tidak perlu apa apa
+    ambil('kabar').textContent = isi // ganti kabarnya
+    ambil('ulangi').hidden = !tombol // tampilkan atau sembunyikan tombol
+  } // akhir dari: mengganti kabar
+  function ulangi() { // mengunduh lagi berkas utamanya, lalu membuka ulang halaman
+    tulis(kata.lagi, false) // beri tahu sedang mencoba lagi
+    var berkas = [].map.call(document.querySelectorAll('script[src],link[rel=modulepreload],link[rel=stylesheet]'), function (e) { return e.src || e.href }) // semua berkas utama
+    // ↓ ambil yang baru dari internet, jangan pakai simpanan browser yang mungkin rusak
+    var unduh = Promise.all(berkas.map(function (u) { return fetch(u, { cache: 'reload' }) })).catch(function () { /* tetap lanjut membuka ulang */ })
+    var batas = new Promise(function (r) { setTimeout(r, 6000) }) // paling lama menunggu 6 detik
+    Promise.race([unduh, batas]).then(function () { location.reload() }) // buka ulang halamannya
+  } // akhir dari: mengunduh lagi berkas utamanya
+  function gagal() { // yang dilakukan kalau berkas utama gagal diunduh
+    if (!ambil('tunggu') || mencoba) return // webnya sudah terbuka, atau sudah diurus
+    mencoba = true // catat sudah diurus
+    var baru = true // belum pernah mencoba ulang dalam satu menit terakhir
+    try { // coba baca catatan percobaan terakhir
+      baru = Date.now() - (+sessionStorage.getItem('ulang') || 0) > 60000 // sudah lewat satu menit atau belum
+      sessionStorage.setItem('ulang', Date.now()) // catat percobaan ini
+    } catch (e) { baru = false } // tanpa penyimpanan jangan mengulang sendiri, supaya tidak berputar terus
+    if (baru) setTimeout(ulangi, 1200) // percobaan pertama: ulangi sendiri setelah 1,2 detik
+    else { putus = true; tulis(kata.gagal, true) } // masih gagal: beri tahu dan tampilkan tombol
+  } // akhir dari: yang dilakukan kalau berkas utama gagal diunduh
+  tulis(kata.muat, false) // tulis kabar awal sesuai bahasa
+  ambil('ulangi').textContent = kata.tombol // tulisan di tombol
+  ambil('ulangi').onclick = ulangi // tombolnya mencoba lagi
+  addEventListener('error', function (e) { if (/^(SCRIPT|LINK)$/.test((e.target || {}).tagName)) gagal() }, true) // dengarkan kode atau gaya yang gagal diunduh
+  setTimeout(function () { if (!putus) tulis(kata.pelan, false) }, 6000) // lewat 6 detik: beri tahu internetnya pelan
+  setTimeout(function () { if (!putus) tulis(kata.pelan, true) }, 15000) // lewat 15 detik: tampilkan juga tombol coba lagi
+})() // langsung dijalankan
+</script>
+<!-- tempat-gaya: vite.config.js menaruh berkas gaya di sini, jangan dihapus -->
 <!-- ↓ menjalankan kode utama web -->
 <script type="module" src="/src/main.jsx"></script>
 <!-- ↓ akhir bagian yang tampil -->

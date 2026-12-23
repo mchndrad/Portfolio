@@ -48,8 +48,13 @@ export function acak(s){                                  // pembuat angka acak 
     return((t^t>>>14)>>>0)/4294967296                     // ubah jadi angka 0 sampai 1
   }                                                       // akhir dari: setiap dipanggil memberi angka baru antara 0 dan 1
 }                                                         // akhir dari: pembuat angka acak yang hasilnya selalu sama untuk benih
-// ↓ memuat satu gambar dari alamatnya
-export const muatGambar=u=>new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=j;i.src=u})
+export const jeda=ms=>new Promise(r=>setTimeout(r,ms))    // menunggu sekian milidetik
+// ↓ mencoba satu unduhan sampai tiga kali, jaraknya 0,8 detik. ambil = fungsi pengunduhnya
+export const cobaLagi=(ambil,sisa=2)=>ambil().catch(e=>{if(!sisa)throw e;return jeda(800).then(()=>cobaLagi(ambil,sisa-1))})
+// ↓ menunggu font paling lama 6 detik. Kalau gagal atau kelamaan, web tetap jalan dengan huruf cadangan
+export const sabar=(janji,ms=6000)=>Promise.race([janji.catch(()=>{}),jeda(ms)])
+// ↓ memuat satu gambar dari alamatnya, dicoba lagi kalau gagal
+export const muatGambar=u=>cobaLagi(()=>new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=j;i.src=u}))
 let _aset                                                 // simpanan gambar supaya tidak dimuat dua kali
 export function aset(){                                   // memuat foto dan peta kedalamannya
   return _aset??=(async()=>{                              // kalau sudah pernah, pakai yang tersimpan
